@@ -2,10 +2,10 @@ import gzip,hashlib
 from copy import deepcopy
 import pytest
 from tests.test_financial_reconciliation677 import fixture
-from pipeline.financial_reconciliation677 import validate_entry
-from pipeline.reviewed_financial_mapping672 import digest
-from pipeline.reconciliation_review679 import Tables
-from pipeline.discontinued_bridge687 import BASIS,POLICY,representation_cause
+from pipeline.financial.review.financial_reconciliation677 import validate_entry
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from pipeline.financial.review.reconciliation_review679 import Tables
+from pipeline.financial.review.discontinued_bridge687 import BASIS,POLICY,representation_cause
 
 
 def case(tmp_path):

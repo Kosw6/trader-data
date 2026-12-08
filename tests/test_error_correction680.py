@@ -2,9 +2,9 @@ import gzip,hashlib,json
 from copy import deepcopy
 import pytest
 from tests.test_financial_reconciliation677 import fixture,cursor
-from pipeline import financial_reconciliation677 as module
-from pipeline.error_correction680 import BASIS,POLICY
-from pipeline.reviewed_financial_mapping672 import digest
+from pipeline.financial.review import financial_reconciliation677 as module
+from pipeline.financial.review.error_correction680 import BASIS,POLICY
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
 
 def case(tmp_path,negative=False):
     scope,entry,manifest=fixture(tmp_path);r=entry['review'];r['basis']=BASIS

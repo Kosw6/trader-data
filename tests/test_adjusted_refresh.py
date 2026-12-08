@@ -2,7 +2,7 @@ from copy import deepcopy
 from datetime import date
 
 import pytest
-from pipeline.adjusted_refresh import decode_page, sessions, validate_generation
+from pipeline.prices.adjusted_refresh import decode_page, sessions, validate_generation
 
 
 def fixture():

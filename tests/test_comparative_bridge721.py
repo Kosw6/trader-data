@@ -1,6 +1,6 @@
 from copy import deepcopy
 import pytest
-from pipeline.comparative_bridge721 import review
+from pipeline.financial.review.comparative_bridge721 import review
 
 
 def inputs():return ({'2011-12-31':'6022000000','2010-12-31':'7167000000'},{'2011-12-31':'5148000000','2010-12-31':'5993000000'},{'2011-12-31':'874000000','2010-12-31':'1173000000'})

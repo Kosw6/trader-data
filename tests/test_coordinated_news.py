@@ -5,19 +5,19 @@ from unittest.mock import Mock
 
 import pytest
 
-from collectors.news_http import NewsFetchError, NewsHTTP
-from pipeline.coordinated_news import (
+from collectors.news.news_http import NewsFetchError, NewsHTTP
+from pipeline.news.coordinated_news import (
     VERSION,
     collection_contract,
     decode,
     envelope,
     normalized,
 )
-from pipeline.durable_requests import Controller, CoordinationError
+from pipeline.recovery.durable_requests import Controller, CoordinationError
 from tests.test_news_collection import gkg, item, rss
-from workers import coordinated_consumer
-from workers.coordinated_news_collector import DurableNewsHTTP, durable_storage
-from workers.coordinated_news_consumer import news_topic, trusted_plan
+from workers.etl import coordinated_consumer
+from workers.collection.coordinated_news_collector import DurableNewsHTTP, durable_storage
+from workers.etl.coordinated_news_consumer import news_topic, trusted_plan
 
 
 def contract(provider="RSS"):
@@ -207,7 +207,7 @@ def test_news_durable_storage_does_not_change_shared_s3_environment(
 
 
 def test_command_collector_leaves_dispatch_to_recovery_consumer(monkeypatch):
-    from workers import coordinated_news_collector as module
+    from workers.collection import coordinated_news_collector as module
 
     monkeypatch.setenv("NEWS_RECOVERY_ENABLED", "true")
     monkeypatch.setenv("NEWS_RECOVERY_RAW_ROOT", "/fixture")
@@ -230,8 +230,9 @@ def test_duplicate_complete_news_requires_independent_actual_value_verification(
 
     from kafka import TopicPartition
 
-    from pipeline import coordinated_news, db_connections
-    from workers import coordinated_scheduler
+    from pipeline.news import coordinated_news
+    from pipeline.execution import db_connections
+    from workers.recovery import coordinated_scheduler
 
     key = "c" * 64
     topic = "trader.raw.coordinated.news.ready649"

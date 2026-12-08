@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import pytest
 import requests
-from collectors.kis_client import KISClient
+from collectors.kis.kis_client import KISClient
 from collectors.policy_clients import (
     PolicyKISClient,
     PolicySECClient,
@@ -14,7 +14,7 @@ from collectors.policy_clients import (
     kis_client,
     policy_checkpoint,
 )
-from pipeline.request_policy import Category, RequestPolicyError
+from pipeline.execution.request_policy import Category, RequestPolicyError
 
 from tests.test_request_policy import executor, response
 
@@ -131,7 +131,7 @@ def test_invalid_json_does_not_retry_or_leak_body():
 
 
 def test_worker_cli_opt_in_and_defaults(monkeypatch):
-    from workers import kis_price_collector, sec_financial_collector
+    from workers.collection import kis_price_collector, sec_financial_collector
 
     for worker in (kis_price_collector, sec_financial_collector):
         monkeypatch.setattr("sys.argv", ["worker"])
@@ -148,9 +148,9 @@ def test_worker_persists_allowlisted_failure_checkpoint(worker_name):
     from types import SimpleNamespace
     from unittest.mock import Mock
 
-    from pipeline.request_policy import Failure
+    from pipeline.execution.request_policy import Failure
 
-    worker = import_module(f"workers.{worker_name}")
+    worker = import_module(f"workers.collection.{worker_name}")
     item = SimpleNamespace(item_id=1, job_id=2, item_key="TEST", parameters={})
     failure = RequestPolicyError(
         Failure(Category.RATE_LIMIT, 429, retry_after=60),
@@ -187,7 +187,7 @@ def test_shared_provider_gate_cannot_be_accelerated(monkeypatch):
 
 
 def test_price_payload_parsing_matches_legacy_and_does_not_fill_ohlc():
-    from collectors.kis_client import normalize_daily_price
+    from collectors.kis.kis_client import normalize_daily_price
 
     engine, _ = executor()
     client = PolicyKISClient("dummy", "dummy", access_token="dummy", executor=engine)

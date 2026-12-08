@@ -16,7 +16,7 @@ from backfills.sec_company_backfill import (
     parse_sec_exchange_rows,
     require_user_agent,
 )
-from collectors.sec_client import SECClient
+from collectors.sec.sec_client import SECClient
 
 
 LOGGER = logging.getLogger("asset-company-match-backfill")

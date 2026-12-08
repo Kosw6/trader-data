@@ -6,14 +6,13 @@ from decimal import Decimal
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
-from backfills.price_bar_invalid_repair import run_repair, upsert_price_bars
-from workers.kis_price_etl_worker import etl_options
-from workers.kis_price_worker import (
-    apply_incremental_window,
-    build_price_rows,
-    upsert_price_bar_lineage,
-)
-from workers.price_persistence import persist_price_rows, require_adjusted
+from backfills.price_bar_invalid_repair import run_repair
+from repositories.price_repository import upsert_price_bars
+from workers.etl.kis_price_etl_worker import etl_options
+from pipeline.prices.kis_incremental import apply_incremental_window
+from workers.combined.kis_price_worker import build_price_rows
+from repositories.price_lineage_repository import upsert_price_bar_lineage
+from pipeline.prices.price_persistence import persist_price_rows, require_adjusted
 
 
 def price_row(adjusted=False):
@@ -69,7 +68,7 @@ class PricePersistenceTest(unittest.TestCase):
         self.assertTrue(adjusted[0]["provider_adjusted"])
 
     def test_raw_upsert_does_not_clear_adjusted_close(self):
-        with patch("backfills.price_bar_invalid_repair.execute_values") as execute:
+        with patch("repositories.price_repository.execute_values") as execute:
             upsert_price_bars(MagicMock(), [price_row()], "KIS", "1D", "USD")
         query = execute.call_args_list[0].args[1]
         self.assertNotIn("adjusted_close =", query)
@@ -82,7 +81,7 @@ class PricePersistenceTest(unittest.TestCase):
         row = price_row(True)
         record = (1, 13, "KIS", "1D", row["trade_date"], row["content_hash"])
         with patch(
-            "workers.price_persistence.execute_values", return_value=[record]
+            "pipeline.prices.price_persistence.execute_values", return_value=[record]
         ) as execute:
             result = persist_price_rows(MagicMock(), [row], "KIS", "1D", "USD", 42)
         self.assertIn(
@@ -105,7 +104,7 @@ class PricePersistenceTest(unittest.TestCase):
 
     def test_changed_transform_for_same_raw_is_rejected(self):
         with (
-            patch("workers.price_persistence.execute_values", return_value=[]),
+            patch("pipeline.prices.price_persistence.execute_values", return_value=[]),
             self.assertRaises(ValueError),
         ):
             persist_price_rows(MagicMock(), [price_row(True)], "KIS", "1D", "USD", 42)
@@ -125,7 +124,7 @@ class PricePersistenceTest(unittest.TestCase):
 
     def test_unadjusted_routes_to_existing_storage(self):
         with patch(
-            "workers.price_persistence.upsert_price_bars", return_value=[]
+            "pipeline.prices.price_persistence.upsert_price_bars", return_value=[]
         ) as raw:
             persist_price_rows(MagicMock(), [price_row()], "KIS", "1D", "USD", 42)
         raw.assert_called_once()

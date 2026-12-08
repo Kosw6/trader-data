@@ -4,7 +4,7 @@ from unittest.mock import Mock
 
 import pytest
 import requests
-from pipeline.request_policy import (
+from pipeline.execution.request_policy import (
     Category,
     Failure,
     RequestExecutor,
@@ -286,7 +286,7 @@ def test_verified_no_change_and_empty_require_explicit_evidence():
 
 
 def test_legacy_and_common_http_facts_agree_without_modifying_legacy():
-    from collectors.kis_diagnostics import error_metadata
+    from collectors.kis.kis_diagnostics import error_metadata
 
     for status, code in [(429, None), (500, "EGW00201"), (503, None), (404, None)]:
         raw = response(status, {"msg_cd": code}, "60")

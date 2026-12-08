@@ -1,7 +1,7 @@
 import hashlib
 from copy import deepcopy
 import pytest
-from pipeline.adjustment_discovery719 import discover
+from pipeline.prices.adjustment_discovery719 import discover
 
 URL='https://www.sec.gov/Archives/edgar/data/1/000000000118000001/annual.htm'
 ITEM=dict(cik='0000000001',end='2017-12-31',original='846813000',adjustment='4034000',chosen='850847000')

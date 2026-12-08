@@ -8,16 +8,16 @@ from unittest.mock import Mock, patch
 import pytest
 import requests
 
-from pipeline.durable_requests import (
+from pipeline.recovery.durable_requests import (
     Controller,
     CoordinationError,
     DurableLease,
     DurableSession,
     canonical_hash,
 )
-from pipeline.request_policy import RequestPolicyError
+from pipeline.execution.request_policy import RequestPolicyError
 from tests.test_request_policy import response
-from workers.coordinated_collector import load_manifest
+from workers.collection.coordinated_collector import load_manifest
 
 
 class Lease:
@@ -287,7 +287,7 @@ def test_manifest_pins_target_revision_quota_policy(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize(
-    "module_name", ["workers.kis_price_collector", "workers.sec_financial_collector"]
+    "module_name", ["workers.collection.kis_price_collector", "workers.collection.sec_financial_collector"]
 )
 def test_coordinated_dispatch_and_no_unfenced_failure(module_name):
     import importlib
@@ -297,14 +297,14 @@ def test_coordinated_dispatch_and_no_unfenced_failure(module_name):
     args = SimpleNamespace(request_policy="coordinated-v1")
     db = Mock()
     with patch(
-        "workers.coordinated_collector.process",
+        "workers.collection.coordinated_collector.process",
         side_effect=CoordinationError("lease_lost"),
     ) as process:
         with pytest.raises(CoordinationError):
             module.process_item(db, item, args)
         process.assert_called_once()
     with (
-        patch("workers.coordinated_collector.claim", return_value=item),
+        patch("workers.collection.coordinated_collector.claim", return_value=item),
         patch.object(
             module, "process_item", side_effect=CoordinationError("lease_lost")
         ),

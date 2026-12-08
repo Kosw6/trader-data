@@ -2,7 +2,7 @@ from decimal import Decimal
 
 import pytest
 
-from pipeline.coordinated_financial import gaap_namespace, official_values
+from pipeline.financial.coordinated_financial import gaap_namespace, official_values
 
 
 @pytest.mark.parametrize(

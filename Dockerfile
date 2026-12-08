@@ -16,4 +16,4 @@ RUN python -m pip install --upgrade pip \
 # 로컬 compose에서는 개발 편의를 위해 bind mount로 이 내용을 덮어쓸 수 있다.
 COPY . .
 
-CMD ["python", "-m", "workers.kafka_pipeline_consumer"]
+CMD ["python", "-m", "workers.combined.kafka_pipeline_consumer"]

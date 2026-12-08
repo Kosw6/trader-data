@@ -3,9 +3,9 @@ from datetime import date
 from decimal import Decimal
 import pytest
 from collectors.common import content_hash
-from pipeline.financial_history674 import raw_index,unchanged_approval
-from pipeline.observation_frame686 import frame_verified_approval,validate_proposal,POLICY,fact_hash
-from pipeline.financial_mapping667 import digest
+from pipeline.financial.mapping.financial_history674 import raw_index,unchanged_approval
+from pipeline.financial.review.observation_frame686 import frame_verified_approval,validate_proposal,POLICY,fact_hash
+from pipeline.financial.mapping.financial_mapping667 import digest
 from tests.test_financial_history674 import example
 from unittest.mock import Mock
 
@@ -65,7 +65,7 @@ def test_source_payload_must_match_preserved_raw_descriptor():
 
 @pytest.mark.parametrize('enabled',[True,False])
 def test_future_collector_uses_exact_frame_contract_only_when_enabled(monkeypatch,enabled):
-    from pipeline import financial_history674 as h
+    from pipeline.financial.mapping import financial_history674 as h
     rows,payload,source,frames=case();before=deepcopy(rows)
     monkeypatch.setenv('FINANCIAL_HISTORY_RAW_ENABLED','true');monkeypatch.setenv('FINANCIAL_FRAME_METADATA_ENABLED',str(enabled).lower())
     monkeypatch.setattr(h,'read_rows',lambda *a:rows);reader=Mock(return_value=frames);monkeypatch.setattr(h,'retained_frame_map',reader)
@@ -82,7 +82,7 @@ def test_future_collector_uses_exact_frame_contract_only_when_enabled(monkeypatc
 
 @pytest.mark.parametrize('prior_type',['none','same','old674','inactive','changed_scope'])
 def test_mapper_replays_only_current_frame_proof_and_preserves_older_policy(monkeypatch,prior_type):
-    from pipeline import financial_history674 as h
+    from pipeline.financial.mapping import financial_history674 as h
     rows,payload,source,frames=case();a=frame_verified_approval(rows,payload,source,frames,today=date(2026,10,31))
     monkeypatch.setenv('FINANCIAL_HISTORY_RAW_ENABLED','true');monkeypatch.setattr(h,'read_rows',lambda *a:rows)
     prior=[];mappings=[]
@@ -106,14 +106,14 @@ def test_mapper_replays_only_current_frame_proof_and_preserves_older_policy(monk
 
 
 def test_frame_metadata_reads_are_partition_pruned_and_conflicts_are_held():
-    from pipeline.financial_history674 import retained_frame_map
+    from pipeline.financial.mapping.financial_history674 import retained_frame_map
     rows,_,_,_=case();h=rows[0]['source_fact_hash'];cur=Mock();cur.fetchall.side_effect=[[(h,'CY2024')],[(h,'CY2023')]]
     with pytest.raises(ValueError,match='CONFLICT'):retained_frame_map(cur,1,rows)
     assert all('company_id=%s' in c.args[0] for c in cur.execute.call_args_list)
 
 
 def test_existing_674_proof_survives_new_frame_candidate_without_replacement(monkeypatch):
-    from pipeline import financial_history674 as h
+    from pipeline.financial.mapping import financial_history674 as h
     rows,payload,source,frames=case();a=frame_verified_approval(rows,payload,source,frames,today=date(2026,10,31))
     old_payload=deepcopy(payload)
     for concepts in old_payload['facts']['us-gaap'].values():

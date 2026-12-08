@@ -1,6 +1,6 @@
 from copy import deepcopy
 import pytest
-from pipeline.discontinued_review743 import diagnose
+from pipeline.financial.review.discontinued_review743 import diagnose
 
 
 def values(year):

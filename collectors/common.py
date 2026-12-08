@@ -211,7 +211,7 @@ class LocalPipelineStorage:
             default=json_default,
         ).encode("utf-8")
         if self.storage_backend == "S3":
-            from collectors.s3_raw import max_bytes, RawStorageError
+            from storage.s3 import max_bytes, RawStorageError
             if len(encoded) > max_bytes():
                 raise RawStorageError("raw_object_size_limit")
         path.write_bytes(encoded)
@@ -236,7 +236,7 @@ class LocalPipelineStorage:
     ):
         """ICS 등 JSON이 아닌 원본 바이트를 저장하고 source_object를 반환한다."""
         if self.storage_backend == "S3":
-            from collectors.s3_raw import max_bytes, RawStorageError
+            from storage.s3 import max_bytes, RawStorageError
             if len(payload) > max_bytes():
                 raise RawStorageError("raw_object_size_limit")
         digest = content_hash(payload)
@@ -276,7 +276,7 @@ class LocalPipelineStorage:
         storage_key = normalize_storage_key(path)
         object_uri = join_storage_uri(self.storage_base_uri, storage_key, path)
         if self.storage_backend == "S3":
-            from collectors.s3_raw import publish
+            from storage.s3 import publish
             storage_key, object_uri = publish(path, self.storage_base_uri, provider, data_type, digest, object_size)
             if self.pipeline_job_item_id is not None:
                 _S3_PREVIEW_ROOTS.setdefault(self.pipeline_job_item_id, set()).add(self.root.resolve())

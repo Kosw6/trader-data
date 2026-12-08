@@ -13,19 +13,19 @@ from pathlib import Path
 import psycopg2
 from collectors.common import LocalPipelineStorage, transformed_record_hash
 from collectors.policy_clients import PolicySECClient
-from pipeline.coordinated_financial import official_values
-from pipeline.durable_raw import commit_raw
-from pipeline.durable_requests import (
+from pipeline.financial.coordinated_financial import official_values
+from pipeline.recovery.durable_raw import commit_raw
+from pipeline.recovery.durable_requests import (
     Controller,
     DurableLease,
     DurableSession,
     canonical_hash,
 )
 from psycopg2.extras import Json
-from transformers.sec_transformer import transform_filings, transform_financial_facts
-from workers.coordinated_recovery import advance
-from workers.coordinated_scheduler import audit
-from workers.job_repository import claim_queued_item_by_id
+from transformers.financial.sec_transformer import transform_filings, transform_financial_facts
+from workers.recovery.coordinated_recovery import advance
+from workers.recovery.coordinated_scheduler import audit
+from repositories.job_repository import claim_queued_item_by_id
 
 ROOT = Path("/recovery-proof")
 CIK = "0000006201"

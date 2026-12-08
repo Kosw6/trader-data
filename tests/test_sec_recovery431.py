@@ -1,7 +1,7 @@
 import copy,importlib.util,sys
 from pathlib import Path
 import pytest
-from transformers.sec_transformer import transform_financial_facts,TARGET_FORMS
+from transformers.financial.sec_transformer import transform_financial_facts,TARGET_FORMS
 
 path=Path(__file__).resolve().parents[2]/'trader-ai/scripts/sec_recovery431.py'
 spec=importlib.util.spec_from_file_location('sec_recovery431',path)

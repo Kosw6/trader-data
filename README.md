@@ -152,7 +152,7 @@ python -m backfills.price_bar_backfill --all --apply
 
 기존 KIS Loader는 참고용으로 `archive/legacy_kis/`에 보관한다. 현재 복구 흐름은 Provider HTTP 처리와 DB 복구 책임을 다음과 같이 분리한다.
 
-- `collectors/kis_client.py`: KIS 토큰, 재시도, 호출 제한, 페이지 순회, 응답 파싱
+- `collectors/kis/kis_client.py`: KIS 토큰, 재시도, 호출 제한, 페이지 순회, 응답 파싱
 - `backfills/price_bar_invalid_repair.py`: 잘못된 데이터 추출, 그룹화, 검증, 원본 응답 보존, 멱등 `price_bar` UPSERT
 
 KIS를 호출하지 않고 기존의 잘못된 행을 모두 추출한다.
@@ -193,25 +193,25 @@ KIS 원본 응답은 `pipeline_output/raw/kis/price_bar_repair`에 보존한다.
 
 ## Pipeline Worker 기본 동작 확인
 
-`workers/dry_run_worker.py`는 Go Controller가 생성한 Job을 실제 외부 API 호출 없이 점검한다. 대기 중인 `pipeline_job_item`을 선점하고 `RUNNING`으로 변경한 뒤 종료 상태로 완료할 수 있는지 확인한다.
+`workers/combined/dry_run_worker.py`는 Go Controller가 생성한 Job을 실제 외부 API 호출 없이 점검한다. 대기 중인 `pipeline_job_item`을 선점하고 `RUNNING`으로 변경한 뒤 종료 상태로 완료할 수 있는지 확인한다.
 
 먼저 Controller에서 수동 Job을 생성하고 다음 Item을 미리 확인한다.
 
 ```powershell
-python -m workers.dry_run_worker --source BLS
+python -m workers.combined.dry_run_worker --source BLS
 ```
 
 상태 전이를 실제 DB에 반영한다.
 
 ```powershell
-python -m workers.dry_run_worker --source BLS --apply
+python -m workers.combined.dry_run_worker --source BLS --apply
 ```
 
 관리자 페이지를 점검하기 위해 Item을 `SKIPPED` 또는 `FAILED`로 완료할 수도 있다.
 
 ```powershell
-python -m workers.dry_run_worker --source BLS --complete-status SKIPPED --apply
-python -m workers.dry_run_worker --source BLS --complete-status FAILED --apply
+python -m workers.combined.dry_run_worker --source BLS --complete-status SKIPPED --apply
+python -m workers.combined.dry_run_worker --source BLS --complete-status FAILED --apply
 ```
 
 Worker는 `trader-data/.env`에서 `DATABASE_URL`을 읽는다. Item 선점에는 `FOR UPDATE SKIP LOCKED`를 사용하므로 여러 Worker 프로세스가 같은 Item을 동시에 가져가지 않는다.
@@ -221,13 +221,13 @@ Worker는 `trader-data/.env`에서 `DATABASE_URL`을 읽는다. Item 선점에�
 `/admin/data`에서 BLS Job을 생성한 뒤 대기 중인 BLS Item 하나를 처리한다.
 
 ```powershell
-python -m workers.bls_macro_worker
+python -m workers.combined.bls_macro_worker
 ```
 
 장기 실행 Worker로 동작시키려면 다음과 같이 실행한다.
 
 ```powershell
-python -m workers.bls_macro_worker --loop --poll-interval-seconds 10
+python -m workers.combined.bls_macro_worker --loop --poll-interval-seconds 10
 ```
 
 Worker는 `BLS:{seriesId}` Item 하나를 선점하고 상위 Job parameter에서 `startYear`, `endYear`를 읽는다. 이후 BLS 시계열 데이터를 수집하고 `pipeline_output/bls_macro_worker` 아래에 원본과 보고서 파일을 저장한 다음, `macro_*` 테이블을 UPSERT하고 lineage를 기록한다. Item은 결과에 따라 `SUCCESS` 또는 `SKIPPED`로 완료한다.
@@ -242,7 +242,7 @@ Worker는 `BLS:{seriesId}` Item 하나를 선점하고 상위 Job parameter에�
 잔여 진단은 DB/네트워크 없는 별도 도구다. 감사가 완료된 resolved index와 동결 장부를 사용하고 새 출력 경로를 지정한다.
 
 ```powershell
-python -m workers.residual_diagnostics705 --ledger ../output/reconciliation685/residual-scopes.jsonl.gz --resolved-index ../output/reconciliation704/resolved-scope-index.json --as-of 2026-10-31 --output ../output/reconciliation705/remaining-diagnostics.json
+python -m workers.maintenance.residual_diagnostics705 --ledger ../output/reconciliation685/residual-scopes.jsonl.gz --resolved-index ../output/reconciliation704/resolved-scope-index.json --as-of 2026-10-31 --output ../output/reconciliation705/remaining-diagnostics.json
 ```
 
 705 진단은 원문 수집이나 승인 작업을 실행하지 않는다. 기존 출력이 있으면 새 경로를 지정한다. 최종 운영 상태와 잔여 수는704의 전체 독립 감사·완료 영수증을 우선한다.

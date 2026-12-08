@@ -11,18 +11,18 @@ from types import SimpleNamespace
 import psycopg2
 from psycopg2.extras import Json
 
-from pipeline.coordinated_news import plan_for
-from pipeline.durable_requests import CoordinationError
-from workers.coordinated_consumer import consume_once
-from workers.coordinated_news_collector import collect_raw, controller
-from workers.coordinated_news_consumer import (
+from pipeline.news.coordinated_news import plan_for
+from pipeline.recovery.durable_requests import CoordinationError
+from workers.etl.coordinated_consumer import consume_once
+from workers.collection.coordinated_news_collector import collect_raw, controller
+from workers.etl.coordinated_news_consumer import (
     create_consumer,
     dispatch_pending,
     news_topic,
     trusted_plan,
 )
-from workers.coordinated_scheduler import audit
-from workers.job_repository import claim_queued_item_by_id
+from workers.recovery.coordinated_scheduler import audit
+from repositories.job_repository import claim_queued_item_by_id
 
 ROOT = Path("/news-proof")
 RAW = Path("/recovery-news")

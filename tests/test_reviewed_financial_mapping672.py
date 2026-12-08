@@ -1,6 +1,6 @@
 from copy import deepcopy
 import pytest
-from pipeline.reviewed_financial_mapping672 import digest, reviewed_approval
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest, reviewed_approval
 
 
 def fixture():

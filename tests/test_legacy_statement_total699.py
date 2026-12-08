@@ -2,10 +2,10 @@ import gzip
 import hashlib
 from copy import deepcopy
 import pytest
-from pipeline.reconciliation_review679 import Tables
-from pipeline.reviewed_financial_mapping672 import digest, reviewed_approval
-from pipeline.legacy_statement_total699 import BASIS, POLICY, statement
-from pipeline.financial_reconciliation677 import validate_entry
+from pipeline.financial.review.reconciliation_review679 import Tables
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest, reviewed_approval
+from pipeline.financial.review.legacy_statement_total699 import BASIS, POLICY, statement
+from pipeline.financial.review.financial_reconciliation677 import validate_entry
 
 
 def fixture(tmp_path, mode='YEAR'):

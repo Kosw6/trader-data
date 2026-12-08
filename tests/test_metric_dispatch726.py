@@ -2,9 +2,9 @@ from datetime import date
 from unittest.mock import MagicMock
 import json
 import pytest
-from pipeline import financial_reconciliation677 as module
-from pipeline.methode_precision726 import BASIS
-from pipeline.reviewed_financial_mapping672 import digest
+from pipeline.financial.review import financial_reconciliation677 as module
+from pipeline.financial.review.methode_precision726 import BASIS
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
 
 
 def review():return dict(companyId=229,metricId=24,metric='OPERATING_INCOME',chosenTag='OperatingIncomeLoss',basis=BASIS,start='2011-05-01',end='2012-04-28')
@@ -35,7 +35,7 @@ def test_nonrevenue_cannot_shadow_revenue_on_same_date(monkeypatch):
     rows=[dict(company_id=229,metric_code='REVENUE',period_start='2011-05-01',period_end='2012-04-28',value='1')]
     cur=MagicMock();cur.description=[(k,) for k in rows[0]];cur.fetchall.return_value=[tuple(r.values()) for r in rows]
     entries=[dict(review=dict(metric='REVENUE',end='2012-04-28',start='2011-05-01',sourceScopeHash=digest(rows))),dict(review={**review(),'sourceScopeHash':'f'*64})]
-    import pipeline.reconciliation_review679 as discovery
+    import pipeline.financial.review.reconciliation_review679 as discovery
     monkeypatch.setattr(discovery,'candidate',lambda *a:(_ for _ in ()).throw(AssertionError('registered revenue shadowed')))
     assert module.discover_company(cur,229,date(2012,1,1),date(2012,12,31),entries)==[]
 

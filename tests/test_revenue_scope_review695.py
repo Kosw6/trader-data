@@ -1,5 +1,5 @@
 import pytest
-from pipeline.revenue_scope_review695 import classify,statement_cards
+from pipeline.financial.review.revenue_scope_review695 import classify,statement_cards
 
 
 def doc(amount,*,label='Total revenues',unit='In millions',year=2010,title='Statements of Consolidated Earnings'):
@@ -38,7 +38,7 @@ def test_unbound_urls_and_multiple_totals_do_not_choose_a_value():
 
 
 def test_bulk_screen_keeps_original_accounting_review_status_and_adds_cards():
-    from workers.bulk_reconciliation681 import screen
+    from workers.maintenance.bulk_reconciliation681 import screen
     q=item();q.update(companyId=1,start='2009-07-01',adjustment='20000000')
     r=screen(q,[({'url':q['originalReportUrls'][0]},doc(90)),({'url':q['selectedReportUrls'][0]},doc(90))])
     assert r['status']=='NO_EXACT_RECONCILIATION_FOUND' and r['approvalGenerated'] is False
@@ -46,7 +46,7 @@ def test_bulk_screen_keeps_original_accounting_review_status_and_adds_cards():
 
 
 def test_parse_cache_is_bounded_and_bound_to_actual_bytes_not_url_or_period():
-    from pipeline.revenue_scope_review695 import StatementCache
+    from pipeline.financial.review.revenue_scope_review695 import StatementCache
     cache=StatementCache();q=item()
     first=statement_cards(doc(90),q,cache=cache)
     assert first==statement_cards(doc(90),q,cache=cache)
@@ -56,7 +56,7 @@ def test_parse_cache_is_bounded_and_bound_to_actual_bytes_not_url_or_period():
 
 
 def test_cached_classification_matches_uncached_without_reusing_financial_conclusion():
-    from pipeline.revenue_scope_review695 import StatementCache
+    from pipeline.financial.review.revenue_scope_review695 import StatementCache
     q=item();docs=[({'url':q['originalReportUrls'][0]},doc(90)),({'url':q['selectedReportUrls'][0]},doc(90))];cache=StatementCache()
     assert classify(q,docs,cache=cache)==classify(q,docs)
     assert classify(dict(q,chosen='80000000'),docs,cache=cache)['classification']=='SOURCE_TAG_AND_STATEMENT_COVERAGE_REVIEW_REQUIRED'

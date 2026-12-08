@@ -5,7 +5,7 @@ import argparse
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from collectors.kis_client import KISAPIError, KISClient
+from collectors.kis.kis_client import KISAPIError, KISClient
 from dotenv import load_dotenv
 from requests.exceptions import RequestException
 

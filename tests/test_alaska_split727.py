@@ -2,11 +2,11 @@ import gzip,hashlib,json
 from copy import deepcopy
 from decimal import Decimal
 import pytest
-import pipeline.alaska_split727 as m
-from pipeline.financial_history674 import raw_index
-from pipeline.financial_reconciliation677 import validate_entry,entry_scope_query
-from pipeline.reconciliation_review679 import Tables
-from pipeline.reviewed_financial_mapping672 import digest
+import pipeline.financial.review.alaska_split727 as m
+from pipeline.financial.mapping.financial_history674 import raw_index
+from pipeline.financial.review.financial_reconciliation677 import validate_entry,entry_scope_query
+from pipeline.financial.review.reconciliation_review679 import Tables
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
 
 YEARS=[[2013,2012,2011],[2014,2013,2012],[2015,2014,2013]]
 NI=[['508','316','245'],['605','508','316'],['848','605','508']]

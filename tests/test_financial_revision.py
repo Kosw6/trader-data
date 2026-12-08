@@ -11,9 +11,9 @@ from pathlib import Path
 
 import pytest
 from collectors.common import LocalPipelineStorage
-from pipeline.durable_raw import commit_raw
-from pipeline.durable_requests import Controller, CoordinationError, canonical_hash
-from workers.coordinated_recovery import advance
+from pipeline.recovery.durable_raw import commit_raw
+from pipeline.recovery.durable_requests import Controller, CoordinationError, canonical_hash
+from workers.recovery.coordinated_recovery import advance
 
 from tests.test_coordinated_financial import financial_fixture
 from tests.test_coordinated_stages import stages  # noqa: F401
@@ -23,7 +23,7 @@ from tests.test_durable_integration import db, lease_for, make_item  # noqa: F40
 def test_revision_decimal_keeps_all_digits():
     from decimal import Decimal, localcontext
 
-    from pipeline.financial_revision import exact_decimal
+    from pipeline.financial.revision.financial_revision import exact_decimal
 
     with localcontext() as context:
         context.prec = 6
@@ -165,7 +165,7 @@ def test_revision_promotion_and_real_finance_reader(stages, tmp_path):
     from unittest.mock import patch
 
     import psycopg
-    from pipeline.revision_serving import promote
+    from pipeline.financial.revision.revision_serving import promote
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "trader-ai/src"))
     from trader_ai.finance import FinanceReader, FinancialRequest

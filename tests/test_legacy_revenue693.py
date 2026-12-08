@@ -2,8 +2,8 @@ from copy import deepcopy
 from decimal import Decimal
 import pytest
 from collectors.common import content_hash
-from pipeline.financial_history674 import legacy_revenue_approval, raw_index, validate_proposal, LEGACY_POLICY
-from pipeline.financial_mapping667 import digest
+from pipeline.financial.mapping.financial_history674 import legacy_revenue_approval, raw_index, validate_proposal, LEGACY_POLICY
+from pipeline.financial.mapping.financial_mapping667 import digest
 import importlib.util
 from pathlib import Path
 _spec=importlib.util.spec_from_file_location('legacy693_fixture',Path(__file__).with_name('test_financial_history674.py'))
@@ -66,7 +66,7 @@ def test_forged_or_unbound_legacy_proof_rejected(key):
 @pytest.mark.parametrize('enabled',[True,False])
 def test_future_collection_uses_opt_in_legacy_hook_without_changing_raw(monkeypatch,enabled):
     from unittest.mock import Mock
-    from pipeline import financial_history674 as h
+    from pipeline.financial.mapping import financial_history674 as h
     rows,payload=legacy();original=deepcopy(payload)
     monkeypatch.setenv('FINANCIAL_HISTORY_RAW_ENABLED','true')
     monkeypatch.setenv('FINANCIAL_LEGACY_REVENUE693_ENABLED',str(enabled).lower())

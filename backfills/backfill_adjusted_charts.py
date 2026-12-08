@@ -11,9 +11,9 @@ import psycopg2
 from psycopg2.extensions import parse_dsn
 from dotenv import load_dotenv
 from collectors.common import content_hash
-from collectors.kis_client import KISClient, normalize_daily_price
-from collectors.kis_diagnostics import error_metadata
-from workers.kis_price_worker import load_asset
+from collectors.kis.kis_client import KISClient, normalize_daily_price
+from collectors.kis.kis_diagnostics import error_metadata
+from repositories.kis_asset_repository import load_asset
 from backfills.chart_snapshot_store import publish_snapshot
 from backfills.chart_snapshot_selection import select_snapshot_bars, validate_bars as validate_bars
 

@@ -1,5 +1,5 @@
 import pytest
-from pipeline.batch_handoff import run_batches
+from pipeline.execution.batch_handoff import run_batches
 
 
 def execute_batches(

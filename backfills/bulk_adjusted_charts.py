@@ -18,8 +18,8 @@ from psycopg2.extensions import parse_dsn
 from dotenv import load_dotenv
 from backfills.backfill_adjusted_charts import main as collect, save
 from backfills.activate_adjusted_charts import main as activate
-from collectors.kis_client import KISClient
-from collectors.kis_diagnostics import error_metadata
+from collectors.kis.kis_client import KISClient
+from collectors.kis.kis_diagnostics import error_metadata
 
 
 class BackfillKISClient(KISClient):

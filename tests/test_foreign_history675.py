@@ -8,7 +8,7 @@ _spec=importlib.util.spec_from_file_location('history674_test_fixture',Path(__fi
 _fixture=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(_fixture)
 example,SOURCE,ASOF=_fixture.example,_fixture.SOURCE,_fixture.ASOF
 from collectors.common import content_hash
-from pipeline import financial_history674 as h
+from pipeline.financial.mapping import financial_history674 as h
 
 def foreign(code='REVENUE',form='20-F'):
  rows,payload=example(code);source=deepcopy(SOURCE);source['foreignAnnualReview']={}

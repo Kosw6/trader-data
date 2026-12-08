@@ -10,20 +10,20 @@ from pathlib import Path
 import psycopg2
 import pytest
 from collectors.common import LocalPipelineStorage
-from pipeline.coordinated_price import (
+from pipeline.prices.coordinated_price import (
     price_content,
     price_validator,
     publish_price,
     verify_published_price,
 )
-from pipeline.durable_raw import commit_raw
-from pipeline.durable_requests import Controller, CoordinationError, canonical_hash
-from pipeline.stage_transaction import (
+from pipeline.recovery.durable_raw import commit_raw
+from pipeline.recovery.durable_requests import Controller, CoordinationError, canonical_hash
+from pipeline.recovery.stage_transaction import (
     confirm_publication,
     stage_candidate,
     verify_candidate,
 )
-from workers.coordinated_recovery import advance
+from workers.recovery.coordinated_recovery import advance
 
 from tests.test_durable_integration import (  # noqa: F401
     db,

@@ -1,7 +1,7 @@
 import threading
 
 import pytest
-from pipeline.overlapped_refresh import run_overlapped
+from pipeline.prices.overlapped_refresh import run_overlapped
 
 
 def test_collection_overlaps_single_ordered_publication_with_bounded_prefetch():

@@ -2,9 +2,9 @@ import hashlib
 import json
 
 import pytest
-from pipeline.coordinated_financial import official_values
-from pipeline.durable_requests import CoordinationError
-from workers.coordinated_recovery import pinned_plan, render_status
+from pipeline.financial.coordinated_financial import official_values
+from pipeline.recovery.durable_requests import CoordinationError
+from workers.recovery.coordinated_recovery import pinned_plan, render_status
 
 
 def test_dashboard_escapes_values_and_does_not_embed_credentials():

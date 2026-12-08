@@ -4,7 +4,7 @@ import math
 import threading
 
 import requests
-from pipeline.request_policy import (
+from pipeline.execution.request_policy import (
     Category,
     Failure,
     RequestExecutor,
@@ -14,8 +14,8 @@ from pipeline.request_policy import (
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-from collectors.kis_client import KISAPIError, KISClient
-from collectors.sec_client import SECClient
+from collectors.kis.kis_client import KISAPIError, KISClient
+from collectors.sec.sec_client import SECClient
 
 _GATES = {}
 _GATES_LOCK = threading.Lock()

@@ -1,4 +1,4 @@
-from pipeline.news_quality import company_relevance,merge_observations
+from pipeline.news.news_quality import company_relevance,merge_observations
 
 def article(uid='1',title='NVIDIA announces results',symbol='NVDA'):
     return dict(uuid=uid,title=title,url='https://example.org/'+uid,published_at='2026-11-01T01:00:00Z',language='en',description='Market report.',snippet='',entities=[dict(symbol=symbol,type='equity',country='us')])

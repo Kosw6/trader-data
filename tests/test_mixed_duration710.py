@@ -1,7 +1,7 @@
 from copy import deepcopy
 from datetime import date
 import pytest
-from pipeline.mixed_duration710 import review
+from pipeline.financial.review.mixed_duration710 import review
 
 
 def fixture(quarter_original=False):

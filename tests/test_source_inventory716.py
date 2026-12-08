@@ -1,6 +1,6 @@
 from copy import deepcopy
 import pytest
-from pipeline.source_inventory716 import classify
+from pipeline.financial.review.source_inventory716 import classify
 
 URL='https://www.sec.gov/Archives/edgar/data/1/000000000118000001/report.htm'
 

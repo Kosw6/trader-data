@@ -47,9 +47,9 @@ def save(path, data):
 
 
 def main():
-    from workers.db import connect_database
-    from workers.job_repository import claim_queued_item_by_id, complete_item, fail_item
-    from workers.sec_financial_worker import process_item
+    from repositories.db import connect_database
+    from repositories.job_repository import claim_queued_item_by_id, complete_item, fail_item
+    from workers.combined.sec_financial_worker import process_item
 
     ROOT.mkdir(parents=True, exist_ok=True)
     plan = json.loads(Path("/control/plan.json").read_text())

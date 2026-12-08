@@ -1,6 +1,6 @@
 import hashlib
 import pytest
-from pipeline.incorporated_source715 import review
+from pipeline.financial.review.incorporated_source715 import review
 
 URL='https://www.sec.gov/Archives/edgar/data/916076/000119312518055887/d529448d10k.htm'
 

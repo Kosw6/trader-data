@@ -5,9 +5,9 @@ from datetime import datetime, timezone
 import pytest
 from botocore.exceptions import ClientError
 
-from collectors import s3_raw
+from storage import s3 as s3_raw
 from collectors.common import LocalPipelineStorage, content_hash
-from workers.raw_repository import read_raw_payload
+from repositories.raw_repository import read_raw_payload
 
 
 class S3:

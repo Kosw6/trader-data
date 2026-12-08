@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'trader-data'))
-from collectors.gdelt_client import GdeltClient,GdeltError,DOC,DATA,parse_doc,parse_gkg
+from collectors.news.gdelt_client import GdeltClient,GdeltError,DOC,DATA,parse_doc,parse_gkg
 
 
 def save(path,data):

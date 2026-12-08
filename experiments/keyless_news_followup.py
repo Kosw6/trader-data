@@ -9,8 +9,8 @@ from requests.adapters import HTTPAdapter
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'trader-data'))
-from collectors.gdelt_client import GdeltClient,GdeltError,DATA,parse_gkg
-from collectors.google_news_rss import URL,parse_feed
+from collectors.news.gdelt_client import GdeltClient,GdeltError,DATA,parse_gkg
+from collectors.news.google_news_rss import URL,parse_feed
 
 
 def save(path,value):

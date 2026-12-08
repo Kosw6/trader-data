@@ -1,5 +1,5 @@
 import pytest
-from pipeline.fiscal_period723 import VisibleText, declared_periods, netapp_period_evidence
+from pipeline.financial.review.fiscal_period723 import VisibleText, declared_periods, netapp_period_evidence
 
 POLICY = 'Our fiscal year is reported on a 52- or 53-week year that ends on the last Friday in April.'
 DECLARATION = ('Fiscal year 2019, which ended on April 26, 2019, fiscal year 2018, '

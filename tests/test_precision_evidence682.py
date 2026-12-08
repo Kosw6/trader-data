@@ -2,10 +2,10 @@ import gzip,hashlib,json
 from copy import deepcopy
 import pytest
 from tests.test_financial_reconciliation677 import fixture,cursor
-from pipeline.financial_reconciliation677 import validate_entry
-from pipeline.reviewed_financial_mapping672 import digest
-from pipeline.reconciliation_review679 import Tables
-from pipeline.precision_evidence682 import BASIS,POLICY
+from pipeline.financial.review.financial_reconciliation677 import validate_entry
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from pipeline.financial.review.reconciliation_review679 import Tables
+from pipeline.financial.review.precision_evidence682 import BASIS,POLICY
 
 def precision_case(tmp_path):
  scope,entry,path=fixture(tmp_path);scope[0].update(value='105499',fiscal_year=2023);scope[1].update(value='105000',fiscal_year=2025)
@@ -36,7 +36,7 @@ def test_changed_raw_scope_is_rejected_even_with_same_html(tmp_path):
 
 @pytest.mark.parametrize('existing',[False,True])
 def test_worker_records_precision_policy_and_replay_does_not_duplicate(tmp_path,monkeypatch,existing):
- from pipeline import financial_reconciliation677 as m
+ from pipeline.financial.review import financial_reconciliation677 as m
  scope,entry,path=precision_case(tmp_path);a=validate_entry(scope,entry,tmp_path)
  monkeypatch.setenv('FINANCIAL_RECONCILIATION_MANIFEST',str(path));monkeypatch.setattr(m,'discover_company',lambda *a:[])
  cur=cursor(scope,[(True,entry['review']['chosenTag'],a['proof_hash'],POLICY)] if existing else [])

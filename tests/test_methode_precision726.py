@@ -2,11 +2,11 @@ import gzip,hashlib,json
 from copy import deepcopy
 from decimal import Decimal
 import pytest
-import pipeline.methode_precision726 as m
-from pipeline.financial_reconciliation677 import validate_entry
-from pipeline.financial_history674 import raw_index
-from pipeline.reconciliation_review679 import Tables
-from pipeline.reviewed_financial_mapping672 import digest
+import pipeline.financial.review.methode_precision726 as m
+from pipeline.financial.review.financial_reconciliation677 import validate_entry
+from pipeline.financial.mapping.financial_history674 import raw_index
+from pipeline.financial.review.reconciliation_review679 import Tables
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
 
 PREFIX='Methode Electronics, Inc. and Subsidiaries Consolidated Statements of Operations '
 DATES=[['April 28, 2012','April 30, 2011','May 1, 2010'],['April 27, 2013','April 28, 2012','April 30, 2011'],['May 3, 2014','April 27, 2013','April 28, 2012']]

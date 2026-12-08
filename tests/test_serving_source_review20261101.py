@@ -2,9 +2,9 @@
 import copy,json
 from pathlib import Path
 import pytest
-from pipeline.serving_source_review20261101 import CASES,ALPHABET,TESLA,approve,metadata,scope_query
-from pipeline.financial_reconciliation677 import validate_entry,entry_scope_query,SCOPE_SQL
-from pipeline.reviewed_financial_mapping672 import digest
+from pipeline.financial.review.serving_source_review20261101 import CASES,ALPHABET,TESLA,approve,metadata,scope_query
+from pipeline.financial.review.financial_reconciliation677 import validate_entry,entry_scope_query,SCOPE_SQL
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
 
 OUT=Path(__file__).resolve().parents[2]/'output/financial-service-followup-20261101'
 ROOT=OUT/'candidate-bundle'
@@ -81,7 +81,7 @@ def test_missing_or_changed_documents_and_raw_rejected(cases,tmp_path):
 
 @pytest.fixture
 def vectors(monkeypatch):
-    import pipeline.serving_source_review20261101 as module
+    import pipeline.financial.review.serving_source_review20261101 as module
     data=json.loads((Path(__file__).parent/'fixtures/serving_source20261101/tables.json').read_text())
     def table(root,report,kind):
         cid=3238 if '1652044/' in report[0] else 2064

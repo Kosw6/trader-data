@@ -1,6 +1,6 @@
 from copy import deepcopy
 import pytest
-from pipeline.statement_witness722 import PROFILES, validate_statement, source_witness
+from pipeline.financial.review.statement_witness722 import PROFILES, validate_statement, source_witness
 
 
 def fixture():

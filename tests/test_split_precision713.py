@@ -1,9 +1,9 @@
 import gzip,hashlib
 from decimal import Decimal
 import pytest
-from pipeline.split_precision713 import CONTRACT,vector
-from pipeline.reconciliation_review679 import Tables
-from pipeline.reviewed_financial_mapping672 import digest
+from pipeline.financial.review.split_precision713 import CONTRACT,vector
+from pipeline.financial.review.reconciliation_review679 import Tables
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
 
 
 def fixture(root,old=None,new=None,latest=False):
@@ -71,7 +71,7 @@ def test_source_bytes_are_rehashed_even_if_parsing_was_cached(tmp_path):
 
 
 def chain(root):
-    from pipeline.split_precision713 import BASIS
+    from pipeline.financial.review.split_precision713 import BASIS
     (root/'documents').mkdir();nodes=[];docs=[];scope=[]
     for i in range(3):
         sub=root/str(i);sub.mkdir();e,n=fixture(sub,latest=i==2)
@@ -88,8 +88,8 @@ def chain(root):
 
 def test_complete_chain_binds_original_middle_and_latest_raw_without_mutation(tmp_path):
     from copy import deepcopy
-    from pipeline.financial_reconciliation677 import validate_entry
-    from pipeline.split_precision713 import POLICY
+    from pipeline.financial.review.financial_reconciliation677 import validate_entry
+    from pipeline.financial.review.split_precision713 import POLICY
     scope,e=chain(tmp_path);before=deepcopy(scope);a=validate_entry(scope,e,tmp_path)
     assert scope==before and a['proof']['policy']==POLICY and a['proof']['quantumsUSD']==['1000','1000','100000']
     assert a['proof']['overlappingPeriodEnds']==[['2016-12-30','2017-12-29'],['2017-12-29','2018-12-28']]
@@ -98,7 +98,7 @@ def test_complete_chain_binds_original_middle_and_latest_raw_without_mutation(tm
 
 @pytest.mark.parametrize('change',['remove_middle','reverse','raw_value','source_url','source_date','source_start','source_form','source_unit','scope_hash','wrong_company','wrong_metric','wrong_review_end','false_original','false_latest'])
 def test_complete_chain_rejects_missing_or_changed_provenance(tmp_path,change):
-    from pipeline.financial_reconciliation677 import validate_entry
+    from pipeline.financial.review.financial_reconciliation677 import validate_entry
     scope,e=chain(tmp_path);r=e['review'];nodes=r['primaryPrecisionEvidence']['nodes']
     if change=='remove_middle':nodes.pop(1)
     elif change=='reverse':nodes.reverse()

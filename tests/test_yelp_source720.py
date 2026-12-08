@@ -1,9 +1,9 @@
 import hashlib
 from copy import deepcopy
 import pytest
-import pipeline.yelp_source720 as module
-from pipeline.reconciliation_review679 import Tables
-from pipeline.reviewed_financial_mapping672 import digest
+import pipeline.financial.review.yelp_source720 as module
+from pipeline.financial.review.reconciliation_review679 import Tables
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
 
 
 def fixture(monkeypatch,old=None,new=None):

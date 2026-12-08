@@ -1,7 +1,6 @@
 """수집 원문과 차트 게시 대상을 구분한다. 가격을 보정하거나 원본을 삭제하지 않는다."""
 
-from backfills.price_bar_invalid_repair import invalid_reasons
-
+from pipeline.prices.price_validation import invalid_reasons
 
 def validate_bars(bars, expected, start, end):
     """필수 거래일의 완전성과 범위·중복 계약은 제외 처리 전에 검사한다."""

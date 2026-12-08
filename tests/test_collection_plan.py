@@ -1,8 +1,8 @@
 from datetime import datetime, timezone
 
 import pytest
-from pipeline.collection_plan import collection_plan, compare_generation
-from pipeline.durable_requests import CoordinationError, canonical_hash
+from pipeline.execution.collection_plan import collection_plan, compare_generation
+from pipeline.recovery.durable_requests import CoordinationError, canonical_hash
 
 
 def calendar():

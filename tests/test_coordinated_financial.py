@@ -10,14 +10,14 @@ from datetime import datetime, timezone
 import psycopg2
 import pytest
 from collectors.common import LocalPipelineStorage
-from pipeline.coordinated_financial import (
+from pipeline.financial.coordinated_financial import (
     financial_publication_verifier,
     financial_validator,
     publish_financial,
 )
-from pipeline.durable_raw import commit_raw
-from pipeline.durable_requests import Controller, CoordinationError, canonical_hash
-from pipeline.stage_transaction import (
+from pipeline.recovery.durable_raw import commit_raw
+from pipeline.recovery.durable_requests import Controller, CoordinationError, canonical_hash
+from pipeline.recovery.stage_transaction import (
     confirm_publication,
     stage_candidate,
     verify_candidate,

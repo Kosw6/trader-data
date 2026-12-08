@@ -2,10 +2,10 @@ import gzip
 import hashlib
 from copy import deepcopy
 import pytest
-from pipeline.reconciliation_review679 import Tables
-from pipeline.reviewed_financial_mapping672 import digest
-from pipeline.primary_precision707 import BASIS, POLICY
-from pipeline.financial_reconciliation677 import validate_entry
+from pipeline.financial.review.reconciliation_review679 import Tables
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from pipeline.financial.review.primary_precision707 import BASIS, POLICY
+from pipeline.financial.review.financial_reconciliation677 import validate_entry
 
 
 def fixture(root,mixed=False):
@@ -85,7 +85,7 @@ def test_rehashed_documents_need_primary_title_every_comparative_value_and_print
     ('Consolidated Statements of Earnings Segment Operating Results','1',False),
 ])
 def test_explicit_title_layouts_require_company_and_calendar_column_binding(context,cik,accepted):
-    from pipeline.primary_precision707 import primary_heading
+    from pipeline.financial.review.primary_precision707 import primary_heading
     rows=[['2016','2015','2014']]
     if accepted:primary_heading({'cik':cik},rows,context,0)
     else:
@@ -93,11 +93,11 @@ def test_explicit_title_layouts_require_company_and_calendar_column_binding(cont
 
 
 def test_primary_title_inside_leading_table_header_is_bound_before_years():
-    from pipeline.primary_precision707 import primary_heading
+    from pipeline.financial.review.primary_precision707 import primary_heading
     rows=[['Consolidated Statements of Income'],['2016','2015','2014']]
     primary_heading({'cik':'1'},rows,'Company annual financial statements',1)
 
 
 def test_data_row_title_cannot_retroactively_bind_an_earlier_year_header():
-    from pipeline.primary_precision707 import primary_heading
+    from pipeline.financial.review.primary_precision707 import primary_heading
     with pytest.raises(ValueError):primary_heading({'cik':'1'},[['2016','2015','2014'],['Consolidated Statements of Income']],'Segment disclosures',0)

@@ -14,8 +14,8 @@ from collectors.common import (
     build_target_record_key,
     transformed_record_hash,
 )
-from collectors.sec_client import SECClient
-from transformers.sec_transformer import transform_company
+from collectors.sec.sec_client import SECClient
+from transformers.financial.sec_transformer import transform_company
 
 
 LOGGER = logging.getLogger("sec-company-backfill")

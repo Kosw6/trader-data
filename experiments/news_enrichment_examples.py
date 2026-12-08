@@ -3,11 +3,11 @@ import argparse
 import json
 from pathlib import Path
 
-from collectors.article_title import ArticleTitleClient
-from pipeline.news_collection import digest, normalize
-from pipeline.news_enrichment import enrich_observations
-from pipeline.news_targets import select_targets
-from workers.news_enrichment_backfill import ReceiptRepository
+from collectors.news.article_title import ArticleTitleClient
+from pipeline.news.news_collection import digest, normalize
+from pipeline.news.news_enrichment import enrich_observations
+from pipeline.news.news_targets import select_targets
+from workers.maintenance.news_enrichment_backfill import ReceiptRepository
 
 
 def main():

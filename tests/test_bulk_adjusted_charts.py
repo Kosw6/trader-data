@@ -5,7 +5,7 @@ from unittest.mock import patch
 import time
 import requests
 from backfills.bulk_adjusted_charts import batches, request_interval, slow_down_on_provider_error, BackfillKISClient
-from collectors.kis_client import KISClient
+from collectors.kis.kis_client import KISClient
 
 
 class BulkAdjustedChartsTest(unittest.TestCase):

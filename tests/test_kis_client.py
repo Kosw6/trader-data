@@ -2,7 +2,7 @@ import unittest
 from datetime import date
 from decimal import Decimal
 
-from collectors.kis_client import KISAPIError, normalize_daily_price, parse_token_expiry
+from collectors.kis.kis_client import KISAPIError, normalize_daily_price, parse_token_expiry
 
 
 class KISClientTest(unittest.TestCase):

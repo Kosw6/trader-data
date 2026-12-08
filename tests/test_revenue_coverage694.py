@@ -3,9 +3,9 @@ from copy import deepcopy
 from decimal import Decimal
 from pathlib import Path
 import pytest
-from pipeline.revenue_coverage694 import bound_table
-from pipeline.reconciliation_review679 import Tables
-from pipeline.reviewed_financial_mapping672 import digest
+from pipeline.financial.review.revenue_coverage694 import bound_table
+from pipeline.financial.review.reconciliation_review679 import Tables
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
 
 
 def fixture(tmp_path,*,split=False):
@@ -51,7 +51,7 @@ def test_wrong_original_partial_amount_is_not_replaced(tmp_path):
 
 
 def integrated(tmp_path):
-    from pipeline.revenue_coverage694 import BASIS
+    from pipeline.financial.review.revenue_coverage694 import BASIS
     entry,e=fixture(tmp_path,split=True);url=e['url'];other='https://www.sec.gov/Archives/edgar/data/1/000000000112000001/later.htm'
     a=dict(company_id=1,metric_id=2,metric_code='REVENUE',taxonomy='us-gaap',unit='USD',dimensions=None,cik='0000000001',period_start='2009-07-01',period_end='2010-06-30',form_type='10-K',source_tag='SalesRevenueNet',value='70000000',report_date='2010-06-30',filing_date='2010-08-01',accession_number='0000000001-10-000001',source_fact_hash='a'*64,source_url=url,fiscal_year=2010)
     b=dict(a,source_tag='Revenues',value='90000000',report_date='2012-06-30',filing_date='2012-08-01',accession_number='0000000001-12-000001',source_fact_hash='b'*64,source_url=other)
@@ -61,8 +61,8 @@ def integrated(tmp_path):
 
 
 def test_registered_coverage_replays_source_documents_and_preserves_both_values(tmp_path):
-    from pipeline.financial_reconciliation677 import validate_entry
-    from pipeline.revenue_coverage694 import POLICY,BASIS
+    from pipeline.financial.review.financial_reconciliation677 import validate_entry
+    from pipeline.financial.review.revenue_coverage694 import POLICY,BASIS
     rows,entry=integrated(tmp_path);before=deepcopy(rows);a=validate_entry(rows,entry,tmp_path)
     assert a['proof']['policy']==POLICY and a['proof']['review']['basis']==BASIS
     assert a['proof']['restatementClaimed'] is False and 'revenueStandardAdjustment' not in a['proof']['review']
@@ -72,7 +72,7 @@ def test_registered_coverage_replays_source_documents_and_preserves_both_values(
 
 @pytest.mark.parametrize('change',['raw_value','original_document','selected_document','fiscal_year','original_partial'])
 def test_registered_coverage_cannot_change_source_or_filing_identity(tmp_path,change):
-    from pipeline.financial_reconciliation677 import validate_entry
+    from pipeline.financial.review.financial_reconciliation677 import validate_entry
     rows,entry=integrated(tmp_path)
     if change=='raw_value':rows[0]['value']='71000000'
     if change=='original_document':entry['review']['originalCoverageEvidence']['url']=entry['review']['selectedTotalEvidence']['url']

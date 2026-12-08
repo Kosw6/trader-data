@@ -2,10 +2,10 @@ import gzip
 import hashlib
 from copy import deepcopy
 import pytest
-from pipeline.reconciliation_review679 import Tables
-from pipeline.reviewed_financial_mapping672 import digest
-from pipeline.component_gross_error704 import BASIS,POLICY
-from pipeline.financial_reconciliation677 import validate_entry
+from pipeline.financial.review.reconciliation_review679 import Tables
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from pipeline.financial.review.component_gross_error704 import BASIS,POLICY
+from pipeline.financial.review.financial_reconciliation677 import validate_entry
 
 CAUSE=('The Company identified an immaterial prior period error in the presentation of premium subscriptions in its Connected Fitness reporting segment. Subscription revenue was previously recorded net of any related commission. Beginning in the first quarter of 2018, subscription revenue is recorded on a gross basis and the related commission cost is included in selling, general and administrative expense in the consolidated statement of operations. The Company has revised the prior periods to be consistent with the current period presentation resulting in an increase in net revenues and selling, general and administrative expense of $12.7 million and $8.0 million for the years ended December 31, 2017 and 2016, respectively. There was no impact in any period on income (loss) from operations. The Company concluded that the error was not material to any of its previously issued financial statements.')
 

@@ -9,9 +9,9 @@ from backfills.price_bar_invalid_repair import (
     InvalidBar,
     build_repair_rows,
     group_repair_ranges,
-    invalid_reasons,
     resolve_report_dir,
 )
+from pipeline.prices.price_validation import invalid_reasons
 
 from backfills.sec_company_backfill import (
     company_aliases,
@@ -94,7 +94,7 @@ class SECCompanyBackfillTest(unittest.TestCase):
         self.assertEqual("2007-01-09", aliases[1]["valid_to"].isoformat())
 
     def test_orders_reversed_sec_former_name_period(self):
-        """SEC source anomalies must not violate the company_alias period check."""
+        """SEC 원본에 이상이 있어도 company_alias의 기간 제약을 위반하지 않도록 확인한다."""
         valid_from, valid_to, corrected = normalize_alias_period(
             "1995-02-16T00:00:00.000Z",
             "1995-01-27T00:00:00.000Z",
@@ -142,7 +142,7 @@ class SECCompanyBackfillTest(unittest.TestCase):
 
 
 class AssetCompanyMatchBackfillTest(unittest.TestCase):
-    """Verify exact and ambiguous SEC-KIS candidate classification."""
+    """SEC·KIS 후보의 정확한 일치와 모호한 매칭 분류를 검증한다."""
 
     def setUp(self):
         self.assets = [
@@ -213,7 +213,7 @@ class AssetCompanyMatchBackfillTest(unittest.TestCase):
 
 
 class PriceBarBackfillTest(unittest.TestCase):
-    """Verify daily-bar time normalization and half-open batch windows."""
+    """일봉 시각 정규화와 반개방 배치 구간을 검증한다."""
 
     def test_date_only_timestamp_is_utc_midnight(self):
         parsed = parse_timestamp("2024-06-14")
@@ -230,10 +230,10 @@ class PriceBarBackfillTest(unittest.TestCase):
 
 
 class PriceBarInvalidRepairTest(unittest.TestCase):
-    """Verify invalid classification, request grouping, and safe repair selection."""
+    """오류 일봉 분류, 요청 묶음 구성과 안전한 복구 대상 선택을 검증한다."""
 
     def build_invalid(self, trade_date, symbol="XLF"):
-        """Create a compact invalid legacy row used by grouping tests."""
+        """요청 묶음 테스트에 사용할 작은 구형 오류 일봉을 만든다."""
         return InvalidBar(
             asset_id=1,
             exchange_code="NYS",

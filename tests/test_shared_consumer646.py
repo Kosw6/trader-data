@@ -3,7 +3,7 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
-from workers import kafka_pipeline_consumer as worker
+from workers.combined import kafka_pipeline_consumer as worker
 
 
 def test_shutdown_finishes_current_and_does_not_commit_future_record(monkeypatch):
@@ -43,7 +43,7 @@ def test_no_admission_after_stop(monkeypatch):
 
 @pytest.mark.parametrize("kind", ["storage", "sql"])
 def test_uncertain_store_or_sql_is_not_marked_processed(monkeypatch, kind):
-    from collectors.s3_raw import RawStorageError
+    from storage.s3 import RawStorageError
     import psycopg2
     error = RawStorageError("unconfirmed") if kind == "storage" else psycopg2.OperationalError("unconfirmed")
     monkeypatch.setattr(worker, "find_processed_event", lambda *args: None)

@@ -17,8 +17,8 @@ from unittest.mock import patch
 import psycopg2
 import pytest
 from collectors.common import LocalPipelineStorage
-from pipeline.durable_raw import JobGuard, commit_raw
-from pipeline.durable_requests import (
+from pipeline.recovery.durable_raw import JobGuard, commit_raw
+from pipeline.recovery.durable_requests import (
     Controller,
     CoordinationError,
     DurableLease,
@@ -237,7 +237,7 @@ def test_report_response_lost_never_replays(db, provider):
 
 
 def test_existing_raw_metadata_is_not_overwritten(db, tmp_path):
-    from pipeline.durable_raw import insert_raw
+    from pipeline.recovery.durable_raw import insert_raw
 
     raw = source(tmp_path)
     with db.cursor() as cur:
@@ -263,7 +263,7 @@ def test_existing_raw_metadata_is_not_overwritten(db, tmp_path):
 
 
 def test_raw_hash_conflict_rolls_back_receipt(db, tmp_path):
-    from pipeline.durable_raw import insert_raw
+    from pipeline.recovery.durable_raw import insert_raw
 
     raw = source(tmp_path)
     with db.cursor() as cur:
@@ -307,7 +307,7 @@ def test_raw_commit_receipt_atomic_and_replay_blocked(db, tmp_path):
 
 
 def test_expiry_during_raw_write_rolls_back(db, tmp_path):
-    from pipeline import durable_raw
+    from pipeline.recovery import durable_raw
 
     lease = lease_for(p=policy(leaseMs=1000))
     raw = source(tmp_path)
@@ -512,8 +512,9 @@ def test_real_collector_path_raw_commit(
 ):
     from datetime import date
 
-    from collectors import kis_client, sec_client
-    from workers import coordinated_collector as worker
+    from collectors.kis import kis_client
+    from collectors.sec import sec_client
+    from workers.collection import coordinated_collector as worker
 
     url, state = provider
     item = make_item(db)

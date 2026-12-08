@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import requests
 from backfills.bulk_adjusted_charts import BackfillKISClient
-from collectors.kis_client import KISClient
+from collectors.kis.kis_client import KISClient
 
 
 class DropsReusedConnection(BaseHTTPRequestHandler):

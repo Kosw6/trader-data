@@ -1,7 +1,7 @@
 from datetime import date, datetime
 import copy
 import pytest
-from pipeline.residual_diagnostics705 import diagnose, UNIT_REASON
+from pipeline.financial.review.residual_diagnostics705 import diagnose, UNIT_REASON
 
 AS_OF = date(2026, 10, 31)
 
@@ -81,7 +81,7 @@ def test_frozen_metadata_disagreement_is_not_a_value_correction(flags, expected)
 
 def test_report_distinguishes_scope_counts_from_observation_counts(tmp_path):
     import gzip, json
-    from workers.residual_diagnostics705 import report
+    from workers.maintenance.residual_diagnostics705 import report
     s = scope(); s.update(companyId=1, metricId=22, end='2024-12-31',
                           diagnosticFlags={'rawMismatch:form': 7})
     ledger = tmp_path / 'ledger.gz'; resolved = tmp_path / 'resolved.json'
@@ -97,7 +97,7 @@ def test_report_distinguishes_scope_counts_from_observation_counts(tmp_path):
 @pytest.mark.parametrize('failure', ['duplicate_source', 'duplicate_resolved', 'foreign_resolved', 'limit'])
 def test_report_rejects_incomplete_key_reconciliation(tmp_path, failure):
     import gzip, json
-    from workers.residual_diagnostics705 import report
+    from workers.maintenance.residual_diagnostics705 import report
     s = scope(); s.update(companyId=1, metricId=22, end='2024-12-31')
     ledger = tmp_path / 'ledger.gz'; resolved = tmp_path / 'resolved.json'
     with gzip.open(ledger, 'wt', encoding='utf8') as f:
@@ -123,7 +123,7 @@ def form_case():
 
 
 def test_cover_diagnostic_preserves_both_conflicting_forms():
-    from pipeline.residual_diagnostics705 import document_form_disagreement
+    from pipeline.financial.review.residual_diagnostics705 import document_form_disagreement
     row, raw, body, sha = form_case(); before = copy.deepcopy((row, raw))
     r = document_form_disagreement(row, raw, body, sha)
     assert (r['storedForm'], r['rawForm'], r['documentCoverForm']) == ('10-K/A', '10-K', '10-K/A')
@@ -134,7 +134,7 @@ def test_cover_diagnostic_preserves_both_conflicting_forms():
     ('accession', 'wrong'), ('unit', 'EUR'), ('tag', 'SalesRevenueNet'),
     ('value', '124'), ('value', 'NaN'), ('form', '20-F')])
 def test_cover_does_not_override_other_raw_disagreements(field, value):
-    from pipeline.residual_diagnostics705 import document_form_disagreement
+    from pipeline.financial.review.residual_diagnostics705 import document_form_disagreement
     row, raw, body, sha = form_case(); raw[field] = value
     with pytest.raises(ValueError): document_form_disagreement(row, raw, body, sha)
 
@@ -142,7 +142,7 @@ def test_cover_does_not_override_other_raw_disagreements(field, value):
 @pytest.mark.parametrize('change', ['bytes', 'host', 'accession_path', 'cover', 'amendment', 'script_only'])
 def test_cover_requires_bound_document_and_actual_first_form(change):
     import hashlib
-    from pipeline.residual_diagnostics705 import document_form_disagreement
+    from pipeline.financial.review.residual_diagnostics705 import document_form_disagreement
     row, raw, body, sha = form_case()
     if change == 'bytes': body += b'changed'
     elif change == 'host': row['source_url'] = row['source_url'].replace('www.sec.gov', 'other.example')
@@ -159,7 +159,7 @@ def test_cover_requires_bound_document_and_actual_first_form(change):
     ('no_nochange_statement', False), ('script_only', False)])
 def test_exhibit_only_note_does_not_approve_or_infer_a_restated_amount(change, expected):
     import hashlib
-    from pipeline.residual_diagnostics705 import document_form_disagreement
+    from pipeline.financial.review.residual_diagnostics705 import document_form_disagreement
     row, raw, body, sha = form_case()
     note = (b' EXPLANATORY NOTE The purpose of this Amendment No. 1 is solely to furnish '
             b'the Interactive Data files as Exhibit 101, which were inadvertently excluded '

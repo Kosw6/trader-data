@@ -2,11 +2,11 @@ import gzip,hashlib
 from copy import deepcopy
 import pytest
 from tests.test_precision_evidence682 import precision_case
-from pipeline.financial_reconciliation677 import validate_entry
-from pipeline.reconciliation_review679 import Tables
-from pipeline.reviewed_financial_mapping672 import digest
-from pipeline.precision_series684 import BASIS,POLICY,series
-from workers.prepare_precision684 import bindings
+from pipeline.financial.review.financial_reconciliation677 import validate_entry
+from pipeline.financial.review.reconciliation_review679 import Tables
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from pipeline.financial.review.precision_series684 import BASIS,POLICY,series
+from workers.maintenance.prepare_precision684 import bindings
 
 def fixture(tmp_path,dates=False):
  scope,e,_=precision_case(tmp_path);r=e['review'];r['basis']=BASIS;nodes=[]

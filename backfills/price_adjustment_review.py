@@ -3,7 +3,7 @@ import argparse
 import json
 from datetime import date
 from pathlib import Path
-from collectors.kis_client import normalize_daily_price
+from collectors.kis.kis_client import normalize_daily_price
 
 
 def review(raw_bars, adjusted_bars):

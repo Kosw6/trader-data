@@ -1,7 +1,7 @@
 from datetime import date
 from decimal import Decimal
 import pytest
-from pipeline.financial_mapping667 import invalid,proposals,RULES,enqueue_if_enabled
+from pipeline.financial.mapping.financial_mapping667 import invalid,proposals,RULES,enqueue_if_enabled
 TODAY=date(2026,10,30)
 def fact(**kw):
  r=dict(fact_id=1,company_id=1,metric_id=2,metric_code='REVENUE',taxonomy='us-gaap',source_tag='Revenues',unit='USD',period_start='2024-01-01',period_end='2024-12-31',value=Decimal('100.000'),dimensions=None,source_fact_hash='a'*64,accession_number='0001045810-25-000001',filing_date='2025-02-01',report_date='2024-12-31',source_url='https://www.sec.gov/Archives/edgar/data/1045810/000104581025000001/annual.htm',form_type='10-K',cik='0001045810');r.update(kw);return r
@@ -55,7 +55,7 @@ def test_common_sec_etl_enqueues_only_inside_successful_data_transaction(monkeyp
  monkeypatch.setattr(backfill,'upsert_filings',Mock(return_value={}))
  fact_writer=Mock(side_effect=RuntimeError('FACT_WRITE_FAILED')) if fail_before_hook else Mock(return_value={})
  monkeypatch.setattr(backfill,'upsert_financial_facts',fact_writer)
- hook=Mock();monkeypatch.setattr('pipeline.financial_mapping667.enqueue_if_enabled',hook)
+ hook=Mock();monkeypatch.setattr('pipeline.financial.mapping.financial_mapping667.enqueue_if_enabled',hook)
  records={'source_object':[],'filing':[],'financial_fact':[]}
  if fail_before_hook:
   with pytest.raises(RuntimeError,match='FACT_WRITE_FAILED'):
@@ -72,7 +72,7 @@ def test_common_sec_etl_enqueues_only_inside_successful_data_transaction(monkeyp
 
 def test_future_collection_reads_isolated_schema_with_canonical_metric_ids():
  from unittest.mock import Mock
- from pipeline.financial_mapping667 import read_company
+ from pipeline.financial.mapping.financial_mapping667 import read_company
  row=fact(fact_id='control649:10',metric_id=2)
  cur=Mock();cur.description=[(k,) for k in row]
  # Public has no new period yet; collection uses independent physical metric IDs.
@@ -87,7 +87,7 @@ def test_future_collection_reads_isolated_schema_with_canonical_metric_ids():
 
 def test_future_collection_identity_mismatch_is_not_mapped():
  from unittest.mock import Mock
- from pipeline.financial_mapping667 import read_company
+ from pipeline.financial.mapping.financial_mapping667 import read_company
  cur=Mock();cur.description=[];cur.fetchall.return_value=[];cur.fetchone.return_value=('0001045810','0000000001')
  with pytest.raises(ValueError,match='MAPPING_COMPANY_IDENTITY_UNVERIFIED'):
   read_company(cur,1,date(2014,1,1),TODAY)

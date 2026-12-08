@@ -7,9 +7,9 @@ import uuid
 from contextlib import closing
 
 import pytest
-from pipeline.durable_requests import Controller, CoordinationError, canonical_hash
-from workers.coordinated_consumer import TOPIC, consume_once, process_event
-from workers.coordinated_recovery import advance
+from pipeline.recovery.durable_requests import Controller, CoordinationError, canonical_hash
+from workers.etl.coordinated_consumer import TOPIC, consume_once, process_event
+from workers.recovery.coordinated_recovery import advance
 
 from tests.test_coordinated_stages import price_fixture, stages  # noqa: F401
 from tests.test_durable_integration import db, dispatch  # noqa: F401
@@ -64,7 +64,7 @@ def test_calendar_plan_checks_actual_candidate_coverage(stages, tmp_path):
 
 
 def test_scheduler_audits_receipts_and_preserves_pause(stages, tmp_path):
-    from workers.coordinated_scheduler import audit, run_cycle
+    from workers.recovery.coordinated_scheduler import audit, run_cycle
 
     with closing(Controller(os.environ["RECOVERY_TEST_URL"], "test-only")) as api:
         _, first = price_fixture(stages, tmp_path / "one")
@@ -96,7 +96,7 @@ def test_scheduler_audits_receipts_and_preserves_pause(stages, tmp_path):
 @pytest.mark.parametrize("corruption", ["raw_hash", "candidate_hash"])
 def test_complete_receipt_corruption_is_not_success(stages, tmp_path, corruption):
     import requests
-    from workers.coordinated_scheduler import audit
+    from workers.recovery.coordinated_scheduler import audit
 
     with closing(Controller(os.environ["RECOVERY_TEST_URL"], "test-only")) as api:
         plan, payload = event_fixture(stages, tmp_path, api)

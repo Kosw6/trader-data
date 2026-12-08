@@ -8,10 +8,10 @@ from unittest.mock import Mock
 
 import pytest
 
-from collectors.news_http import NewsHTTP, NewsFetchError
-from pipeline.news_collection import parse_rss, parse_gkg, normalize, validate_unit
-from workers.news_collector import collect
-from workers.news_repository import NewsCancelled
+from collectors.news.news_http import NewsHTTP, NewsFetchError
+from pipeline.news.news_collection import parse_rss, parse_gkg, normalize, validate_unit
+from workers.collection.news_collector import collect
+from repositories.news_repository import NewsCancelled
 
 
 def item(provider="RSS"):
@@ -139,10 +139,10 @@ def test_crash_after_raw_registration_resumes_without_provider_request(storage):
 
 def test_raw_tamper_is_global_failure_no_refetch_or_false_success(storage):
     from pathlib import Path
-    from collectors.s3_raw import RawStorageError
+    from storage.s3 import RawStorageError
     repo=Repository();collect(item(),repo,storage,client(),wait=lambda *_:None)
     source=repo.checkpoint["rawSource"]
-    from workers.raw_repository import local_path_from_source_object
+    from repositories.raw_repository import local_path_from_source_object
     Path(local_path_from_source_object(source)).write_bytes(b"tamper")
     c=client()
     with pytest.raises(RawStorageError):collect(item(),repo,storage,c,wait=lambda *_:None)
@@ -190,15 +190,15 @@ def test_transport_size_cap_and_redirects_are_not_success():
 
 
 def test_dispatch_uses_news_worker_and_rejects_combined(monkeypatch):
-    from workers.kafka_dispatcher import dispatch_item
-    fn=Mock(return_value="COLLECTED");monkeypatch.setattr("workers.news_collector.process_item",fn)
+    from workers.combined.kafka_dispatcher import dispatch_item
+    fn=Mock(return_value="COLLECTED");monkeypatch.setattr("workers.collection.news_collector.process_item",fn)
     i=item();assert dispatch_item(None,i)=="COLLECTED";fn.assert_called_once()
     i.parameters["pipelineMode"]="COMBINED"
     with pytest.raises(ValueError):dispatch_item(None,i)
 
 
 def test_unknown_news_failure_does_not_overwrite_or_ack_checkpoint(monkeypatch):
-    from workers import kafka_pipeline_consumer as worker
+    from workers.combined import kafka_pipeline_consumer as worker
     monkeypatch.setattr(worker,"find_processed_event",lambda *_:None)
     monkeypatch.setattr(worker,"claim_queued_item_by_id",lambda *_,**kw:item())
     monkeypatch.setattr(worker,"dispatch_item",Mock(side_effect=RuntimeError("unclassified")))
@@ -211,7 +211,7 @@ def test_unknown_news_failure_does_not_overwrite_or_ack_checkpoint(monkeypatch):
 
 
 def test_disabled_news_does_not_touch_database_or_network(monkeypatch):
-    from workers.news_collector import process_item
+    from workers.collection.news_collector import process_item
     monkeypatch.setenv("NEWS_COLLECTION_ENABLED","false")
     connection=Mock()
     with pytest.raises(RuntimeError,match="DISABLED"):process_item(connection,item())
@@ -228,7 +228,7 @@ def test_contract_mismatch_on_resume_never_fetches(storage):
 def test_repository_reservation_commits_before_external_wait():
     from datetime import datetime,timezone
     from unittest.mock import MagicMock
-    from workers.news_repository import NewsRepository
+    from repositories.news_repository import NewsRepository
     conn=MagicMock();cursor=conn.cursor.return_value.__enter__.return_value
     cursor.rowcount=1;cursor.fetchone.return_value=(datetime.now(timezone.utc),)
     c={"attempts":1}
@@ -241,7 +241,7 @@ def test_repository_reservation_commits_before_external_wait():
 
 def test_repository_finalization_does_not_overwrite_candidate_and_preserves_cancel(monkeypatch):
     from unittest.mock import MagicMock
-    from workers.news_repository import NewsRepository
+    from repositories.news_repository import NewsRepository
     import psycopg2.extras
     conn=MagicMock();cursor=conn.cursor.return_value.__enter__.return_value
     cursor.rowcount=1;cursor.fetchone.side_effect=[("CANCEL_REQUESTED",),("RUNNING",1),("CANCELLED",)]
@@ -254,7 +254,7 @@ def test_repository_finalization_does_not_overwrite_candidate_and_preserves_canc
 
 def test_repository_commit_failure_propagates_instead_of_marking_success(monkeypatch):
     from unittest.mock import MagicMock
-    from workers.news_repository import NewsRepository
+    from repositories.news_repository import NewsRepository
     conn=MagicMock();cursor=conn.cursor.return_value.__enter__.return_value
     cursor.rowcount=1;cursor.fetchone.side_effect=[("RUNNING",),("RUNNING",1),("SUCCESS",)]
     conn.commit.side_effect=RuntimeError("commit unknown")
@@ -264,7 +264,7 @@ def test_repository_commit_failure_propagates_instead_of_marking_success(monkeyp
 
 def test_stale_worker_cannot_publish_after_item_is_reclaimed(monkeypatch):
     from unittest.mock import MagicMock
-    from workers.news_repository import NewsRepository
+    from repositories.news_repository import NewsRepository
     import psycopg2.extras
     conn=MagicMock();cursor=conn.cursor.return_value.__enter__.return_value
     cursor.fetchone.side_effect=[("RUNNING",),("RUNNING",2)]

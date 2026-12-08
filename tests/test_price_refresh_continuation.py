@@ -1,7 +1,7 @@
 import copy
 
 import pytest
-from pipeline.price_refresh_continuation import (
+from pipeline.prices.price_refresh_continuation import (
     Continuation,
     SafetyStop,
     remaining_targets,

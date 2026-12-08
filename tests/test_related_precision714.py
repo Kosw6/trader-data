@@ -2,10 +2,10 @@ import gzip,hashlib
 from copy import deepcopy
 from decimal import Decimal
 import pytest
-from pipeline.related_precision714 import CONTRACT,BASIS,POLICY,FOOTNOTE,vector,pension_footnote
-from pipeline.reconciliation_review679 import Tables
-from pipeline.reviewed_financial_mapping672 import digest
-from pipeline.financial_reconciliation677 import validate_entry
+from pipeline.financial.review.related_precision714 import CONTRACT,BASIS,POLICY,FOOTNOTE,vector,pension_footnote
+from pipeline.financial.review.reconciliation_review679 import Tables
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from pipeline.financial.review.financial_reconciliation677 import validate_entry
 
 
 def fixture(root,index=1,old=None,new=None):

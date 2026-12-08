@@ -20,8 +20,8 @@ from collectors.common import (
     build_target_record_key,
     transformed_record_hash,
 )
-from collectors.sec_client import SECClient
-from transformers.sec_transformer import (
+from collectors.sec.sec_client import SECClient
+from transformers.financial.sec_transformer import (
     TRANSFORMER_NAME,
     TRANSFORMER_VERSION,
     transform_filings,
@@ -751,11 +751,11 @@ def apply_company_financials(connection, target, records, processed_at, stats, s
                     fact,
                     processed_at,
                 )
-        from pipeline.financial_mapping667 import enqueue_if_enabled
+        from pipeline.financial.mapping.financial_mapping667 import enqueue_if_enabled
         enqueue_if_enabled(cursor, target["company_id"])
         # Queue row -> company advisory lock matches mapper lock ordering.
         # The queue and its raw proof become visible together only at commit.
-        from pipeline.financial_history674 import capture_collected_evidence
+        from pipeline.financial.mapping.financial_history674 import capture_collected_evidence
         capture_collected_evidence(cursor, target, records)
     connection.commit()
 

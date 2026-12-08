@@ -1,8 +1,8 @@
-"""Explicitly approved, finite provider smoke; never enabled by default.
+"""명시적으로 승인한 제한된 공급자 실검증이며 기본으로 활성화하지 않는다.
 
-Only the Go throwaway-DB bridge can run this. Real public raw evidence is retained;
-credentials stay in memory. No provider retries, live DB or jobs. Only the separate
-approved-kis-455 opt-in permits bounded token renewal within its request budget.
+Go의 폐기용 DB 연동 경로에서만 실행한다. 실제 공개 원본 근거는 보존하고 자격증명은
+메모리에만 둔다. 공급자 재시도·운영 DB·기존 작업은 사용하지 않는다. 별도의
+approved-kis-455 옵션만 요청 예산 안에서 제한적인 토큰 갱신을 허용한다.
 """
 # ruff: noqa: F811 -- imported pytest fixtures
 
@@ -18,10 +18,10 @@ import pytest
 from collectors.common import LocalPipelineStorage
 from collectors.policy_clients import PolicyKISClient, PolicySECClient
 from dotenv import dotenv_values
-from pipeline.durable_raw import commit_raw
-from pipeline.durable_requests import Controller, DurableSession, canonical_hash
-from workers.coordinated_recovery import advance
-from workers.kis_price_worker import write_raw_pages
+from pipeline.recovery.durable_raw import commit_raw
+from pipeline.recovery.durable_requests import Controller, DurableSession, canonical_hash
+from workers.recovery.coordinated_recovery import advance
+from collectors.kis.raw import write_raw_pages
 
 from tests.test_coordinated_stages import stages  # noqa: F401
 from tests.test_durable_integration import (  # noqa: F401

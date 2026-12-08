@@ -2,8 +2,8 @@ import unittest
 from unittest.mock import Mock, patch
 
 import requests
-from collectors.kis_client import KISClient
-from collectors.kis_diagnostics import error_metadata
+from collectors.kis.kis_client import KISClient
+from collectors.kis.kis_diagnostics import error_metadata
 
 
 class KISDiagnosticsTest(unittest.TestCase):

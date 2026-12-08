@@ -1,7 +1,7 @@
 import copy
 import unittest
 from datetime import datetime,timezone
-from transformers.sec_transformer import TARGET_FORMS,transform_filings,transform_financial_facts
+from transformers.financial.sec_transformer import TARGET_FORMS,transform_filings,transform_financial_facts
 
 NOW=datetime(2026,10,21,tzinfo=timezone.utc)
 

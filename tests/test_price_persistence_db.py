@@ -6,8 +6,8 @@ from datetime import datetime, timezone
 from decimal import Decimal
 
 import psycopg2
-from workers.kis_price_worker import upsert_price_bar_lineage
-from workers.price_persistence import persist_price_rows
+from repositories.price_lineage_repository import upsert_price_bar_lineage
+from pipeline.prices.price_persistence import persist_price_rows
 
 
 @unittest.skipUnless(os.getenv("TEST_PRICE_DSN"), "로컬 DB 통합 테스트 명시 실행 필요")

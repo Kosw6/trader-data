@@ -13,8 +13,8 @@ except ModuleNotFoundError:
         """python-dotenv가 없는 환경에서는 이미 설정된 환경 변수만 사용한다."""
         return False
 
-from collectors.bls_client import BLSClient
-from collectors.bls_collector import collect_bls
+from collectors.bls.bls_client import BLSClient
+from collectors.bls.bls_collector import collect_bls
 from collectors.common import LocalPipelineStorage, build_target_record_key
 
 

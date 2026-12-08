@@ -1,11 +1,11 @@
 import gzip,hashlib,json
 from copy import deepcopy
 import pytest
-import pipeline.biomerica_total730 as m
-from pipeline.financial_history674 import raw_index
-from pipeline.reconciliation_review679 import Tables
-from pipeline.reviewed_financial_mapping672 import digest
-from pipeline.financial_reconciliation677 import validate_entry
+import pipeline.financial.review.biomerica_total730 as m
+from pipeline.financial.mapping.financial_history674 import raw_index
+from pipeline.financial.review.reconciliation_review679 import Tables
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from pipeline.financial.review.financial_reconciliation677 import validate_entry
 
 TITLE='BIOMERICA, INC. AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF OPERATIONS AND COMPREHENSIVE INCOME (LOSS)'
 NOTE='8. BUSINESS SEGMENTS Geographic information regarding net sales is approximately as follows:'

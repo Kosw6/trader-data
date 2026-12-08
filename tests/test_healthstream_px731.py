@@ -1,11 +1,11 @@
 import gzip,hashlib,json
 from copy import deepcopy
 import pytest
-import pipeline.healthstream_px731 as m
-from pipeline.financial_history674 import raw_index
-from pipeline.reconciliation_review679 import Tables
-from pipeline.reviewed_financial_mapping672 import digest
-from pipeline.financial_reconciliation677 import validate_entry
+import pipeline.financial.review.healthstream_px731 as m
+from pipeline.financial.mapping.financial_history674 import raw_index
+from pipeline.financial.review.reconciliation_review679 import Tables
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from pipeline.financial.review.financial_reconciliation677 import validate_entry
 
 TITLE='HEALTHSTREAM, INC. CONSOLIDATED STATEMENTS OF INCOME (In thousands, except per share data)'
 PX=m.PX_CAUSE+' The following table presents the financial results of the PX business (in thousands):'

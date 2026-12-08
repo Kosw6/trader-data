@@ -1,5 +1,5 @@
 import pytest
-from collectors.google_news_rss import parse_feed
+from collectors.news.google_news_rss import parse_feed
 
 
 def feed(date='Fri, 30 Dec 2016 13:05:00 GMT'):

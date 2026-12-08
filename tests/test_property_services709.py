@@ -1,9 +1,9 @@
 import gzip,hashlib
 from decimal import Decimal
 import pytest
-from pipeline.property_services709 import statement,CONTRACT
-from pipeline.reconciliation_review679 import Tables
-from pipeline.reviewed_financial_mapping672 import digest
+from pipeline.financial.review.property_services709 import statement,CONTRACT
+from pipeline.financial.review.reconciliation_review679 import Tables
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
 
 def fixture(root,old=None,new=None):
     rows=[[''],[''],['','Year Ended December 31,'],['','2016','2015','2014'],['REVENUES:'],['Property','5713126','4680388','4006854'],['Services','72542','91128','93194'],['Total operating revenues','5785668','4771516','4100048']]

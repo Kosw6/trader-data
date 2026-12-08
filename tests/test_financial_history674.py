@@ -4,14 +4,14 @@ from decimal import Decimal
 from unittest.mock import Mock
 import pytest
 from collectors.common import content_hash
-from pipeline.financial_history674 import raw_index,unchanged_approval,scope_hash,capture_collected_evidence,store_evidence
+from pipeline.financial.mapping.financial_history674 import raw_index,unchanged_approval,scope_hash,capture_collected_evidence,store_evidence
 
 ASOF=date(2026,10,30)
 SOURCE={'canonicalJsonSha256':'d'*64,'objectUri':'s3://approved-sec-archive/company.json'}
 CONTRACT='RevenueFromContractWithCustomerExcludingAssessedTax'
 
 def example(code='REVENUE',original_tag='SalesRevenueNet'):
-    from pipeline.financial_mapping667 import RULES
+    from pipeline.financial.mapping.financial_mapping667 import RULES
     unit,tags=RULES[code];tag=CONTRACT if code=='REVENUE' else sorted(tags)[0]
     if code!='REVENUE':original_tag=tag
     payload={'cik':1045810,'facts':{'us-gaap':{}}};rows=[]
@@ -85,7 +85,7 @@ def test_hash_never_rounds_sql_numeric_precision():
 
 @pytest.mark.parametrize('change',['none','source_changed','global_mapping','reviewed_mapping','inactive_approval'])
 def test_repair_mode_only_applies_current_raw_evidence_and_preserves_existing_history(monkeypatch,change):
-    from pipeline import financial_history674 as history
+    from pipeline.financial.mapping import financial_history674 as history
     rows,payload=example();d=unchanged_approval(rows,raw_index(payload,1045810),SOURCE,today=ASOF)
     monkeypatch.setenv('FINANCIAL_HISTORY_RAW_ENABLED','true')
     monkeypatch.setattr(history,'read_rows',lambda *args:rows)
@@ -102,7 +102,7 @@ def test_repair_mode_only_applies_current_raw_evidence_and_preserves_existing_hi
     assert not any('UPDATE' in c.args[0] or 'INSERT' in c.args[0] for c in cur.execute.call_args_list)
 
 def test_repair_job_cannot_fall_back_to_unverified_primary_rules_when_feature_is_disabled(monkeypatch):
-    from pipeline.financial_history674 import merge_verified_history
+    from pipeline.financial.mapping.financial_history674 import merge_verified_history
     monkeypatch.delenv('FINANCIAL_HISTORY_RAW_ENABLED',raising=False)
     with pytest.raises(ValueError,match='RAW_HISTORY_FEATURE_DISABLED'):
         merge_verified_history(Mock(),1,date(2024,1,1),ASOF,False,[{'outcome':'APPROVE'}],repair_only=True)
@@ -119,16 +119,16 @@ def test_etl_queue_and_raw_proof_share_commit_and_mapper_lock_order(monkeypatch)
     connection=MagicMock();events=[]
     for name in ['seed_financial_metrics','upsert_filings','upsert_financial_facts']:
         monkeypatch.setattr(backfill,name,lambda *a,**kw:{})
-    monkeypatch.setattr('pipeline.financial_mapping667.enqueue_if_enabled',lambda *a:events.append('queue'))
+    monkeypatch.setattr('pipeline.financial.mapping.financial_mapping667.enqueue_if_enabled',lambda *a:events.append('queue'))
     def proof(*args):
         connection.commit.assert_not_called();events.append('raw_proof')
-    monkeypatch.setattr('pipeline.financial_history674.capture_collected_evidence',proof)
+    monkeypatch.setattr('pipeline.financial.mapping.financial_history674.capture_collected_evidence',proof)
     backfill.apply_company_financials(connection,{'company_id':1},{'source_object':[],'filing':[],'financial_fact':[]},None,Counter(),[])
     assert events==['queue','raw_proof'];connection.commit.assert_called_once()
 
 @pytest.mark.parametrize('fresh',[True,False])
 def test_existing_auto_history_rechecks_new_sources_and_holds_unverified_changes(monkeypatch,fresh):
-    from pipeline import financial_history674 as history
+    from pipeline.financial.mapping import financial_history674 as history
     rows,payload=example();old=unchanged_approval(rows,raw_index(payload,1045810),SOURCE,today=ASOF)
     # A new immutable observation identity changes the scope fingerprint.
     rows[0]['fact_id']=99
@@ -143,7 +143,7 @@ def test_existing_auto_history_rechecks_new_sources_and_holds_unverified_changes
 
 @pytest.mark.parametrize('existing',['none','our_verified_policy','legacy_review'])
 def test_future_collection_raw_payload_really_reaches_the_evidence_recorder(monkeypatch,existing):
-    from pipeline import financial_history674 as history
+    from pipeline.financial.mapping import financial_history674 as history
     rows,payload=example();original=deepcopy(payload)
     monkeypatch.setenv('FINANCIAL_HISTORY_RAW_ENABLED','true');monkeypatch.setattr(history,'read_rows',lambda *a:rows)
     cur=Mock();mappings=[] if existing=='none' else [(2,date(2024,12,31),date(2024,12,31))]
@@ -157,7 +157,7 @@ def test_future_collection_raw_payload_really_reaches_the_evidence_recorder(monk
     if plans:assert plans[0]['source_tag']==CONTRACT and plans[0]['proof']['rawSource']['canonicalJsonSha256']==content_hash(payload)
 
 def test_corrupted_future_raw_object_cannot_record_evidence(monkeypatch):
-    from pipeline import financial_history674 as history
+    from pipeline.financial.mapping import financial_history674 as history
     rows,payload=example();monkeypatch.setenv('FINANCIAL_HISTORY_RAW_ENABLED','true')
     monkeypatch.setattr(history,'read_rows',lambda *a:rows);recorder=Mock();monkeypatch.setattr(history,'store_evidence',recorder)
     cur=Mock();cur.fetchall.side_effect=[[],[]]
@@ -168,7 +168,7 @@ def test_corrupted_future_raw_object_cannot_record_evidence(monkeypatch):
 
 def test_kafka_etl_preserves_verified_raw_payload_until_the_transactional_hook(monkeypatch):
     from types import SimpleNamespace
-    from workers import sec_financial_etl_worker as etl
+    from workers.etl import sec_financial_etl_worker as etl
     _,payload=example();submissions={'cik':'0001045810','filings':{'recent':{}}}
     sources=[{'id':1,'data_type':'SUBMISSIONS','object_uri':'s3://raw/submissions','parameters':{}},
              {'id':2,'data_type':'COMPANY_FACTS','object_uri':SOURCE['objectUri'],'content_hash':content_hash(payload)}]
@@ -183,7 +183,7 @@ def test_kafka_etl_preserves_verified_raw_payload_until_the_transactional_hook(m
 
 @pytest.mark.parametrize('form,allowed',[('10-K',True),('10-Q',False)])
 def test_annual_go_scope_requires_original_annual_report_even_for_instant_metrics(monkeypatch,form,allowed):
-    from pipeline import financial_history674 as history
+    from pipeline.financial.mapping import financial_history674 as history
     rows,payload=example('ASSETS')
     if form=='10-Q':
         observations=payload['facts']['us-gaap']['Assets']['units']['USD']
@@ -197,7 +197,7 @@ def test_annual_go_scope_requires_original_annual_report_even_for_instant_metric
     assert len(result)==int(allowed)
 
 def test_annual_year_end_can_keep_corroborated_q4_facts_under_the_same_tag(monkeypatch):
-    from pipeline import financial_history674 as history
+    from pipeline.financial.mapping import financial_history674 as history
     rows,payload=example()
     for i,(tag,year) in enumerate([('SalesRevenueNet',2025),(CONTRACT,2026)]):
         obs={'start':'2024-10-01','end':'2024-12-31','val':25,'accn':f'0001045810-{str(year)[2:]}-000001','filed':f'{year}-02-01','form':'10-K','fy':year-1,'fp':'FY'}

@@ -7,13 +7,13 @@ from collectors.common import (
     build_lineage_record,
     build_target_record_key,
 )
-from transformers.bls_transformer import (
+from transformers.macro.bls_transformer import (
     release_type_for_title,
     transform_observation_statuses,
     transform_observation_vintages,
     transform_observations,
 )
-from transformers.sec_transformer import (
+from transformers.financial.sec_transformer import (
     normalize_exchange,
     transform_company,
     transform_filings,

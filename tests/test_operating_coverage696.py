@@ -1,10 +1,10 @@
 import gzip,hashlib
 from copy import deepcopy
 import pytest
-from pipeline.revenue_coverage694 import bound_table,BASIS
-from pipeline.reconciliation_review679 import Tables
-from pipeline.reviewed_financial_mapping672 import digest
-from pipeline.financial_reconciliation677 import validate_entry
+from pipeline.financial.review.revenue_coverage694 import bound_table,BASIS
+from pipeline.financial.review.reconciliation_review679 import Tables
+from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from pipeline.financial.review.financial_reconciliation677 import validate_entry
 
 
 def fixture(tmp_path):

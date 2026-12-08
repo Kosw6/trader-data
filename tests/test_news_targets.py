@@ -4,8 +4,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from pipeline.news_targets import select_targets,validate_targets
-from pipeline.news_collection import validate_unit,normalize
+from pipeline.news.news_targets import select_targets,validate_targets
+from pipeline.news.news_collection import validate_unit,normalize
 
 
 def parameters(provider="GDELT"):

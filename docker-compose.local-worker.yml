@@ -5,7 +5,7 @@
 #   docker compose -f docker-compose.local-worker.yml up -d trader-python-worker
 #
 # 특정 worker 모듈로 실행하고 싶을 때:
-#   $env:WORKER_MODULE="workers.kis_price_etl_worker"
+#   $env:WORKER_MODULE="workers.etl.kis_price_etl_worker"
 #   docker compose -f docker-compose.local-worker.yml up -d --force-recreate trader-python-worker
 
 name: trader-data-local-worker
@@ -35,8 +35,8 @@ services:
       PYTHONPATH: "/app"
 
       # 기본은 기존 JOB_ITEM_QUEUED consumer입니다.
-      # 예: workers.kis_price_etl_worker, workers.bls_macro_etl_worker, workers.sec_financial_etl_worker
-      WORKER_MODULE: "${WORKER_MODULE:-workers.kafka_pipeline_consumer}"
+      # 예: workers.etl.kis_price_etl_worker, workers.etl.bls_macro_etl_worker, workers.etl.sec_financial_etl_worker
+      WORKER_MODULE: "${WORKER_MODULE:-workers.combined.kafka_pipeline_consumer}"
 
       # 필요하면 worker별 인자를 주입합니다. 비워두면 각 worker가 환경변수 기본값을 사용합니다.
       # 예: --max-records 1

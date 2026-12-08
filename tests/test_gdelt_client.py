@@ -3,7 +3,7 @@ import json
 import zipfile
 import pytest
 import requests
-from collectors.gdelt_client import GdeltClient,GdeltError,DOC,parse_doc,parse_gkg,labels
+from collectors.news.gdelt_client import GdeltClient,GdeltError,DOC,parse_doc,parse_gkg,labels
 
 PARAMS=dict(query='Nvidia',mode='artlist',format='json',maxrecords=5)
 
