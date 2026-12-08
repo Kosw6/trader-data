@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from pipeline.financial.coordinated_financial import TAGS, official_values
-from pipeline.prices.coordinated_price import load_raw
+from pipeline.readers.raw_reader import load_raw
 from pipeline.recovery.durable_requests import CoordinationError, canonical_hash
 from pipeline.recovery.stage_transaction import apply_phase
 

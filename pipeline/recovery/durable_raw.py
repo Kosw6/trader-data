@@ -3,14 +3,13 @@
 import json
 import threading
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
-from urllib.request import url2pathname
 
 import psycopg2
 
 from collectors.common import content_hash
 from pipeline.execution.db_connections import independent_connection
 from pipeline.recovery.durable_requests import CoordinationError, canonical_hash
+from storage.file_uri import file_uri_to_path
 
 
 class JobGuard:
@@ -65,12 +64,12 @@ def verify_files(sources, root):
         raise CoordinationError("review_required")
     root = Path(root).resolve()
     for source in sources:
-        uri = urlsplit(source["object_uri"])
-        path = Path(url2pathname(unquote(uri.path))).resolve()
+        try:
+            path = file_uri_to_path(source["object_uri"]).resolve()
+        except ValueError:
+            raise CoordinationError("invalid_contract") from None
         if (
-            uri.scheme != "file"
-            or uri.netloc
-            or source["storage_backend"] != "LOCAL"
+            source["storage_backend"] != "LOCAL"
             or not path.is_relative_to(root)
         ):
             raise CoordinationError("invalid_contract")

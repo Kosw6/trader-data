@@ -3,9 +3,6 @@
 import json
 from datetime import date, datetime
 from decimal import Decimal
-from pathlib import Path
-from urllib.parse import unquote, urlsplit
-from urllib.request import url2pathname
 
 from backfills.chart_snapshot_selection import select_snapshot_bars
 from collectors.common import content_hash
@@ -13,41 +10,7 @@ from collectors.kis.kis_client import normalize_daily_price
 
 from pipeline.recovery.durable_requests import CoordinationError, canonical_hash
 from pipeline.recovery.stage_transaction import apply_phase
-
-
-def load_raw(cur, work_key, allowed_root, *, locking=True):
-    cur.execute(
-        "SELECT sources,contract FROM pipeline_recovery_raw_intent WHERE work_key=%s",
-        (work_key,),
-    )
-    row = cur.fetchone()
-    if not row:
-        raise CoordinationError("review_required")
-    sources, contract = row
-    loaded = []
-    for source in sources:
-        cur.execute(
-            "SELECT object_uri,object_size,content_hash,provider,data_type FROM source_object WHERE id=%s"
-            + (" FOR SHARE" if locking else ""),
-            (source["id"],),
-        )
-        meta = cur.fetchone()
-        if not meta or meta[1:3] != (source["size"], source["hash"]):
-            raise CoordinationError("contract_conflict")
-        uri = urlsplit(meta[0])
-        path = Path(url2pathname(unquote(uri.path))).resolve()
-        if (
-            uri.scheme != "file"
-            or uri.netloc
-            or not path.is_relative_to(Path(allowed_root).resolve())
-        ):
-            raise CoordinationError("invalid_contract")
-        raw = path.read_bytes()
-        payload = json.loads(raw)
-        if len(raw) != meta[1] or content_hash(payload) != meta[2]:
-            raise CoordinationError("contract_conflict")
-        loaded.append((source, meta[3], meta[4], payload))
-    return contract, loaded
+from pipeline.readers.raw_reader import load_raw
 
 
 def price_content(cur, plan, allowed_root):

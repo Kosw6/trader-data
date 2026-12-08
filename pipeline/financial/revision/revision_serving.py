@@ -4,7 +4,7 @@ from datetime import date, datetime, timezone
 
 from psycopg2.extras import Json
 
-from pipeline.prices.coordinated_price import load_raw
+from pipeline.readers.raw_reader import load_raw
 from pipeline.recovery.durable_requests import CoordinationError, canonical_hash
 from pipeline.financial.revision.financial_revision import revision_publication_verifier
 
