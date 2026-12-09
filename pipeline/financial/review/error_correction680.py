@@ -7,7 +7,7 @@ from decimal import Decimal
 from datetime import datetime
 from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval
 from utils.serialization.evidence_hash import digest
-from pipeline.financial.review.reconciliation_review679 import Tables,numeric
+from utils.parsing.financial_table_parser import Tables, numeric
 
 POLICY='sec-reviewed-error-correction680-v1'
 BASIS='EXPLICIT_ERROR_CORRECTION'

@@ -55,7 +55,7 @@ def adoption(binding,root):
     if path.is_symlink():raise ValueError('HEALTHSTREAM_ADOPTION_PATH731')
     with gzip.open(path,'rb') as f:body=f.read(32*1024**2+1)
     if len(body)>32*1024**2 or hashlib.sha256(body).hexdigest()!=binding['sha256']:raise ValueError('HEALTHSTREAM_ADOPTION_BYTES731')
-    from pipeline.financial.review.reconciliation_review679 import Tables
+    from utils.parsing.financial_table_parser import Tables
     class Visible(Tables):
         def __init__(self):super().__init__();self.visible=[]
         def handle_data(self,data):

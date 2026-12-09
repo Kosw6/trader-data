@@ -12,7 +12,7 @@ from decimal import Decimal
 from pipeline.financial.mapping.financial_history674 import raw_index
 from pipeline.financial.mapping.financial_mapping667 import invalid
 from pipeline.financial.review.legacy_statement_total699 import document, clean
-from pipeline.financial.review.reconciliation_review679 import numeric
+from utils.parsing.financial_table_parser import numeric
 from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval
 from utils.serialization.evidence_hash import digest
 from pipeline.financial.review.yelp_source720 import source_evidence, SOURCE_SHA256, URL

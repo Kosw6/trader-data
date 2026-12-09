@@ -3,7 +3,7 @@ from copy import deepcopy
 from decimal import Decimal
 import pytest
 import pipeline.financial.review.extr_restatement725 as m
-from pipeline.financial.review.reconciliation_review679 import Tables
+from utils.parsing.financial_table_parser import Tables
 from utils.serialization.evidence_hash import digest
 from pipeline.financial.review.original_sec_scope725 import verify
 from pipeline.financial.mapping.financial_history674 import raw_index

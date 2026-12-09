@@ -2,7 +2,7 @@ import hashlib
 from copy import deepcopy
 import pytest
 import pipeline.financial.review.known_corrections712 as policy
-from pipeline.financial.review.reconciliation_review679 import Tables
+from utils.parsing.financial_table_parser import Tables
 from utils.serialization.evidence_hash import digest
 
 def fixture(monkeypatch,change=None):

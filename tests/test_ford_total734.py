@@ -4,7 +4,7 @@ import pytest
 import pipeline.financial.review.ford_total734 as m
 from pipeline.financial.mapping.financial_history674 import raw_index
 from pipeline.financial.review.financial_reconciliation677 import validate_entry
-from pipeline.financial.review.reconciliation_review679 import Tables
+from utils.parsing.financial_table_parser import Tables
 from utils.serialization.evidence_hash import digest
 
 TITLE='FORD MOTOR COMPANY AND SUBSIDIARIES CONSOLIDATED INCOME STATEMENT (in millions, except per share amounts)'

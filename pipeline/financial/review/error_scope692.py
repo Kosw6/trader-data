@@ -2,7 +2,7 @@
 import re
 from datetime import date,datetime
 from decimal import Decimal
-from pipeline.financial.review.reconciliation_review679 import Tables
+from utils.parsing.financial_table_parser import Tables
 from utils.serialization.evidence_hash import digest
 
 POLICY='sec-bound-structured-error692-v1'

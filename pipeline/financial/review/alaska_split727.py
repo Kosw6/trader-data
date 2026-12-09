@@ -7,7 +7,7 @@ It never derives EPS from rounded net income or changes any price observations.
 import gzip, hashlib, re
 from decimal import Decimal
 from pipeline.financial.review.legacy_statement_total699 import document, clean
-from pipeline.financial.review.reconciliation_review679 import numeric
+from utils.parsing.financial_table_parser import numeric
 from utils.serialization.evidence_hash import digest
 from pipeline.financial.mapping.reviewed_metric_identity726 import checked_identity
 from pipeline.financial.review.original_sec_scope725 import verify
@@ -58,7 +58,7 @@ def split_cause(e,root):
     if path.is_symlink():raise ValueError('ALASKA_SPLIT_SOURCE_PATH727')
     with gzip.open(path,'rb') as f:body=f.read(32*1024**2+1)
     if len(body)>32*1024**2 or hashlib.sha256(body).hexdigest()!=e['sha256']:raise ValueError('ALASKA_SPLIT_SOURCE_BYTES727')
-    from pipeline.financial.review.reconciliation_review679 import Tables
+    from utils.parsing.financial_table_parser import Tables
     class Visible(Tables):
         def __init__(self):super().__init__();self.visible=[]
         def handle_data(self,data):

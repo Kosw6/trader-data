@@ -9,7 +9,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from utils.serialization.evidence_hash import digest
 from pipeline.financial.review.original_sec_scope725 import verify
 from pipeline.financial.review.legacy_statement_total699 import document, clean
-from pipeline.financial.review.reconciliation_review679 import numeric
+from utils.parsing.financial_table_parser import numeric
 
 ALPHABET='REVIEWED_ALPHABET_2017_ORIGINAL_PRIMARY_WITNESS20261101'
 TESLA='REVIEWED_TESLA_2018_ANNUAL_Q4_PRECISION20261101'

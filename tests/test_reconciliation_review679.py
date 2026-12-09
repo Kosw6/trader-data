@@ -2,7 +2,8 @@ import gzip,json
 from copy import deepcopy
 import pytest
 from unittest.mock import MagicMock
-from pipeline.financial.review.reconciliation_review679 import candidate,review_cards,numeric
+from pipeline.financial.review.reconciliation_review679 import candidate, review_cards
+from utils.parsing.financial_table_parser import numeric
 from workers.maintenance.review_reconciliation679 import run
 from pipeline.financial.review.financial_reconciliation677 import discover_company
 from utils.serialization.evidence_hash import digest

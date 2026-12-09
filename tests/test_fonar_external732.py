@@ -3,7 +3,7 @@ from copy import deepcopy
 import pytest
 import pipeline.financial.review.fonar_external732 as m
 from pipeline.financial.mapping.financial_history674 import raw_index
-from pipeline.financial.review.reconciliation_review679 import Tables
+from utils.parsing.financial_table_parser import Tables
 from utils.serialization.evidence_hash import digest
 from pipeline.financial.review.financial_reconciliation677 import validate_entry
 

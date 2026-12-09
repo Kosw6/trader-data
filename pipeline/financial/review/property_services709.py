@@ -2,7 +2,7 @@
 from decimal import Decimal
 import re
 from pipeline.financial.review.legacy_statement_total699 import document,clean
-from pipeline.financial.review.reconciliation_review679 import numeric
+from utils.parsing.financial_table_parser import numeric
 
 BASIS='REVIEWED_PRIMARY_PROPERTY_SERVICES_TOTAL_PRECISION'
 CONTRACT='PRIMARY_PROPERTY_PLUS_SERVICES709_V1'

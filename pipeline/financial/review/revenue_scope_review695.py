@@ -2,7 +2,7 @@
 import hashlib,re
 from collections import OrderedDict
 from decimal import Decimal
-from pipeline.financial.review.reconciliation_review679 import Tables,numeric
+from utils.parsing.financial_table_parser import Tables, numeric
 from pipeline.financial.review.bound_reconciliation685 import period_years,norm
 from utils.serialization.evidence_hash import digest
 

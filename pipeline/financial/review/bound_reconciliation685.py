@@ -5,7 +5,7 @@ import html
 import re
 from datetime import datetime
 from decimal import Decimal
-from pipeline.financial.review.reconciliation_review679 import Tables, numeric
+from utils.parsing.financial_table_parser import Tables, numeric
 from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval
 from utils.serialization.evidence_hash import digest
 

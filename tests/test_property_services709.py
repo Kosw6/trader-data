@@ -2,7 +2,7 @@ import gzip,hashlib
 from decimal import Decimal
 import pytest
 from pipeline.financial.review.property_services709 import statement,CONTRACT
-from pipeline.financial.review.reconciliation_review679 import Tables
+from utils.parsing.financial_table_parser import Tables
 from utils.serialization.evidence_hash import digest
 
 def fixture(root,old=None,new=None):

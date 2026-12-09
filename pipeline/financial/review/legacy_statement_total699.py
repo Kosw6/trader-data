@@ -9,7 +9,7 @@ import re
 from datetime import datetime
 from decimal import Decimal
 from pipeline.financial.review.revenue_scope_review695 import StatementCache
-from pipeline.financial.review.reconciliation_review679 import numeric
+from utils.parsing.financial_table_parser import numeric
 from pipeline.financial.review.bound_reconciliation685 import norm, period_years
 from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval
 from utils.serialization.evidence_hash import digest

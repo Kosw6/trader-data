@@ -2,7 +2,7 @@ import hashlib
 from copy import deepcopy
 import pytest
 import pipeline.financial.review.yelp_source720 as module
-from pipeline.financial.review.reconciliation_review679 import Tables
+from utils.parsing.financial_table_parser import Tables
 from utils.serialization.evidence_hash import digest
 
 

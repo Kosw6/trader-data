@@ -10,7 +10,7 @@ def blocked_row(row):
 def verify_source(body):
     import hashlib
     from decimal import Decimal
-    from pipeline.financial.review.reconciliation_review679 import Tables,numeric
+    from utils.parsing.financial_table_parser import Tables, numeric
     from pipeline.financial.review.bound_reconciliation685 import norm,period_years
     from utils.serialization.evidence_hash import digest
     if len(body)>32*1024**2 or hashlib.sha256(body).hexdigest()!=SOURCE_SHA256:raise ValueError('LATE_CORRECTION_SOURCE_CHANGED')

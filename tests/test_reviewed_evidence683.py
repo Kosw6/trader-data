@@ -5,7 +5,7 @@ from tests.test_financial_reconciliation677 import fixture
 from pipeline.financial.review.financial_reconciliation677 import validate_entry
 from pipeline.financial.review.reviewed_evidence683 import LAYOUT,ERROR
 from utils.serialization.evidence_hash import digest
-from pipeline.financial.review.reconciliation_review679 import Tables
+from utils.parsing.financial_table_parser import Tables
 
 def replace_document(tmp_path,entry,index,body):
  sha=hashlib.sha256(body).hexdigest()

@@ -6,7 +6,7 @@ expense/income rows do not inherit a revenue approval.
 import gzip,hashlib,re
 from datetime import datetime
 from decimal import Decimal
-from pipeline.financial.review.reconciliation_review679 import Tables,numeric
+from utils.parsing.financial_table_parser import Tables, numeric
 from pipeline.financial.review.legacy_statement_total699 import clean,DATE,document
 from pipeline.financial.review.related_precision714 import VisibleText
 from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval

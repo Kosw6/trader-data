@@ -2,7 +2,7 @@
 import re
 from decimal import Decimal
 from datetime import datetime
-from pipeline.financial.review.reconciliation_review679 import Tables,numeric
+from utils.parsing.financial_table_parser import Tables, numeric
 from utils.serialization.evidence_hash import digest
 from pipeline.financial.review.precision_series684 import DATE
 

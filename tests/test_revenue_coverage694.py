@@ -4,7 +4,7 @@ from decimal import Decimal
 from pathlib import Path
 import pytest
 from pipeline.financial.review.revenue_coverage694 import bound_table
-from pipeline.financial.review.reconciliation_review679 import Tables
+from utils.parsing.financial_table_parser import Tables
 from utils.serialization.evidence_hash import digest
 
 

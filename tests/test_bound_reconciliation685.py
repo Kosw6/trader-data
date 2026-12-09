@@ -5,7 +5,7 @@ import pytest
 from tests.test_financial_reconciliation677 import fixture
 from pipeline.financial.review.financial_reconciliation677 import validate_entry
 from utils.serialization.evidence_hash import digest
-from pipeline.financial.review.reconciliation_review679 import Tables
+from utils.parsing.financial_table_parser import Tables
 from pipeline.financial.review.bound_reconciliation685 import STANDARD, AMENDMENT, ERROR, POLICY, period_years
 
 
