@@ -10,7 +10,7 @@ from decimal import Decimal
 
 from pipeline.financial.review.legacy_statement_total699 import clean, DATE
 from pipeline.financial.review.reconciliation_review679 import Tables, numeric
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 
 PROFILES = {
     'NTAP': dict(sha='56e1c1d6d32cd92c66ca2ac3792619fbbeba8690f0987842371f6443be062f22',

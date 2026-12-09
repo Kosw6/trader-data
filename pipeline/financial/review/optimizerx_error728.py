@@ -7,7 +7,7 @@ from decimal import Decimal
 from pipeline.financial.review.legacy_statement_total699 import document,clean
 from pipeline.financial.mapping.reviewed_metric_identity726 import checked_identity
 from pipeline.financial.review.original_sec_scope725 import verify
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 
 BASIS='REVIEWED_OPTIMIZERX_REVENUE_SHARE_EXPENSE_ERROR728'
 POLICY='sec-optimizerx-revenue-share-expense-error728-v1'

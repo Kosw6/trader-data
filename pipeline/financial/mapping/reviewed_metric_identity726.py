@@ -8,7 +8,7 @@ import re
 from datetime import date
 from decimal import Decimal
 from urllib.parse import urlsplit
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 
 
 def checked_identity(scope,r,*,company,cik,metric,tag,periods):

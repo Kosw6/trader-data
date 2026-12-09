@@ -3,7 +3,7 @@ import hashlib
 from copy import deepcopy
 import pytest
 from pipeline.financial.review.reconciliation_review679 import Tables
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 from pipeline.financial.review.primary_precision707 import BASIS, POLICY
 from pipeline.financial.review.financial_reconciliation677 import validate_entry
 

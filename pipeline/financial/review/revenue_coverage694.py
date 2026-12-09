@@ -4,7 +4,8 @@ from datetime import datetime
 from decimal import Decimal
 from pipeline.financial.review.reconciliation_review679 import Tables,numeric
 from pipeline.financial.review.bound_reconciliation685 import period_years,norm
-from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval,digest
+from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval
+from utils.serialization.evidence_hash import digest
 
 BASIS='REVIEWED_ORIGINAL_REVENUE_COMPONENT_COVERAGE'
 POLICY='sec-reviewed-original-revenue-coverage694-v1'

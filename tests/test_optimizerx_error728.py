@@ -4,7 +4,7 @@ import pytest
 import pipeline.financial.review.optimizerx_error728 as m
 from pipeline.financial.mapping.financial_history674 import raw_index
 from pipeline.financial.review.reconciliation_review679 import Tables
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 from pipeline.financial.review.financial_reconciliation677 import validate_entry,entry_scope_query
 
 INTRO='NOTE 18 - RESTATEMENT '+' '.join(m.CLAUSES)+' The restated Consolidated Balance Sheet, Consolidated Statement of Operations and Consolidated Statement of Cash Flows for the year ended December 31, 2012 is as follows:'

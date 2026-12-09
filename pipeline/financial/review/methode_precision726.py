@@ -8,7 +8,7 @@ from datetime import datetime
 from decimal import Decimal,ROUND_HALF_UP
 from pipeline.financial.review.legacy_statement_total699 import document,clean,DATE
 from pipeline.financial.review.reconciliation_review679 import numeric
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 from pipeline.financial.mapping.reviewed_metric_identity726 import checked_identity
 from pipeline.financial.review.original_sec_scope725 import verify
 

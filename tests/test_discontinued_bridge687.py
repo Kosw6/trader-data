@@ -3,7 +3,7 @@ from copy import deepcopy
 import pytest
 from tests.test_financial_reconciliation677 import fixture
 from pipeline.financial.review.financial_reconciliation677 import validate_entry
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 from pipeline.financial.review.reconciliation_review679 import Tables
 from pipeline.financial.review.discontinued_bridge687 import BASIS,POLICY,representation_cause
 

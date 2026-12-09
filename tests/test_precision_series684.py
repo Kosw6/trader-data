@@ -4,7 +4,7 @@ import pytest
 from tests.test_precision_evidence682 import precision_case
 from pipeline.financial.review.financial_reconciliation677 import validate_entry
 from pipeline.financial.review.reconciliation_review679 import Tables
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 from pipeline.financial.review.precision_series684 import BASIS,POLICY,series
 from workers.maintenance.prepare_precision684 import bindings
 

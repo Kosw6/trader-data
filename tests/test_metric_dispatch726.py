@@ -4,7 +4,7 @@ import json
 import pytest
 from pipeline.financial.review import financial_reconciliation677 as module
 from pipeline.financial.review.methode_precision726 import BASIS
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 
 
 def review():return dict(companyId=229,metricId=24,metric='OPERATING_INCOME',chosenTag='OperatingIncomeLoss',basis=BASIS,start='2011-05-01',end='2012-04-28')

@@ -3,7 +3,7 @@ from decimal import Decimal
 import pytest
 from pipeline.financial.review.split_precision713 import CONTRACT,vector
 from pipeline.financial.review.reconciliation_review679 import Tables
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 
 
 def fixture(root,old=None,new=None,latest=False):

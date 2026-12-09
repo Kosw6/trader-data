@@ -5,7 +5,7 @@ from pipeline.financial.review.later_correction708 import corrections,validate_w
 from pipeline.financial.review.service_error708 import correction
 from pipeline.financial.review.financial_reconciliation677 import load_bundle,CONTRACT
 from pipeline.financial.review.reconciliation_review679 import Tables
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 
 CAUSE='We identified an immaterial error related to the commencement of revenue recognition for certain FortiCare support service contracts, which resulted in an understatement of revenue during the years ended 2019 and 2018, respectively. All financial information has been revised.'
 UNIT='The corrections to our consolidated statements of income for the year ended December 31, 2019 and December 31, 2018 were as follows (in millions, except per share amounts):'

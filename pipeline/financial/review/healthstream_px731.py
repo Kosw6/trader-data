@@ -7,7 +7,8 @@ were not restated for that standard. No organic-growth inference is made.
 import gzip,hashlib,re
 from decimal import Decimal
 from pipeline.financial.review.legacy_statement_total699 import document,clean
-from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval,digest
+from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval
+from utils.serialization.evidence_hash import digest
 from pipeline.financial.review.original_sec_scope725 import verify
 
 BASIS='REVIEWED_HEALTHSTREAM_PX_DISCONTINUED_REVENUE731'

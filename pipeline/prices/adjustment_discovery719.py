@@ -7,7 +7,7 @@ import hashlib,re
 from datetime import datetime
 from decimal import Decimal
 from pipeline.financial.review.reconciliation_review679 import Tables,numeric
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 from pipeline.financial.review.legacy_statement_total699 import clean,DATE
 
 

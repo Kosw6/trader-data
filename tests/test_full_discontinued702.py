@@ -4,7 +4,7 @@ from copy import deepcopy
 import pytest
 from tests.test_discontinued_bridge687 import case
 from pipeline.financial.review.reconciliation_review679 import Tables
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 from pipeline.financial.review.full_discontinued702 import BASIS,POLICY
 from pipeline.financial.review.financial_reconciliation677 import validate_entry
 

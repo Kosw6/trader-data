@@ -9,7 +9,8 @@ from decimal import Decimal,ROUND_HALF_UP
 from pipeline.financial.review.legacy_statement_total699 import document,clean
 from pipeline.financial.review.primary_precision707 import primary_heading
 from pipeline.financial.review.reconciliation_review679 import numeric
-from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval,digest
+from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval
+from utils.serialization.evidence_hash import digest
 from pipeline.financial.mapping.financial_mapping667 import invalid
 
 BASIS='REVIEWED_SPLIT_DATE_PRIMARY_PRECISION_CHAIN713'

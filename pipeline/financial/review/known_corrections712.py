@@ -12,7 +12,7 @@ def verify_source(body):
     from decimal import Decimal
     from pipeline.financial.review.reconciliation_review679 import Tables,numeric
     from pipeline.financial.review.bound_reconciliation685 import norm,period_years
-    from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+    from utils.serialization.evidence_hash import digest
     if len(body)>32*1024**2 or hashlib.sha256(body).hexdigest()!=SOURCE_SHA256:raise ValueError('LATE_CORRECTION_SOURCE_CHANGED')
     p=Tables();p.feed(body.decode('utf8','replace'));found=[]
     for rows,context in zip(p.tables,p.contexts):

@@ -3,7 +3,7 @@ from copy import deepcopy
 import pytest
 import pipeline.financial.review.known_corrections712 as policy
 from pipeline.financial.review.reconciliation_review679 import Tables
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 
 def fixture(monkeypatch,change=None):
     rows=[[''],['','Year Ended December 31,'],['','2017','2016'],['',*(['As Previously Reported','Corrections','As Corrected']*2)],[''],['','(in millions, except per share amounts)'],['Consolidated Statements of Income Data:'],['Total revenue','1494.9','2.8','1497.7','1275.4','3.1','1278.5'],['Total gross profit','1109.6','2.8','1112.4','937.6','3.1','940.7'],['Operating income','109.8','2.8','112.6','42.9','3.1','46.0'],['Net income','31.4','4.0','35.4','32.2','1.9','34.1'],['Net income per share:'],['Basic','0.18','0.02','0.20','0.19','0.01','0.20'],['Diluted','0.18','0.02','0.20','0.18','0.01','0.19']]

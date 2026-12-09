@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from pipeline.financial.review.serving_source_review20261101 import CASES,ALPHABET,TESLA,approve,metadata,scope_query
 from pipeline.financial.review.financial_reconciliation677 import validate_entry,entry_scope_query,SCOPE_SQL
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 
 OUT=Path(__file__).resolve().parents[2]/'output/financial-service-followup-20261101'
 ROOT=OUT/'candidate-bundle'

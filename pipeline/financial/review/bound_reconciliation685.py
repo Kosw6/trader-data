@@ -6,7 +6,8 @@ import re
 from datetime import datetime
 from decimal import Decimal
 from pipeline.financial.review.reconciliation_review679 import Tables, numeric
-from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval, digest
+from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval
+from utils.serialization.evidence_hash import digest
 
 STANDARD = 'REVIEWED_BOUND_REVENUE_STANDARD_TABLE'
 AMENDMENT = 'REVIEWED_AMENDED_ORIGINAL_CONFIRMATION'

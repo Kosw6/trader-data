@@ -1,6 +1,7 @@
 from copy import deepcopy
 import pytest
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest, reviewed_approval
+from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval
+from utils.serialization.evidence_hash import digest
 
 
 def fixture():
@@ -24,6 +25,7 @@ def fixture():
 def test_review_is_scoped_deterministic_and_preserves_originals():
     scope, review = fixture(); before = deepcopy(scope)
     approved = reviewed_approval(scope, review)
+    assert approved['proof_hash'] == 'c226776704346c7503040af112206093036b8e8af29aee8bdd86388914eedd2b'
     assert approved['company_id'] == 1 and approved['end'] == '2023-06-30'
     assert approved['proof']['originalSources'][0]['value'] == '100'
     assert approved['proof']['sources'][0]['value'] == '110'

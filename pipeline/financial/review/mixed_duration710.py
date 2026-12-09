@@ -7,7 +7,7 @@ the original source rows are left unchanged.
 from collections import defaultdict
 from datetime import date
 from pipeline.financial.mapping.financial_history674 import unchanged_approval
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 
 
 def review(rows,index,source,*,today=None):

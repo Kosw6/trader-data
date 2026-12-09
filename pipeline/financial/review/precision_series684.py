@@ -4,7 +4,8 @@ from datetime import datetime,date
 from decimal import Decimal,ROUND_HALF_UP
 from pipeline.financial.review.reviewed_evidence683 import document
 from pipeline.financial.review.reconciliation_review679 import numeric
-from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval,digest
+from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval
+from utils.serialization.evidence_hash import digest
 BASIS='REVIEWED_MULTI_PERIOD_PRECISION_CONSISTENCY'
 POLICY='sec-reviewed-multi-period-precision684-v1'
 DATE=re.compile(r'([A-Za-z]+)\s+(\d{1,2}),?\s*((?:19|20)\d{2})')

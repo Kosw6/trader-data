@@ -11,7 +11,8 @@ from decimal import Decimal
 from pipeline.financial.review.revenue_scope_review695 import StatementCache
 from pipeline.financial.review.reconciliation_review679 import numeric
 from pipeline.financial.review.bound_reconciliation685 import norm, period_years
-from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval, digest
+from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval
+from utils.serialization.evidence_hash import digest
 from pipeline.financial.mapping.financial_mapping667 import invalid
 
 BASIS = 'REVIEWED_LEGACY_FULL_STATEMENT_TOTAL'

@@ -3,7 +3,7 @@ from copy import deepcopy
 import pytest
 import pipeline.financial.review.yelp_source720 as module
 from pipeline.financial.review.reconciliation_review679 import Tables
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 
 
 def fixture(monkeypatch,old=None,new=None):

@@ -6,7 +6,8 @@ change between reports and are deliberately outside this contract.
 import re
 from decimal import Decimal
 from pipeline.financial.review.legacy_statement_total699 import clean,document
-from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval,digest
+from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval
+from utils.serialization.evidence_hash import digest
 from pipeline.financial.review.original_sec_scope725 import verify
 
 BASIS='REVIEWED_FORD_AUTOMOTIVE_FINANCIAL_TOTAL734'

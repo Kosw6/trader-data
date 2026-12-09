@@ -10,7 +10,8 @@ from pipeline.financial.review.legacy_statement_total699 import document
 from pipeline.financial.review.discontinued_bridge687 import representation_cause
 from pipeline.financial.review.bound_reconciliation685 import norm, period_years
 from pipeline.financial.review.reconciliation_review679 import numeric
-from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval, digest
+from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval
+from utils.serialization.evidence_hash import digest
 
 BASIS = 'REVIEWED_COMPONENT_COVERAGE_THEN_DISCONTINUED_REVENUE'
 POLICY = 'sec-reviewed-coverage-discontinued701-v1'

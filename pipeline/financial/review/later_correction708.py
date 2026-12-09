@@ -10,7 +10,7 @@ from decimal import Decimal
 from pathlib import Path
 from pipeline.financial.review.reconciliation_review679 import Tables, numeric
 from pipeline.financial.review.bound_reconciliation685 import norm, period_years
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 
 
 def corrections(body, end):

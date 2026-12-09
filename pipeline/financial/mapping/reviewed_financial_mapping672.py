@@ -1,27 +1,27 @@
 """Explicitly reviewed historical mappings; never approve an arbitrary comparative."""
-import hashlib
-import json
+
 import re
 from datetime import date
 from decimal import Decimal
 from urllib.parse import urlsplit
-
+from utils.serialization.evidence_hash import digest
 POLICY = 'sec-reviewed-history672-v1'
 REVENUE_TAGS = {'Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax'}
 
 
-def canonical(value):
-    return json.dumps(value, sort_keys=True, separators=(',', ':'), default=str)
 
-
-def digest(value):
-    return hashlib.sha256(canonical(value).encode()).hexdigest()
 
 
 def reviewed_approval(scope, review, *, _reviewed_legacy_total=False):
-    # Only the separately documented 699 statement-total contract may request
-    # this identity check for a real legacy source tag. Ordinary callers retain
-    # the exact modern-tag whitelist and proof bytes.
+    """사전에 검토한 연간 매출 자료가 현재 저장 자료와 일치하는지 확인하고, 조건을 모두 통과하면 매핑 승인에 사용할 근거 묶음을 반환
+
+        Args:
+            scope	검토 대상인 저장 재무 자료의 목록. 각 항목은 딕셔너리
+            review	어떤 값과 근거를 검토했는지 기록한 딕셔너리
+            _reviewed_legacy_total	별도 구형 태그 검토 경로에서 사용하는 선택 옵션
+        Returns:
+            dict: 매핑 승인에 사용할 근거 묶음. 조건 불일치 시 예외가 발생하며 None은 반환하지 않는다.
+    """
     allowed_tags = {'SalesRevenueNet'} if _reviewed_legacy_total else REVENUE_TAGS
     if _reviewed_legacy_total and review.get('basis') != 'UNCHANGED_TOTAL_CONFIRMED':
         raise ValueError('LEGACY_STATEMENT_IDENTITY_CONTRACT_REQUIRED')

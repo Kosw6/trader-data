@@ -5,7 +5,7 @@ import pipeline.financial.review.ford_total734 as m
 from pipeline.financial.mapping.financial_history674 import raw_index
 from pipeline.financial.review.financial_reconciliation677 import validate_entry
 from pipeline.financial.review.reconciliation_review679 import Tables
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 
 TITLE='FORD MOTOR COMPANY AND SUBSIDIARIES CONSOLIDATED INCOME STATEMENT (in millions, except per share amounts)'
 AUTO=[[139369,126567,128168],[135782,139369,126567],[140566,135782,139369]]

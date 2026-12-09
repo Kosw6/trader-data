@@ -12,7 +12,8 @@ import re
 from pipeline.financial.review.legacy_statement_total699 import document, clean, DATE
 from pipeline.financial.review.bound_reconciliation685 import period_years, norm
 from pipeline.financial.review.reconciliation_review679 import numeric
-from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval, digest
+from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval
+from utils.serialization.evidence_hash import digest
 from pipeline.financial.mapping.financial_mapping667 import invalid
 
 BASIS = 'REVIEWED_RETAIL_AND_CREDIT_REVENUE_COMPONENT_COVERAGE'

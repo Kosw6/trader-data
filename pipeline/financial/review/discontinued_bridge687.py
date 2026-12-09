@@ -3,7 +3,8 @@ import gzip,hashlib,html,re
 from decimal import Decimal
 from pipeline.financial.review.reconciliation_review679 import Tables,numeric
 from pipeline.financial.review.bound_reconciliation685 import norm,period_years
-from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval,digest
+from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval
+from utils.serialization.evidence_hash import digest
 
 BASIS='REVIEWED_DISCONTINUED_REVENUE_REPRESENTATION'
 POLICY='sec-discontinued-revenue-bridge687-v1'

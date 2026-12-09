@@ -2,7 +2,7 @@
 from decimal import Decimal
 from pipeline.financial.review.discontinued_bridge687 import approve as discontinued, BASIS as INNER_BASIS
 from pipeline.financial.review.legacy_statement_total699 import statement
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 
 BASIS='REVIEWED_FULL_STATEMENT_DISCONTINUED_REVENUE'
 POLICY='sec-reviewed-full-statement-discontinued702-v1'

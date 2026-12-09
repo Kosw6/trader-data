@@ -10,7 +10,8 @@ import os
 import re
 from collections import Counter
 from pathlib import Path
-from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval, canonical, digest, POLICY
+from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval, POLICY
+from utils.serialization.evidence_hash import canonical, digest
 
 CONTRACT='SEC_REVIEWED_RECONCILIATION677_V1'
 REASON='REVIEWED_RECONCILIATION677'

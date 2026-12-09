@@ -3,7 +3,8 @@ import gzip,hashlib,html,re
 from datetime import datetime
 from decimal import Decimal,ROUND_HALF_UP
 from pipeline.financial.review.reconciliation_review679 import Tables,numeric
-from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval,digest
+from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval
+from utils.serialization.evidence_hash import digest
 from pipeline.financial.review.precision_evidence682 import verify_binding
 LAYOUT='EXPLICIT_PRESENTATION_PRECISION_LAYOUT'
 ERROR='EXPLICIT_MULTICOMPONENT_ERROR_CORRECTION'

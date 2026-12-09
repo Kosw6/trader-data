@@ -5,7 +5,7 @@ from unittest.mock import MagicMock
 from pipeline.financial.review.reconciliation_review679 import candidate,review_cards,numeric
 from workers.maintenance.review_reconciliation679 import run
 from pipeline.financial.review.financial_reconciliation677 import discover_company
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 
 def scope():
     r={'company_id':1,'cik':'1','taxonomy':'us-gaap','unit':'USD','dimensions':None,'period_start':'2016-01-01','period_end':'2016-12-31','form_type':'10-K','report_date':'2016-12-31','filing_date':'2017-02-01','source_tag':'SalesRevenueNet','value':'100000000','source_url':'https://www.sec.gov/Archives/edgar/data/1/000000000117000001/original.htm'}

@@ -6,7 +6,7 @@ Alphabet's original filing must exist live even though its EPS observation is
 absent from the frozen companyfacts. Never insert or rewrite a source fact.
 """
 from decimal import Decimal, ROUND_HALF_UP
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 from pipeline.financial.review.original_sec_scope725 import verify
 from pipeline.financial.review.legacy_statement_total699 import document, clean
 from pipeline.financial.review.reconciliation_review679 import numeric

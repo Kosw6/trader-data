@@ -7,7 +7,7 @@ import hashlib,re
 from decimal import Decimal
 from pipeline.financial.review.reconciliation_review679 import Tables,numeric
 from pipeline.financial.review.legacy_statement_total699 import clean,DATE
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 
 SOURCE_SHA256='dc0f72cc38af97df642a064ea2efc848747eec49aaa8c5f3462d2fe9c2b0bced'
 TABLE_SHA256='d678e0706795b2f30a9f01e943476ae6d4a36338bacd8eea32d171f27f074449'

@@ -4,7 +4,7 @@ import pytest
 import pipeline.financial.review.healthstream_px731 as m
 from pipeline.financial.mapping.financial_history674 import raw_index
 from pipeline.financial.review.reconciliation_review679 import Tables
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 from pipeline.financial.review.financial_reconciliation677 import validate_entry
 
 TITLE='HEALTHSTREAM, INC. CONSOLIDATED STATEMENTS OF INCOME (In thousands, except per share data)'

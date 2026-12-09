@@ -5,7 +5,7 @@ from tests.test_bound_reconciliation685 import case
 from pipeline.financial.review.financial_reconciliation677 import validate_entry
 from pipeline.financial.review.bound_reconciliation685 import ERROR,POLICY as LEGACY
 from pipeline.financial.review.error_scope692 import POLICY,LocatedTables
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 
 def replace_body(root,e,body):
     ev=e['review']['boundTableEvidence'];sha=hashlib.sha256(body).hexdigest()

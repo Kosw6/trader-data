@@ -6,7 +6,7 @@ from datetime import date
 from unittest.mock import MagicMock
 import pytest
 from pipeline.financial.review import financial_reconciliation677 as module
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 from workers.maintenance import financial_mapping_worker as worker
 from workers.maintenance.prepare_reconciliation677 import prepare
 

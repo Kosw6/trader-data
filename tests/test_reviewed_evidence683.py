@@ -4,7 +4,7 @@ from tests.test_precision_evidence682 import precision_case
 from tests.test_financial_reconciliation677 import fixture
 from pipeline.financial.review.financial_reconciliation677 import validate_entry
 from pipeline.financial.review.reviewed_evidence683 import LAYOUT,ERROR
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 from pipeline.financial.review.reconciliation_review679 import Tables
 
 def replace_document(tmp_path,entry,index,body):

@@ -3,7 +3,7 @@ import re
 from datetime import date,datetime
 from decimal import Decimal
 from pipeline.financial.review.reconciliation_review679 import Tables
-from pipeline.financial.mapping.reviewed_financial_mapping672 import digest
+from utils.serialization.evidence_hash import digest
 
 POLICY='sec-bound-structured-error692-v1'
 def norm(s):return re.sub(r'\s+',' ',s).strip().casefold()
