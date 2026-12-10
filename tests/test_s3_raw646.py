@@ -1,5 +1,7 @@
 import hashlib
 import io
+import gzip
+import json
 from datetime import datetime, timezone
 
 import pytest
@@ -50,7 +52,7 @@ def test_upload_verified_before_metadata_and_local_cleanup(store):
     storage, fake = store
     source = write(storage)
     assert source["storage_backend"] == "S3" and source["object_uri"].startswith("s3://fixture-bucket/shared646/raw/")
-    assert not list(storage.raw_root.rglob("*.json"))
+    assert not list(storage.raw_root.rglob("*.json*"))
     assert read_raw_payload(source) == {"value": 42}
     assert fake.puts == 1
 
@@ -69,7 +71,7 @@ def test_failure_never_returns_false_source_metadata_and_keeps_local(store, fail
     fake.break_read = failure == "read"
     with pytest.raises(s3_raw.RawStorageError):
         write(storage)
-    assert list(storage.raw_root.rglob("*.json"))
+    assert list(storage.raw_root.rglob("*.json*"))
 
 
 def test_restart_reads_without_original_local_directory(store, tmp_path):
@@ -82,7 +84,7 @@ def test_changed_remote_bytes_rejected(store):
     storage, fake = store
     source = write(storage)
     obj = next(iter(fake.objects.values()))
-    obj["Body"] = obj["Body"].replace(b"42", b"43")
+    obj["Body"] = obj["Body"][:-1] + bytes([obj["Body"][-1] ^ 1])
     with pytest.raises(s3_raw.RawStorageError, match="hash_mismatch"):
         read_raw_payload(source)
 
@@ -91,7 +93,8 @@ def test_remote_metadata_cannot_replace_database_canonical_hash(store):
     storage, fake = store
     source = write(storage)
     obj = next(iter(fake.objects.values()))
-    obj["Body"] = obj["Body"].replace(b"42", b"43")
+    obj["Body"] = gzip.compress(json.dumps({"value": 43}, indent=2).encode(), compresslevel=6, mtime=0)
+    source["object_size"] = len(obj["Body"])
     obj["Metadata"]["raw-sha256"] = hashlib.sha256(obj["Body"]).hexdigest()
     with pytest.raises(s3_raw.RawStorageError, match="canonical_content_hash"):
         read_raw_payload(source)
@@ -111,7 +114,7 @@ def test_large_object_rejected_without_s3_or_local_file(store, monkeypatch):
     monkeypatch.setenv("RAW_MAX_OBJECT_BYTES", "10")
     with pytest.raises(s3_raw.RawStorageError, match="size_limit"):
         write(storage)
-    assert not fake.objects and not list(storage.raw_root.rglob("*.json"))
+    assert not fake.objects and not list(storage.raw_root.rglob("*.json*"))
 
 
 def test_local_storage_backwards_compatible(tmp_path, monkeypatch):
@@ -121,7 +124,7 @@ def test_local_storage_backwards_compatible(tmp_path, monkeypatch):
     source = write(storage)
     assert source["content_hash"] == content_hash({"value": 42})
     assert read_raw_payload(source) == {"value": 42}
-    assert list(storage.raw_root.rglob("*.json"))
+    assert list(storage.raw_root.rglob("*.json*"))
 
 
 def test_cleanup_removes_derived_previews_but_keeps_uncertain_raw(store, tmp_path, monkeypatch):

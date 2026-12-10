@@ -15,13 +15,10 @@ def upsert_collected_source_object(cursor, source):
             storage_backend, storage_key, object_uri, object_size,
             content_hash, dedupe_key, collected_at, processing_status
         ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'COLLECTED')
+        -- 같은 내용의 재수집으로 과거 원본의 위치, 크기를 덮어쓰지 않는다.
         ON CONFLICT (dedupe_key)
         DO UPDATE SET
             pipeline_job_item_id = COALESCE(EXCLUDED.pipeline_job_item_id, source_object.pipeline_job_item_id),
-            storage_backend = EXCLUDED.storage_backend,
-            storage_key = EXCLUDED.storage_key,
-            object_uri = EXCLUDED.object_uri,
-            object_size = EXCLUDED.object_size,
             processing_status = CASE
                 WHEN source_object.processing_status = 'PROCESSED' THEN source_object.processing_status
                 ELSE 'COLLECTED'
@@ -314,4 +311,5 @@ def read_raw_payload(source_object):
     path = local_path_from_source_object(source_object)
     if not path.exists():
         raise FileNotFoundError(f"raw file does not exist: {path}")
-    return json.loads(path.read_text(encoding="utf-8"))
+    from storage.raw_codec import decode_raw
+    return json.loads(decode_raw(path.read_bytes(), path))

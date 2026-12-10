@@ -63,7 +63,9 @@ def publish(path, base_uri, provider, data_type, digest, expected_size):
     encoded = path.read_bytes()
     if len(encoded) != expected_size:
         raise RawStorageError("raw_local_size_changed")
-    relative = f"{provider.lower()}/{data_type.lower()}/{digest}{path.suffix}"
+    # .json.gz의 원래 형식까지 보존한다. 외부 ID에 포함된 점은 키에 넣지 않는다.
+    suffix = "".join(path.suffixes[-2:]) if path.suffix == ".gz" else path.suffix
+    relative = f"{provider.lower()}/{data_type.lower()}/{digest}{suffix}"
     bucket, key = location(base_uri, relative)
     byte_hash = hashlib.sha256(encoded).hexdigest()
     try:
@@ -96,7 +98,11 @@ def read(source):
 def read_json(source):
     import json
     from collectors.common import content_hash
-    payload = json.loads(read(source))
+    from storage.raw_codec import decode_raw, GzipError
+    try:
+        payload = json.loads(decode_raw(read(source), source["object_uri"]))
+    except (GzipError, ValueError, UnicodeError):
+        raise RawStorageError("raw_object_decode_failed") from None
     if content_hash(payload) != source["content_hash"]:
         raise RawStorageError("raw_canonical_content_hash_mismatch")
     return payload

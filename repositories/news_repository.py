@@ -138,7 +138,14 @@ def read_verified_raw(source):
         raw = path.read_bytes()
     else:
         raise RawStorageError("news_raw_backend_invalid")
-    if len(raw) != source["object_size"] or hashlib.sha256(raw).hexdigest() != source["content_hash"]:
+    if len(raw) != source["object_size"]:
+        raise RawStorageError("news_raw_size_conflict")
+    from storage.raw_codec import decode_raw, GzipError
+    try:
+        raw = decode_raw(raw, source["object_uri"])
+    except GzipError:
+        raise RawStorageError("news_raw_decode_failed") from None
+    if hashlib.sha256(raw).hexdigest() != source["content_hash"]:
         raise RawStorageError("news_raw_hash_conflict")
     return raw
 

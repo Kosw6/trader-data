@@ -202,7 +202,8 @@ def read_raw_payload(source_object):
     path = local_path_from_source_object(source_object)
     if not path.exists():
         raise FileNotFoundError(f"raw file does not exist: {path}")
-    return json.loads(path.read_text(encoding="utf-8"))
+    from storage.raw_codec import decode_raw
+    return json.loads(decode_raw(path.read_bytes(), path))
 
 
 def bars_from_raw_payload(payload):

@@ -4,6 +4,7 @@ from pathlib import Path
 from collectors.common import content_hash
 from pipeline.recovery.durable_requests import CoordinationError
 from storage.file_uri import file_uri_to_path
+from storage.raw_codec import decode_raw, GzipError
 def load_raw(cur, work_key, allowed_root, *, locking=True):
     cur.execute(
         "SELECT sources,contract FROM pipeline_recovery_raw_intent WHERE work_key=%s",
@@ -30,8 +31,13 @@ def load_raw(cur, work_key, allowed_root, *, locking=True):
         if not path.is_relative_to(Path(allowed_root).resolve()):
             raise CoordinationError("invalid_contract")
         raw = path.read_bytes()
-        payload = json.loads(raw)
-        if len(raw) != meta[1] or content_hash(payload) != meta[2]:
+        if len(raw) != meta[1]:
+            raise CoordinationError("contract_conflict")
+        try:
+            payload = json.loads(decode_raw(raw, path))
+        except (GzipError, ValueError, UnicodeError):
+            raise CoordinationError("contract_conflict") from None
+        if content_hash(payload) != meta[2]:
             raise CoordinationError("contract_conflict")
         loaded.append((source, meta[3], meta[4], payload))
     return contract, loaded

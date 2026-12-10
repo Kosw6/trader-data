@@ -10,6 +10,7 @@ from collectors.common import content_hash
 from pipeline.execution.db_connections import independent_connection
 from pipeline.recovery.durable_requests import CoordinationError, canonical_hash
 from storage.file_uri import file_uri_to_path
+from storage.raw_codec import decode_raw, GzipError
 
 
 class JobGuard:
@@ -74,10 +75,13 @@ def verify_files(sources, root):
         ):
             raise CoordinationError("invalid_contract")
         encoded = path.read_bytes()
-        if (
-            len(encoded) != source["object_size"]
-            or content_hash(json.loads(encoded)) != source["content_hash"]
-        ):
+        if len(encoded) != source["object_size"]:
+            raise CoordinationError("review_required")
+        try:
+            payload = json.loads(decode_raw(encoded, path))
+        except (GzipError, ValueError, UnicodeError):
+            raise CoordinationError("review_required") from None
+        if content_hash(payload) != source["content_hash"]:
             raise CoordinationError("review_required")
 
 

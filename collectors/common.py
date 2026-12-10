@@ -192,17 +192,13 @@ class LocalPipelineStorage:
             "RAW_STORAGE_BACKEND",
             infer_storage_backend(self.storage_base_uri),
         ).strip().upper()
+        self.compression = os.getenv("RAW_STORAGE_COMPRESSION", "gzip").strip().lower()
+        if self.compression not in {"gzip", "none"}:
+            raise ValueError("RAW_STORAGE_COMPRESSION은 gzip 또는 none이어야 합니다.")
 
     def write_raw_json(self, provider, data_type, external_id, payload, collected_at):
         """JSON 원본을 보존하고 해당 파일을 설명하는 source_object를 반환한다."""
         digest = content_hash(payload)
-        path = (
-            self.raw_root
-            / provider.lower()
-            / data_type.lower()
-            / f"{safe_filename(external_id)}-{digest[:16]}.json"
-        )
-        path.parent.mkdir(parents=True, exist_ok=True)
         encoded = json.dumps(
             payload,
             ensure_ascii=False,
@@ -214,6 +210,13 @@ class LocalPipelineStorage:
             from storage.s3 import max_bytes, RawStorageError
             if len(encoded) > max_bytes():
                 raise RawStorageError("raw_object_size_limit")
+        from storage.raw_codec import encode_raw
+        encoded, suffix = encode_raw(encoded, "json", self.compression)
+        path = (
+            self.raw_root / provider.lower() / data_type.lower()
+            / f"{safe_filename(external_id)}-{digest[:16]}.{suffix}"
+        )
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(encoded)
         return self._source_object(
             provider,
@@ -240,6 +243,8 @@ class LocalPipelineStorage:
             if len(payload) > max_bytes():
                 raise RawStorageError("raw_object_size_limit")
         digest = content_hash(payload)
+        from storage.raw_codec import encode_raw
+        payload, suffix = encode_raw(payload, suffix, self.compression)
         path = (
             self.raw_root
             / provider.lower()
