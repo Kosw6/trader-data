@@ -1,4 +1,4 @@
-"""Opt-in clients; legacy modules and live backfill imports remain unchanged."""
+"""명시적으로 선택해 사용하는 정책 클라이언트다. 기존 모듈과 실행 중인 백필의 import 경로는 유지한다."""
 
 import math
 import threading

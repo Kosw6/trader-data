@@ -4,7 +4,7 @@ import json
 import pytest
 from pipeline.financial.coordinated_financial import official_values
 from pipeline.recovery.durable_requests import CoordinationError
-from workers.recovery.coordinated_recovery import pinned_plan, render_status
+from jobs.recovery.coordinated_recovery import pinned_plan, render_status
 
 
 def test_dashboard_escapes_values_and_does_not_embed_credentials():

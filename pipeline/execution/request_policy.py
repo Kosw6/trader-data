@@ -1,7 +1,7 @@
-"""Stage-one, process-local HTTP policy. No DB writes or job restart authority.
+"""1단계의 프로세스 내부 HTTP 요청 정책이다. DB 쓰기나 작업 재시작 권한은 없다.
 
-One budget is shared by every page and token request of a collector item. A
-controller-owned persistent budget and distributed quota gate are stage two.
+한 Collector 작업의 모든 페이지·토큰 요청이 예산 하나를 공유한다.
+Controller가 소유하는 영속 예산과 분산 호출량 제한은 2단계에서 담당한다.
 """
 
 import math
@@ -74,7 +74,7 @@ class RequestPolicyError(RuntimeError):
 
 
 def parse_retry_after(value, now=None):
-    """Return seconds and validity; never truncate a long provider wait."""
+    """대기 초와 유효 여부를 반환하며 공급자가 요구한 긴 대기 시간을 임의로 줄이지 않는다."""
     if value is None:
         return None, False
     if not isinstance(value, str) or len(value) > 128 or not value.strip():
@@ -98,7 +98,7 @@ def parse_retry_after(value, now=None):
 
 
 def classify(*, error=None, response=None, provider=None, outcome=None, now=None):
-    """Classify facts, not exception prose. Explicit semantic outcomes win."""
+    """예외 메시지 문구 대신 확인된 상태로 분류하며 명시적인 의미상 처리 결과를 우선한다."""
     if outcome is not None:
         return Failure(Category(outcome))
     if isinstance(error, RequestPolicyError):
@@ -194,9 +194,9 @@ class RetryPolicy:
 
 
 class RequestGate:
-    """Serialize one process's provider calls, pace failures and share cooldown.
+    """한 프로세스의 공급자 요청을 직렬화하고 실패 간격과 공통 대기 시간을 관리한다.
 
-    This deliberately makes no multi-process or distributed quota guarantee.
+    여러 프로세스나 분산 환경 전체의 호출 한도를 보장하지 않는다.
     """
 
     def __init__(self, interval=1.0, *, clock=time.monotonic):
@@ -210,7 +210,7 @@ class RequestGate:
 
 
 class RequestExecutor:
-    """Accept only a single HTTP send callback; never wrap ETL or DB writes."""
+    """HTTP 요청 한 번을 보내는 콜백만 받으며 ETL이나 DB 쓰기를 감싸 재실행하지 않는다."""
 
     def __init__(
         self,

@@ -10,7 +10,7 @@ import pytest
 
 from collectors.news.news_http import NewsHTTP, NewsFetchError
 from pipeline.news.news_collection import parse_rss, parse_gkg, normalize, validate_unit
-from workers.collection.news_collector import collect
+from jobs.news.news_collector import collect
 from repositories.news_repository import NewsCancelled
 
 
@@ -74,6 +74,17 @@ def test_rss_utc_window_and_saturation_are_not_full_history_claims():
     assert len(rows)==100 and stats["possiblyTruncated"] and "NOT_EXHAUSTIVE" in stats["coverage"]
     assert not parse_rss(rss(date="Sat, 31 Dec 2016 00:30:00 GMT"),"2016-12-30")[0]
     assert len(parse_rss(rss(date="Sun, 01 Jan 2017 00:30:00 +0900"),"2016-12-31")[0])==1
+
+
+def test_historical_rss_runs_through_worker_and_keeps_provider_date(storage):
+    historical = item()
+    historical.item_key = historical.item_key.rsplit(":", 1)[0] + ":1999-08-31"
+    repository = Repository()
+    transport = client(rss(date="Tue, 31 Aug 1999 13:05:00 GMT"))
+    assert collect(historical, repository, storage, transport, wait=lambda *_: None) == "COLLECTED"
+    transport.fetch.assert_called_once_with("RSS", "1999-08-31", "NVIDIA earnings")
+    metadata = repository.finishes[0][2][0]["metadata"]
+    assert metadata["providerReportedPublishedAt"] == "1999-08-31T13:05:00+00:00"
 
 
 def test_gkg_keeps_full_metadata_without_promoting_mentions_or_dates():
@@ -190,15 +201,15 @@ def test_transport_size_cap_and_redirects_are_not_success():
 
 
 def test_dispatch_uses_news_worker_and_rejects_combined(monkeypatch):
-    from workers.combined.kafka_dispatcher import dispatch_item
-    fn=Mock(return_value="COLLECTED");monkeypatch.setattr("workers.collection.news_collector.process_item",fn)
+    from jobs.dispatcher import dispatch_item
+    fn=Mock(return_value="COLLECTED");monkeypatch.setattr("jobs.news.news_collector.process_item",fn)
     i=item();assert dispatch_item(None,i)=="COLLECTED";fn.assert_called_once()
     i.parameters["pipelineMode"]="COMBINED"
     with pytest.raises(ValueError):dispatch_item(None,i)
 
 
 def test_unknown_news_failure_does_not_overwrite_or_ack_checkpoint(monkeypatch):
-    from workers.combined import kafka_pipeline_consumer as worker
+    from messaging.kafka import kafka_pipeline_consumer as worker
     monkeypatch.setattr(worker,"find_processed_event",lambda *_:None)
     monkeypatch.setattr(worker,"claim_queued_item_by_id",lambda *_,**kw:item())
     monkeypatch.setattr(worker,"dispatch_item",Mock(side_effect=RuntimeError("unclassified")))
@@ -211,7 +222,7 @@ def test_unknown_news_failure_does_not_overwrite_or_ack_checkpoint(monkeypatch):
 
 
 def test_disabled_news_does_not_touch_database_or_network(monkeypatch):
-    from workers.collection.news_collector import process_item
+    from jobs.news.news_collector import process_item
     monkeypatch.setenv("NEWS_COLLECTION_ENABLED","false")
     connection=Mock()
     with pytest.raises(RuntimeError,match="DISABLED"):process_item(connection,item())

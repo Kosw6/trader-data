@@ -1,1 +1,1 @@
-"""SEC API exploration scripts and sample output."""
+"""SEC API 탐색 스크립트와 표본 출력을 보관하는 패키지다."""

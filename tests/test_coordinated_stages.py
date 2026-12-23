@@ -1,4 +1,4 @@
-"""Stage gates use the isolated two-controller PostgreSQL harness only."""
+"""격리된 두 Controller의 PostgreSQL 검증 환경에서만 단계 진행 조건을 확인한다."""
 # ruff: noqa: F811 -- imported pytest fixture is intentionally injected by name
 
 import os
@@ -23,7 +23,7 @@ from pipeline.recovery.stage_transaction import (
     stage_candidate,
     verify_candidate,
 )
-from workers.recovery.coordinated_recovery import advance
+from jobs.recovery.coordinated_recovery import advance
 
 from tests.test_durable_integration import (  # noqa: F401
     db,

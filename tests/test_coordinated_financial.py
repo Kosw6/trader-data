@@ -1,4 +1,4 @@
-"""Exact official evidence, mapping scope and revision conflict regression."""
+"""정확한 공식 근거, 매핑 범위와 개정 이력 충돌의 회귀 여부를 검증한다."""
 # ruff: noqa: F811 -- pytest imported fixture injection
 
 import hashlib

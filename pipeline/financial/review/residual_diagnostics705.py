@@ -1,7 +1,7 @@
-"""Offline residual triage. This module cannot authorize or write a mapping.
+"""오프라인에서 잔여 검토 대상을 분류하며 매핑 승인이나 DB 쓰기는 하지 않는다.
 
-The replay reason and source scope remain authoritative. A mixed-currency
-partition is a review lead, never a currency conversion or an approval.
+재현된 사유와 원본 범위가 판단 기준이다. 통화가 혼합된
+구간은 검토 단서이며 환산 결과나 승인으로 취급하지 않는다.
 """
 from datetime import date
 from decimal import Decimal, InvalidOperation
@@ -67,10 +67,10 @@ def diagnose(scope, as_of):
 
 
 def document_form_disagreement(row, raw, body, expected_sha):
-    """Confirm a form-only disagreement; never normalize either source form.
+    """공시 양식 종류만 다른 사례를 확인하고 어느 원본 양식도 정규화해 덮어쓰지 않는다.
 
-    The actual cover can corroborate the stored form while companyfacts says
-    something different. Neither observation is silently changed or approved.
+    실제 표지는 저장된 양식 종류를 뒷받침하지만 companyfacts에는 다른
+    종류가 표시될 수 있다. 두 관측값 모두 조용히 변경하거나 승인하지 않는다.
     """
     if len(body) > 32 * 1024**2 or not re.fullmatch('[a-f0-9]{64}', expected_sha) or hashlib.sha256(body).hexdigest() != expected_sha:
         raise ValueError('METADATA_DOCUMENT_HASH_OR_BUDGET')

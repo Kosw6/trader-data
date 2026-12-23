@@ -1,7 +1,7 @@
-"""Pure planning from an explicitly reviewed, hash-pinned session calendar.
+"""검토와 해시 고정을 마친 거래 일정표로 실행 계획만 계산한다.
 
-No holiday guesses, network, DB changes or provider invocation. Every calendar day
-must be either a session with an aware availability time or an explained closure.
+휴일 추측·네트워크 요청·DB 변경·공급자 호출은 하지 않는다. 모든 날짜는
+시간대가 있는 자료 제공 시각을 갖춘 거래일이거나 사유가 명시된 휴장일이어야 한다.
 """
 
 from datetime import date, datetime, timedelta, timezone

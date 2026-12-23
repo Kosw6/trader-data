@@ -1,4 +1,4 @@
-"""Use remaining five requests of the twenty-request keyless experiment."""
+"""API 키 없는 스무 번 요청 실험에서 남은 다섯 번만 사용한다."""
 import hashlib
 import json
 import sys

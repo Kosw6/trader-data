@@ -1,4 +1,4 @@
-"""Offline inline-XBRL context cards; never rewrite raw dates or values."""
+"""오프라인에서 인라인 XBRL 문맥 검토 카드를 만들며 원본 날짜·값은 변경하지 않는다."""
 import hashlib,html,re
 
 def contexts_at_end(body,end):

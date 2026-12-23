@@ -1,8 +1,7 @@
 """공급자 수정주가를 검토 전 일반 OHLC와 섞지 않는 저장 경계."""
 
-from backfills.price_bar_invalid_repair import upsert_price_bars
 from psycopg2.extras import execute_values
-
+from repositories.price_repository import upsert_price_bars
 
 def require_adjusted(value):
     if type(value) is not bool:
@@ -13,15 +12,26 @@ def require_adjusted(value):
 def persist_price_rows(
     connection, rows, source, interval, currency, source_object_id, return_records=True
 ):
+    """이미 파싱·정규화된 주가 목록을 받아, 일반주가인지 수정주가인지 확인하고 알맞은 DB 테이블에 저장하는 함수
+     Args:
+        rows:정규화된 주가 딕셔너리 목록
+        source:	데이터 제공자("KIS")
+        interval:봉 단위
+        currency:통화("USD")
+        source_object_id:주가의 원본을 식별하는 DB ID
+        return_records:저장한 레코드 번호를 반환할지 여부
+        """
     if not rows:
         return [] if return_records else 0
     flags = {require_adjusted(row.get("provider_adjusted")) for row in rows}
     if len(flags) != 1:
         raise ValueError("일반 가격과 수정주가 후보를 함께 저장할 수 없습니다.")
+    #수정주가가 아닐 경우에는 일반 주가에 업데이트
     if flags == {False}:
         return upsert_price_bars(
             connection, rows, source, interval, currency, return_records=return_records
         )
+    #수정주가는 액면분할 등의 조정 기준에 따라 과거 값이 달라질 수 있으므로 원문 식별자 필요
     if not source_object_id:
         raise ValueError("수정주가 후보에는 원문 식별자가 필요합니다.")
     # 수집 원문별로 보존한다. 서로 다른 조정 기준일의 응답을 덮어쓰지 않는다.

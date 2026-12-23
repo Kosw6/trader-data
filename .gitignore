@@ -50,3 +50,4 @@ docs/
 *.sublime-workspace
 .DS_Store
 Thumbs.db
+.codesight-cache.json

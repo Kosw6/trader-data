@@ -54,14 +54,14 @@ class StorageFactoryTest(unittest.TestCase):
 
     def test_sec_worker_and_collector_use_factory_directly(self):
         """운영 진입 모듈을 실제 import해서 잘못된 package 경로를 발견한다."""
-        from workers.combined import sec_financial_worker
-        from workers.collection import sec_financial_collector
-        self.assertIs(build_storage_at_path, sec_financial_worker.build_storage)
+        from jobs.sec import sec_financial_combined_worker
+        from jobs.sec import sec_financial_collector
+        self.assertIs(build_storage_at_path, sec_financial_combined_worker.build_storage)
         self.assertIs(build_storage_at_path, sec_financial_collector.build_storage)
 
     def test_sec_backfill_args_and_factory_do_not_duplicate_job_path(self):
         """SEC의 실제 경로 준비 함수와 factory를 이어서 검증한다."""
-        from workers.combined.sec_financial_worker import build_backfill_args
+        from jobs.sec.sec_financial_combined_worker import build_backfill_args
         item = SimpleNamespace(job_id=10, item_id=20, parameters={})
         cli = SimpleNamespace(output_dir='output/sec', include_history=False,
                               all_facts=False, request_interval=0.2)
@@ -71,18 +71,18 @@ class StorageFactoryTest(unittest.TestCase):
 
     def test_kis_callers_keep_shared_factory(self):
         """기존 KIS 호출자의 연결도 유지한다."""
-        from workers.combined import kis_price_worker
-        from workers.collection import kis_price_collector
-        self.assertIs(build_storage, kis_price_worker.build_storage)
+        from jobs.kis import kis_price_combined_worker
+        from jobs.kis import kis_price_collector
+        self.assertIs(build_storage, kis_price_combined_worker.build_storage)
         self.assertIs(build_storage, kis_price_collector.build_storage)
 
     def test_bls_callers_share_factory_and_preserve_path(self):
         """BLS 호출자가 공통 factory를 사용하고 기존 경로를 유지하는지 확인한다."""
-        from workers.combined import bls_macro_worker
-        from workers.collection import bls_macro_collector
+        from jobs.bls import bls_macro_combined_worker
+        from jobs.bls import bls_macro_collector
         item = SimpleNamespace(job_id=10, item_id=20)
         expected = build_storage('output/bls', item)
-        for factory in (bls_macro_worker.build_storage, bls_macro_collector.build_storage):
+        for factory in (bls_macro_combined_worker.build_storage, bls_macro_collector.build_storage):
             self.assertIs(build_storage, factory)
             actual = factory('output/bls', item)
             self.assertEqual(expected.root, actual.root)

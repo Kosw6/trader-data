@@ -1,4 +1,4 @@
-"""Deterministic, date-scoped serving approvals; never mutate financial facts."""
+"""날짜 범위에 한정된 서비스 매핑 승인을 결정적으로 계산하며 재무 원본 사실은 변경하지 않는다."""
 import hashlib,json,re
 from collections import Counter,defaultdict
 from datetime import date
@@ -108,14 +108,15 @@ FACT_SQL="""SELECT f.id AS fact_id,f.company_id,f.metric_id,m.metric_code,f.taxo
  ORDER BY f.metric_id,f.period_end,f.id LIMIT 10001"""
 
 
+# control649:는 기존 승인 근거의 고정 ID 접두사다. 스키마 이름 변경과 함께 바꾸지 않는다.
 COLLECTION_FACT_SQL="""SELECT 'control649:'||f.id::text AS fact_id,f.company_id,pm.id AS metric_id,
  pm.metric_code,f.taxonomy,f.source_tag,f.unit,f.period_start,f.period_end,f.value,f.dimensions,
  f.source_fact_hash,g.accession_number,g.filing_date,g.report_date,g.document_url AS source_url,
  g.form_type,c.cik
- FROM control649.financial_fact f JOIN control649.financial_metric sm ON sm.id=f.metric_id
+ FROM control.financial_fact f JOIN control.financial_metric sm ON sm.id=f.metric_id
  JOIN public.financial_metric pm ON pm.metric_code=sm.metric_code
- JOIN control649.filing g ON g.id=f.filing_id AND g.company_id=f.company_id
- JOIN control649.company c ON c.id=f.company_id
+ JOIN control.filing g ON g.id=f.filing_id AND g.company_id=f.company_id
+ JOIN control.company c ON c.id=f.company_id
  JOIN public.company canonical ON canonical.id=c.id AND canonical.cik=c.cik
  WHERE f.company_id=%s AND pm.metric_code=ANY(%s) AND f.period_end BETWEEN %s AND %s
  AND f.taxonomy='us-gaap' AND (f.dimensions IS NULL OR f.dimensions='{}'::jsonb)
@@ -126,7 +127,7 @@ def read_company(cur,company_id,start,end,*,annual_only=False):
  rows=[dict(zip([d[0] for d in cur.description],r)) for r in cur.fetchall()]
  # Shared collection uses isolated writable tables. Match canonical identities
  # and metric codes before approving tags; do not publish staging facts here.
- cur.execute("SELECT s.cik,p.cik FROM control649.company s LEFT JOIN public.company p ON p.id=s.id WHERE s.id=%s",(company_id,))
+ cur.execute("SELECT s.cik,p.cik FROM control.company s LEFT JOIN public.company p ON p.id=s.id WHERE s.id=%s",(company_id,))
  identity=cur.fetchone()
  if not identity or not all(identity) or str(identity[0])!=str(identity[1]):
   raise ValueError('MAPPING_COMPANY_IDENTITY_UNVERIFIED')

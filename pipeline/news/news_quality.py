@@ -1,9 +1,9 @@
-"""Local metadata quality labels, not truth checks or investment signals."""
+"""로컬 뉴스 메타데이터에 품질 표시를 부여한다. 진위 검증이나 투자 신호를 생성하는 모듈은 아니다."""
 import hashlib,json,re
 from datetime import datetime,timezone
 
 def company_relevance(article,symbol,aliases):
-    """Exact provider identity is necessary; incidental mentions stay separate."""
+    """공급자가 명시한 정확한 기업 식별 정보를 확인하고 단순 언급은 별도로 구분한다."""
     bound=any(e.get('symbol')==symbol and e.get('type')=='equity' and e.get('country')=='us' for e in article.get('entities',[]))
     pattern=re.compile(r'(?<![A-Za-z0-9])(?:'+'|'.join(re.escape(s) for s in [symbol,*aliases])+r')(?![A-Za-z0-9])',re.I)
     title=bool(pattern.search(article.get('title') or ''))
@@ -16,10 +16,10 @@ def company_relevance(article,symbol,aliases):
                 explanation='Title/excerpt matching only. Relevance is not editorial quality, confirmed truth, or causal stock impact.')
 
 def merge_observations(observations):
-    """Keep per-query provenance and union entities without losing other tickers.
+    """조회별 출처를 보존하고 다른 티커를 잃지 않으면서 연결 기업 정보를 합친다.
 
-    Same UUID with conflicting core metadata is quarantined, not silently
-    overwritten. Different article UUIDs with similar titles are not collapsed.
+    같은 UUID의 핵심 메타데이터가 충돌하면 덮어쓰지 않고 격리한다.
+    제목이 비슷해도 기사 UUID가 다르면 하나로 합치지 않는다.
     """
     result={}
     for case,article in observations:

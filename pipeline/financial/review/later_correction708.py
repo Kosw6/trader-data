@@ -1,7 +1,7 @@
-"""Later explicit calendar-year revenue corrections are review blockers.
+"""후속 보고서의 명시적 달력 연도 매출 정정을 검토 차단 사유로 탐지한다.
 
-This detector never creates an adjusted fact or silently treats a correction
-as rounding. It binds all three printed columns and the exact source bytes.
+조정 사실을 생성하거나 정정을 반올림 차이로 처리하지 않는다.
+표시된 세 열 전체와 정확한 원문 바이트를 연결한다.
 """
 import gzip
 import hashlib

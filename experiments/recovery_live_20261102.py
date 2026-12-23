@@ -1,4 +1,4 @@
-"""Explicit one-company live recovery proof. Never polls or adopts existing jobs."""
+"""명시적으로 지정한 기업 한 곳으로 실제 복구를 검증한다. 기존 작업을 폴링하거나 임의로 이어받지 않는다."""
 
 import hashlib
 import json
@@ -23,8 +23,8 @@ from pipeline.recovery.durable_requests import (
 )
 from psycopg2.extras import Json
 from transformers.financial.sec_transformer import transform_filings, transform_financial_facts
-from workers.recovery.coordinated_recovery import advance
-from workers.recovery.coordinated_scheduler import audit
+from jobs.recovery.coordinated_recovery import advance
+from jobs.recovery.coordinated_scheduler import audit
 from repositories.job_repository import claim_queued_item_by_id
 
 ROOT = Path("/recovery-proof")
@@ -55,7 +55,7 @@ def connect():
     db = psycopg2.connect(os.environ["DATABASE_URL"], connect_timeout=5)
     with db.cursor() as cur:
         cur.execute("SELECT current_schema()")
-        assert cur.fetchone()[0] == "control649", "WRONG_DATABASE_NAMESPACE"
+        assert cur.fetchone()[0] == "control", "WRONG_DATABASE_NAMESPACE"
     db.rollback()
     return db
 
@@ -79,12 +79,12 @@ def fingerprint(db, boundaries=None):
     with db.cursor() as cur:
         for table in tables:
             if boundaries is None:
-                cur.execute("SELECT coalesce(max(id),0) FROM control649." + table)
+                cur.execute("SELECT coalesce(max(id),0) FROM control." + table)
                 maximum = cur.fetchone()[0]
             else:
                 maximum = boundaries[table]["maximumId"]
             cur.execute(
-                "SELECT count(*),md5(coalesce(string_agg(row_to_json(t)::text,E'\\n' ORDER BY id),'')) FROM control649."
+                "SELECT count(*),md5(coalesce(string_agg(row_to_json(t)::text,E'\\n' ORDER BY id),'')) FROM control."
                 + table
                 + " t WHERE id<=%s",
                 (maximum,),
@@ -422,7 +422,7 @@ def resume():
             "sourceObjectsRecollected": 0,
             "duplicatePublicationReplay": "NO_OP",
             "existingRowsFingerprintUnchanged": True,
-            "publicationScope": "control649 staging only; public market data unchanged",
+            "publicationScope": "control staging only; public market data unchanged",
             "kafkaTransport": "durable outbox recorded; Kafka transmission not exercised",
         }
         save("completed.json", result)

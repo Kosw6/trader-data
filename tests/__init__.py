@@ -1,1 +1,1 @@
-"""Tests for trader-data collectors and transformers."""
+"""trader-data 수집기와 변환기의 테스트 패키지다."""

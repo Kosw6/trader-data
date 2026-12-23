@@ -1,9 +1,10 @@
+from repositories.data_schema import data_table
+
 import argparse
 import json
 import logging
 import os
 from datetime import datetime, timezone
-from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 try:
@@ -16,6 +17,7 @@ except ModuleNotFoundError:
 from collectors.bls.bls_client import BLSClient
 from collectors.bls.bls_collector import collect_bls
 from collectors.common import LocalPipelineStorage, build_target_record_key
+from utils.parsing.decimal_values import parse_decimal_value
 
 
 LOGGER = logging.getLogger("bls-macro-backfill")
@@ -75,22 +77,19 @@ def validate_args(args):
         raise ValueError("start-year must be less than or equal to end-year")
 
 
-def parse_decimal_value(value):
-    """BLS 숫자 문자열을 PostgreSQL NUMERIC에 넣을 Decimal로 변환한다."""
-    text = str(value).strip().replace(",", "")
-    if not text or text in {"-", ".", "N/A", "NA"}:
-        raise ValueError(f"BLS value is not numeric: {value!r}")
-    try:
-        return Decimal(text)
-    except InvalidOperation as error:
-        raise ValueError(f"BLS value is not numeric: {value!r}") from error
-
-
 def upsert_source_object(cursor, source):
     """로컬에 보존한 BLS 원본 메타데이터를 source_object에 멱등 저장한다."""
+    from repositories.data_schema import control_schema, data_schema
+    if control_schema() != data_schema():
+        # 원본 수집 상태는 작업 영역에 남기고, 데이터 출처를 public에 게시한다.
+        from repositories.raw_repository import upsert_collected_source_object, load_source_object
+        from repositories.source_publication_repository import publish_source
+        original_id = upsert_collected_source_object(cursor, source)
+        original = load_source_object(cursor.connection, original_id)
+        return publish_source(cursor.connection, original)['id']
     cursor.execute(
-        """
-        INSERT INTO source_object (
+        f"""
+        INSERT INTO {data_table('source_object')} (
             provider, data_type, external_id, pipeline_job_item_id,
             storage_backend, storage_key, object_uri, object_size,
             content_hash, dedupe_key, collected_at, processing_status
@@ -128,8 +127,8 @@ def upsert_macro_series(cursor, records):
     target_id_by_key = {}
     for record in records:
         cursor.execute(
-            """
-            INSERT INTO macro_series (
+            f"""
+            INSERT INTO {data_table('macro_series')} (
                 provider, external_series_id, name, category, frequency,
                 unit, seasonal_adjustment, country_code
             ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
@@ -174,8 +173,8 @@ def upsert_macro_releases(cursor, records):
     target_id_by_key = {}
     for record in records:
         cursor.execute(
-            """
-            INSERT INTO macro_release (
+            f"""
+            INSERT INTO {data_table('macro_release')} (
                 provider, external_id, release_type, title, reference_period,
                 scheduled_at, actual_released_at, first_available_at,
                 sequence_number, status, source_url, collected_at
@@ -238,8 +237,8 @@ def upsert_macro_observations(
         series_id = series_id_by_external_id[record["external_series_id"]]
         release_id = release_id_by_external_id.get(record.get("release_external_id"))
         cursor.execute(
-            """
-            INSERT INTO macro_observation (
+            f"""
+            INSERT INTO {data_table('macro_observation')} (
                 series_id, release_id, reference_period, value, period_code,
                 footnotes, content_hash, collected_at
             ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
@@ -293,8 +292,8 @@ def upsert_macro_observation_vintages(
         observation_id = observation_id_by_identity[identity]
         release_id = release_id_by_external_id.get(record.get("release_external_id"))
         cursor.execute(
-            """
-            INSERT INTO macro_observation_vintage (
+            f"""
+            INSERT INTO {data_table('macro_observation_vintage')} (
                 observation_id, release_id, value, available_at,
                 availability_source, collected_at, content_hash, is_initial
             ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
@@ -342,8 +341,8 @@ def upsert_macro_observation_statuses(cursor, records, series_id_by_external_id)
     for record in records:
         series_id = series_id_by_external_id[record["external_series_id"]]
         cursor.execute(
-            """
-            INSERT INTO macro_observation_status (
+            f"""
+            INSERT INTO {data_table('macro_observation_status')} (
                 series_id, reference_period, period_code, period_name, status,
                 reason_code, reason_message, raw_value, footnotes,
                 raw_object_uri, content_hash, collected_at
@@ -401,8 +400,8 @@ def upsert_lineage(cursor, lineage, source_id_by_dedupe_key, target_id_by_table_
         return False
 
     cursor.execute(
-        """
-        INSERT INTO record_lineage (
+        f"""
+        INSERT INTO {data_table('record_lineage')} (
             source_object_id, target_table, target_record_id, target_record_key,
             transformer_name, transformer_version, output_hash, processed_at
         ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)

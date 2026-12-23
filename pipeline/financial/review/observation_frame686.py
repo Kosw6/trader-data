@@ -1,4 +1,4 @@
-"""Prove optional SEC frame metadata evolution without relaxing amount/provenance checks."""
+"""금액·출처 검사 기준은 유지하면서 선택적 SEC frame 메타데이터의 변경을 검증한다."""
 from collections import defaultdict
 from decimal import Decimal
 import re

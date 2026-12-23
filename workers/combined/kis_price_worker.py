@@ -5,7 +5,7 @@ import time
 from collections import Counter
 from datetime import datetime, timezone
 
-from utils.kis.defaults import (
+from defaluts import (
     DEFAULT_INTERVAL,
     DEFAULT_SOURCE,
 )
@@ -220,10 +220,13 @@ def upsert_source_object(cursor, source):
             storage_backend, storage_key, object_uri, object_size,
             content_hash, dedupe_key, collected_at, processing_status
         ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'PROCESSED')
-        -- 같은 내용의 재수집으로 과거 원본의 위치, 크기를 덮어쓰지 않는다.
         ON CONFLICT (dedupe_key)
         DO UPDATE SET
             pipeline_job_item_id = COALESCE(EXCLUDED.pipeline_job_item_id, source_object.pipeline_job_item_id),
+            storage_backend = EXCLUDED.storage_backend,
+            storage_key = EXCLUDED.storage_key,
+            object_uri = EXCLUDED.object_uri,
+            object_size = EXCLUDED.object_size,
             processing_status = 'PROCESSED'
         RETURNING id
         """,

@@ -1,8 +1,8 @@
-"""Named Alaska 2013 diluted-EPS split bridge, preserving every observation.
+"""Alaska의 2013년 희석 EPS 분할 사례를 연결하며 기존 관측값은 모두 보존한다.
 
-Approval requires the explicit distribution/record dates, all original primary
-statements, unchanged net income, doubled diluted shares and halved literal EPS.
-It never derives EPS from rounded net income or changes any price observations.
+승인하려면 배분일·기준일, 모든 원본 주재무제표, 동일한 순이익,
+두 배인 희석 주식 수와 절반인 공시 EPS가 확인돼야 한다. 반올림된
+순이익에서 EPS를 역산하거나 주가 관측값을 변경하지 않는다.
 """
 import gzip, hashlib, re
 from decimal import Decimal

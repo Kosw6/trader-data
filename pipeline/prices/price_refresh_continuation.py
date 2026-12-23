@@ -1,4 +1,4 @@
-"""Finite, audit-gated first attempts across batches; never retries a failed batch."""
+"""감사를 통과한 배치 사이에서 제한된 최초 시도만 이어가며 실패한 배치는 재시도하지 않는다."""
 
 
 class SafetyStop(RuntimeError):

@@ -1,8 +1,8 @@
-"""One named exact primary total versus explicitly approximate geographic note.
+"""지정된 주재무제표의 정확한 합계와 근삿값임이 명시된 지역별 주석을 대조한다.
 
-No global legacy-tag or dollar-unit fallback. The approved value is the literal
-total in two primary annual statements; the rounded note and every original
-structured observation remain untouched.
+전역 태그 별칭이나 달러 단위 대체 규칙을 적용하지 않는다.
+승인값은 두 연간 주재무제표에 실제 표시된 합계이며,
+반올림된 주석과 기존 구조화 관측값은 모두 유지한다.
 """
 import re
 from decimal import Decimal,ROUND_HALF_UP

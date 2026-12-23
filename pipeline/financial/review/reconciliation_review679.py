@@ -1,4 +1,4 @@
-"""Candidate discovery and table review cards. Output is NEVER an approval."""
+"""후보를 찾고 표 검토 카드를 만든다. 출력 결과는 매핑 승인이 아니다."""
 import re
 from datetime import date
 from decimal import Decimal,InvalidOperation

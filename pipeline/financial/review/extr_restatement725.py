@@ -1,7 +1,7 @@
-"""Explicit plural unit declaration binds two consecutive ASC606 schedules.
+"""단위가 복수의 표에 적용된다는 명시적 선언으로 연속된 두 ASC606 조정표를 연결한다.
 
-Revenue component equations are checked for both disclosed years; unrelated
-expense/income rows do not inherit a revenue approval.
+공시된 두 연도의 매출 구성 등식을 모두 검사한다. 관계없는
+비용·이익 행에는 매출 승인 범위를 확장하지 않는다.
 """
 import gzip,hashlib,re
 from datetime import datetime

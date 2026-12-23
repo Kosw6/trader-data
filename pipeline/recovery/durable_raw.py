@@ -1,4 +1,4 @@
-"""Same-database raw commit adapter for V043. No HTTP or automatic SQL retries."""
+"""V043과 동일한 DB에서 원본 커밋을 연결한다. HTTP 요청이나 SQL 자동 재시도는 하지 않는다."""
 
 import json
 import threading
@@ -14,7 +14,7 @@ from storage.raw_codec import decode_raw, GzipError
 
 
 class JobGuard:
-    """Independent read-only connection; never shares the worker transaction."""
+    """워커 트랜잭션과 공유하지 않는 별도의 읽기 전용 연결로 상태를 확인한다."""
 
     def __init__(self, connection, item):
         self.item = item
@@ -121,7 +121,7 @@ def insert_raw(cursor, source):
 
 
 class TransactionView:
-    """Trusted complete_item helper joins outer commit; not a SQL sandbox."""
+    """신뢰된 complete_item 보조 함수가 외부 트랜잭션의 커밋에 참여하게 한다. 임의 SQL을 제한하는 샌드박스는 아니다."""
 
     def __init__(self, connection):
         self.connection = connection

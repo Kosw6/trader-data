@@ -131,7 +131,8 @@ def test_invalid_json_does_not_retry_or_leak_body():
 
 
 def test_worker_cli_opt_in_and_defaults(monkeypatch):
-    from workers.collection import kis_price_collector, sec_financial_collector
+    from jobs.kis import kis_price_collector
+    from jobs.sec import sec_financial_collector
 
     for worker in (kis_price_collector, sec_financial_collector):
         monkeypatch.setattr("sys.argv", ["worker"])
@@ -150,7 +151,11 @@ def test_worker_persists_allowlisted_failure_checkpoint(worker_name):
 
     from pipeline.execution.request_policy import Failure
 
-    worker = import_module(f"workers.collection.{worker_name}")
+    package = {
+        "kis_price_collector": "jobs.kis",
+        "sec_financial_collector": "jobs.sec",
+    }[worker_name]
+    worker = import_module(f"{package}.{worker_name}")
     item = SimpleNamespace(item_id=1, job_id=2, item_key="TEST", parameters={})
     failure = RequestPolicyError(
         Failure(Category.RATE_LIMIT, 429, retry_after=60),

@@ -215,7 +215,7 @@ def test_collection_integration_persists_classification(tmp_path, monkeypatch):
     # The production collect() seam is exercised with its real immutable raw storage in the existing test module.
     from tests.test_news_collection import item, Repository, client as provider_client, gkg
     from collectors.common import LocalPipelineStorage
-    from workers.collection.news_collector import collect
+    from jobs.news.news_collector import collect
     i = item("GDELT"); i.parameters.update(contract="news-v2", enrichmentPolicy=POLICY,
         targets=[dict(assetId=42, ticker="NVDA", name="NVIDIA CORP", exchange="NASDAQ", organizationNames=["nvidia"])])
     repo = Repository(); titles = Mock(); titles.fetch.return_value = dict(status="RECOVERED", title="NVIDIA announces earnings", method="og:title")
@@ -229,7 +229,7 @@ def test_collection_integration_persists_classification(tmp_path, monkeypatch):
 
 def test_backfill_appends_and_reads_back_without_updating_old_records():
     from unittest.mock import MagicMock
-    from workers.maintenance.news_enrichment_backfill import append_revisions
+    from jobs.maintenance.news_enrichment_backfill import append_revisions
     original = dict(observations()[0], sourceId=7)
     enriched = enrich_observations([original], {}, Repo())
     conn = MagicMock(); cursor = conn.cursor.return_value.__enter__.return_value
@@ -244,7 +244,7 @@ def test_backfill_appends_and_reads_back_without_updating_old_records():
 
 def test_backfill_tamper_and_unknown_commit_do_not_report_success():
     from unittest.mock import MagicMock
-    from workers.maintenance.news_enrichment_backfill import append_revisions
+    from jobs.maintenance.news_enrichment_backfill import append_revisions
     original = dict(observations()[0], sourceId=7)
     enriched = enrich_observations([original], {}, Repo())
     conn = MagicMock(); conn.commit.side_effect = RuntimeError("commit unknown")
@@ -258,7 +258,7 @@ def test_backfill_tamper_and_unknown_commit_do_not_report_success():
 
 def test_backfill_stop_file_prevents_fetch_and_requires_finished_job(tmp_path):
     from unittest.mock import MagicMock
-    from workers.maintenance.news_enrichment_backfill import ReceiptRepository, select_existing
+    from jobs.maintenance.news_enrichment_backfill import ReceiptRepository, select_existing
     (tmp_path / "STOP").touch()
     with pytest.raises(NewsCancelled): enrich_observations(observations(), {}, ReceiptRepository(tmp_path), Mock())
     conn = MagicMock(); conn.cursor.return_value.__enter__.return_value.fetchone.return_value = ("RUNNING", True)

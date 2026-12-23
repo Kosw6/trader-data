@@ -1,4 +1,4 @@
-"""Audit-gated batch boundaries; never automatically restarts a failed batch."""
+"""독립 감사를 통과한 경우에만 배치를 넘기며 실패한 배치를 자동 재시작하지 않는다."""
 
 
 def run_batches(remaining, first_size, batch_size, begin, execute, close, audit, check):

@@ -1,4 +1,4 @@
-"""Reviewed component-versus-total revenue coverage. Not a restatement policy."""
+"""검토된 매출 구성 항목과 전체 합계의 포함 범위를 대조한다. 재작성 승인 정책은 아니다."""
 import gzip,hashlib,re
 from datetime import datetime
 from decimal import Decimal

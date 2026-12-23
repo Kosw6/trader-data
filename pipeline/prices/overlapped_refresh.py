@@ -1,4 +1,4 @@
-"""One collector, one ordered publisher, maximum two assets in flight."""
+"""수집기 하나와 순서대로 게시하는 처리기 하나를 사용하고 동시에 최대 두 종목만 처리한다."""
 
 import queue
 import threading
@@ -9,7 +9,7 @@ class PipelineStopped(RuntimeError):
 
 
 def run_overlapped(targets, collect, publish, record, check, stop=None):
-    """No retries: preserve an in-flight publication, then propagate any failure."""
+    """재시도하지 않는다. 진행 중인 게시를 보존한 다음 발생한 오류를 호출자에게 전달한다."""
     stop = stop or threading.Event()
     results = queue.Queue(maxsize=1)
     slots = threading.Semaphore(2)

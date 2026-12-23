@@ -3,7 +3,7 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
-from workers.combined import kafka_pipeline_consumer as worker
+from messaging.kafka import kafka_pipeline_consumer as worker
 
 
 def test_shutdown_finishes_current_and_does_not_commit_future_record(monkeypatch):

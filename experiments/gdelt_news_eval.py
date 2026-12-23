@@ -1,4 +1,4 @@
-"""Bounded DOC queries and three 2016 GKG snapshots; no keys, AWS or BigQuery."""
+"""DOC 검색과 2016년 GKG 스냅샷 세 개를 제한적으로 조회한다. API 키·AWS·BigQuery는 사용하지 않는다."""
 import json
 import sys
 from datetime import datetime,timedelta,timezone

@@ -1,4 +1,4 @@
-"""Explicit support-service revenue errors; never manufacture corrected facts."""
+"""지원 서비스 매출의 명시적 오류 근거를 검증하며 정정 사실을 새로 만들어내지 않는다."""
 from decimal import Decimal
 from pipeline.financial.review.retail_coverage706 import plain_document
 from pipeline.financial.review.legacy_statement_total699 import document, statement

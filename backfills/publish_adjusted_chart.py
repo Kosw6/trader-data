@@ -10,7 +10,7 @@ from collectors.common import LocalPipelineStorage, content_hash
 from collectors.kis.kis_client import normalize_daily_price
 from backfills.price_adjustment_review import review
 from repositories.kis_asset_repository import load_asset
-from workers.combined.kis_price_worker import build_price_rows, upsert_source_object
+from jobs.kis.kis_price_combined_worker import build_price_rows, upsert_source_object
 from repositories.price_lineage_repository import upsert_price_bar_lineage
 from pipeline.prices.price_persistence import persist_price_rows
 

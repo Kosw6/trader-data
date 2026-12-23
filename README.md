@@ -1,5 +1,7 @@
 # trader-data
 
+2026-12-18 운영 거시지표 저장 경로: BLS·FRED의 서비스 조회는 `public`, 실제 기존 통합 저장 표는 `source_local`, 수집 Job·원본 수신 상태·Kafka 원장은 `control`이다. 새 `source_object_origin`과 미제공 상태 표는 `public`의 실제 표다. 로컬의 단일 `public` 테이블 구조도 지원한다. [스키마 계약과 운영 반영 기록](../output/domain-data-public-20261218/README.md)을 참고한다. 운영에서는 `TRADER_DATA_DATA_SCHEMA=source_local`, `TRADER_DATA_CONTROL_SCHEMA=control`, `TRADER_DATA_METADATA_SCHEMA=public`을 함께 지정하며, 예전 이미지·설정만 단독 복원하지 않는다.
+
 Trader 서비스의 데이터 수집, 변환, 백필 작업을 관리하는 저장소다.
 
 ## 디렉터리 구조
@@ -7,18 +9,40 @@ Trader 서비스의 데이터 수집, 변환, 백필 작업을 관리하는 저�
 | 디렉터리 | 책임 |
 |---|---|
 | `collectors/` | 외부 API 호출과 원본 payload 수집을 담당한다. |
+| `messaging/kafka/` | Kafka 이벤트 수신, 중복 확인, offset 확정과 작업 전달을 담당한다. |
+| `jobs/` | 제공자별 통합 실행, 수집 전용, ETL 전용 작업과 재개·보완 작업을 둔다. `dispatcher.py`가 작업을 분배한다. |
+| `runtime/` | 작업 프로세스의 heartbeat 등 실행 상태 보고를 지원한다. |
 | `transformers/` | provider payload를 우리 DB 스키마에 맞는 record로 변환한다. |
 | `pipeline/` | 공통 stage 이름, checkpoint metadata, 향후 수집/ETL 분리 기준을 둔다. |
+| `repositories/` | DB 조회, 작업 상태, 정규화 결과, 계보 기록의 SQL을 담당한다. |
+| `storage/` | 로컬·S3 원본 저장, 읽기 형식과 저장소 생성을 담당한다. |
+| `utils/` | 작업 키, 직렬화, 해시, 압축, 표 파싱 등 공통 함수를 둔다. |
 | `backfills/` | 과거 데이터 이관, 대량 백필, 관계 매칭처럼 idempotent하게 재실행 가능한 작업을 둔다. |
 | `tests/` | transformer와 backfill 단위 테스트를 둔다. |
 | `docs/` | 데이터 스키마와 파이프라인 설계 문서를 둔다. |
 | `experiments/` | BLS, SEC 등 외부 API 탐색용 실험 코드를 둔다. |
 | `benchmarks/` | 저장 방식, 조회 성능 등 일회성 실험 코드를 둔다. |
-| `archive/` | 이전 MongoDB/KIS prototype 코드를 보관한다. |
 | `pipeline_output/` | 로컬에서 생성된 raw/report 파일을 저장한다. Git에는 올리지 않는다. |
 
 `.env`, `.env.example`, `.gitignore`, `requirements.txt`는 프로젝트 루트에 둔다.
 모듈 경로를 일관되게 해석할 수 있도록 이 디렉터리에서 `python -m ...` 형식으로 실행한다.
+
+### 실행 코드의 위치
+
+`collectors/kis`는 KIS 요청과 응답 수집을 담당하고, `jobs/kis`는 DB 작업 항목을 받아 수집·ETL과 상태 기록을 실행한다. 파일 이름에 collector가 있어도 책임이 다르므로 두 폴더를 합치지 않는다.
+
+```text
+Kafka → messaging/kafka/kafka_pipeline_consumer.py
+      → jobs/dispatcher.py
+      → jobs/kis/kis_price_collector.py  (수집 전용)
+        또는 jobs/kis/kis_price_combined_worker.py  (통합 실행)
+
+수집 전용 → collectors/kis + storage → 원본 준비 이벤트
+원본 준비 이벤트 → jobs/kis/kis_price_etl_worker.py
+                 → pipeline + transformers + repositories
+```
+
+BLS와 SEC도 각각 `jobs/bls`, `jobs/sec`에서 같은 구성을 사용한다. 뉴스 수집은 `jobs/news`, 공용 영속 복구는 `jobs/recovery`, 보완 작업은 `jobs/maintenance`에 있다. 실행 옵션은 [작업 실행 안내](jobs/README.md), 이전 경로 대응표는 [디렉터리 이동 안내](DIRECTORY_LAYOUT.md)를 참고한다.
 
 ## 수집과 ETL 책임 분리 방향
 
@@ -117,40 +141,9 @@ python -m backfills.asset_company_match_backfill `
 
 생성기는 기존 `CONFIRMED`, `REJECTED` 결정을 유지한다. 식별자가 충돌하거나 이미 다른 Company와 연결된 Asset은 `REVIEW_REQUIRED` 상태로 남긴다.
 
-## 기존 일봉 가격 백필
-
-기존 `stock.timestamp`는 `2024-06-14 09:00:00+09`처럼 UTC 자정을 나타내는 `TIMESTAMPTZ` 값이다. 백필 작업은 이 값을 `price_bar.bar_time`으로 그대로 복사하고, DB에서 90일 단위로 UPSERT를 실행한다.
-
-먼저 한 종목과 한 구간으로 확인한다.
-
-```powershell
-python -m backfills.price_bar_backfill `
-  --start 2024-01-01 `
-  --end 2024-04-01 `
-  --symbol AAPL
-```
-
-건수를 확인한 뒤 같은 점검 구간을 DB에 반영한다.
-
-```powershell
-python -m backfills.price_bar_backfill `
-  --start 2024-01-01 `
-  --end 2024-04-01 `
-  --symbol AAPL `
-  --apply
-```
-
-전체 멱등 이관은 다음 명령으로 실행한다.
-
-```powershell
-python -m backfills.price_bar_backfill --all --apply
-```
-
-`--limit-windows 1`을 사용하면 첫 90일 구간만 이관한다. 성공한 구간은 각각 독립적으로 커밋되며, 작업이 중단되면 `last_completed_end`를 다음 실행의 `--start` 값으로 사용할 수 있다.
-
 ## 잘못된 일봉 가격 복구
 
-기존 KIS Loader는 참고용으로 `archive/legacy_kis/`에 보관한다. 현재 복구 흐름은 Provider HTTP 처리와 DB 복구 책임을 다음과 같이 분리한다.
+현재 KIS 복구 흐름은 Provider HTTP 처리와 DB 복구 책임을 다음과 같이 분리한다.
 
 - `collectors/kis/kis_client.py`: KIS 토큰, 재시도, 호출 제한, 페이지 순회, 응답 파싱
 - `backfills/price_bar_invalid_repair.py`: 잘못된 데이터 추출, 그룹화, 검증, 원본 응답 보존, 멱등 `price_bar` UPSERT
@@ -193,25 +186,25 @@ KIS 원본 응답은 `pipeline_output/raw/kis/price_bar_repair`에 보존한다.
 
 ## Pipeline Worker 기본 동작 확인
 
-`workers/combined/dry_run_worker.py`는 Go Controller가 생성한 Job을 실제 외부 API 호출 없이 점검한다. 대기 중인 `pipeline_job_item`을 선점하고 `RUNNING`으로 변경한 뒤 종료 상태로 완료할 수 있는지 확인한다.
+`jobs/dry_run_worker.py`는 Go Controller가 생성한 Job을 실제 외부 API 호출 없이 점검한다. 대기 중인 `pipeline_job_item`을 선점하고 `RUNNING`으로 변경한 뒤 종료 상태로 완료할 수 있는지 확인한다.
 
 먼저 Controller에서 수동 Job을 생성하고 다음 Item을 미리 확인한다.
 
 ```powershell
-python -m workers.combined.dry_run_worker --source BLS
+python -m jobs.dry_run_worker --source BLS
 ```
 
 상태 전이를 실제 DB에 반영한다.
 
 ```powershell
-python -m workers.combined.dry_run_worker --source BLS --apply
+python -m jobs.dry_run_worker --source BLS --apply
 ```
 
 관리자 페이지를 점검하기 위해 Item을 `SKIPPED` 또는 `FAILED`로 완료할 수도 있다.
 
 ```powershell
-python -m workers.combined.dry_run_worker --source BLS --complete-status SKIPPED --apply
-python -m workers.combined.dry_run_worker --source BLS --complete-status FAILED --apply
+python -m jobs.dry_run_worker --source BLS --complete-status SKIPPED --apply
+python -m jobs.dry_run_worker --source BLS --complete-status FAILED --apply
 ```
 
 Worker는 `trader-data/.env`에서 `DATABASE_URL`을 읽는다. Item 선점에는 `FOR UPDATE SKIP LOCKED`를 사용하므로 여러 Worker 프로세스가 같은 Item을 동시에 가져가지 않는다.
@@ -221,13 +214,13 @@ Worker는 `trader-data/.env`에서 `DATABASE_URL`을 읽는다. Item 선점에�
 `/admin/data`에서 BLS Job을 생성한 뒤 대기 중인 BLS Item 하나를 처리한다.
 
 ```powershell
-python -m workers.combined.bls_macro_worker
+python -m jobs.bls.bls_macro_combined_worker
 ```
 
 장기 실행 Worker로 동작시키려면 다음과 같이 실행한다.
 
 ```powershell
-python -m workers.combined.bls_macro_worker --loop --poll-interval-seconds 10
+python -m jobs.bls.bls_macro_combined_worker --loop --poll-interval-seconds 10
 ```
 
 Worker는 `BLS:{seriesId}` Item 하나를 선점하고 상위 Job parameter에서 `startYear`, `endYear`를 읽는다. 이후 BLS 시계열 데이터를 수집하고 `pipeline_output/bls_macro_worker` 아래에 원본과 보고서 파일을 저장한 다음, `macro_*` 테이블을 UPSERT하고 lineage를 기록한다. Item은 결과에 따라 `SUCCESS` 또는 `SKIPPED`로 완료한다.
@@ -242,7 +235,7 @@ Worker는 `BLS:{seriesId}` Item 하나를 선점하고 상위 Job parameter에�
 잔여 진단은 DB/네트워크 없는 별도 도구다. 감사가 완료된 resolved index와 동결 장부를 사용하고 새 출력 경로를 지정한다.
 
 ```powershell
-python -m workers.maintenance.residual_diagnostics705 --ledger ../output/reconciliation685/residual-scopes.jsonl.gz --resolved-index ../output/reconciliation704/resolved-scope-index.json --as-of 2026-10-31 --output ../output/reconciliation705/remaining-diagnostics.json
+python -m jobs.maintenance.residual_diagnostics705 --ledger ../output/reconciliation685/residual-scopes.jsonl.gz --resolved-index ../output/reconciliation704/resolved-scope-index.json --as-of 2026-10-31 --output ../output/reconciliation705/remaining-diagnostics.json
 ```
 
 705 진단은 원문 수집이나 승인 작업을 실행하지 않는다. 기존 출력이 있으면 새 경로를 지정한다. 최종 운영 상태와 잔여 수는704의 전체 독립 감사·완료 영수증을 우선한다.

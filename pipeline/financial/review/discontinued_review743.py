@@ -1,7 +1,7 @@
-"""Review-only signed operating/tax bridge; deliberately cannot approve mappings.
+"""부호를 포함한 영업·세금 조정을 검토하며 매핑 승인은 할 수 없도록 분리한다.
 
-An exact bridge in one year cannot clear a conflicting companion year. Values
-must be literal source-bound USD amounts, not rounded to make an equation fit.
+한 연도의 등식이 정확해도 함께 검토하는 다른 연도의 충돌을 해소한 것으로 보지
+않는다. 값은 원문에 명시된 USD 금액이어야 하며 등식을 맞추려고 반올림하지 않는다.
 """
 from decimal import Decimal
 

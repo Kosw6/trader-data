@@ -88,7 +88,7 @@ def gzip_decompress(
         # 압축 바이트를 파일처럼 읽을 수 있는 메모리 스트림으로 감싼다.
         with io.BytesIO(compressed) as source:
             with gzip.GzipFile(fileobj=source, mode="rb") as reader:
-                # 전체를 해제하지 않고, 한도 초과를 판별할 만큼만 읽는다.
+                # 전체를 해제하지 않고, 한도 초과를 판별할 만큼만 읽는다. 
                 # 만약 max_output_bytes = 32Byte이고 압축 해제된 compressed가 64Byte라면 64Byte를 읽지 않고 33byte까지만 읽고 판단한다.
                 # 해당 방어 로직이 없으면 기준을 초과한 용량이 메모리에 올라오기 때문에
                 raw = reader.read(max_output_bytes + 1)

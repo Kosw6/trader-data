@@ -1,4 +1,4 @@
-"""Explicitly reviewed annual revenue error corrections, separate from ASC606."""
+"""검토가 끝난 연간 매출 오류 정정을 ASC606 변경과 구분해 처리한다."""
 import gzip
 import hashlib
 import html

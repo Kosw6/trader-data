@@ -168,7 +168,7 @@ def test_corrupted_future_raw_object_cannot_record_evidence(monkeypatch):
 
 def test_kafka_etl_preserves_verified_raw_payload_until_the_transactional_hook(monkeypatch):
     from types import SimpleNamespace
-    from workers.etl import sec_financial_etl_worker as etl
+    from jobs.sec import sec_financial_etl_worker as etl
     _,payload=example();submissions={'cik':'0001045810','filings':{'recent':{}}}
     sources=[{'id':1,'data_type':'SUBMISSIONS','object_uri':'s3://raw/submissions','parameters':{}},
              {'id':2,'data_type':'COMPANY_FACTS','object_uri':SOURCE['objectUri'],'content_hash':content_hash(payload)}]

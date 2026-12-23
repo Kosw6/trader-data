@@ -1,4 +1,4 @@
-"""Operator-registered same-report presentation precision, never error correction."""
+"""운영자가 등록한 동일 보고서의 표시 정밀도를 검증하며 오류 정정으로 해석하지 않는다."""
 import gzip,hashlib,re
 from decimal import Decimal,ROUND_HALF_UP
 from pipeline.financial.mapping.reviewed_financial_mapping672 import reviewed_approval

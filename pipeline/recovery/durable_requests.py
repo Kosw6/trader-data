@@ -1,7 +1,7 @@
-"""Opt-in Controller-backed request permissions. No control-plane retries.
+"""명시적으로 선택한 요청을 Controller의 영속 허가와 연결하며 제어 요청은 재시도하지 않는다.
 
-Every provider send needs a committed reservation. Lost responses and lost leases
-stop the caller; they are never interpreted as permission to send again.
+공급자로 보내는 모든 요청에는 커밋된 예약이 필요하다. 응답이나 임대를 잃으면
+호출자를 중단하며, 이를 다시 요청해도 된다는 허가로 해석하지 않는다.
 """
 
 import hashlib

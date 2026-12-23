@@ -93,7 +93,7 @@ def normalize_sec_exchange(value):
 
 
 def normalize_alias_period(from_value, to_value):
-    """Convert SEC alias timestamps to an ordered inclusive date range."""
+    """SEC의 이전 회사명 시각을 시작일과 종료일이 올바르게 정렬된 양끝 포함 기간으로 변환한다."""
     try:
         valid_from = (
             datetime.fromisoformat(str(from_value).replace("Z", "+00:00")).date()

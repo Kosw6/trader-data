@@ -7,8 +7,8 @@ from unittest.mock import MagicMock
 import pytest
 from pipeline.financial.review import financial_reconciliation677 as module
 from utils.serialization.evidence_hash import digest
-from workers.maintenance import financial_mapping_worker as worker
-from workers.maintenance.prepare_reconciliation677 import prepare
+from jobs.maintenance import financial_mapping_worker as worker
+from jobs.maintenance.prepare_reconciliation677 import prepare
 
 @pytest.fixture(autouse=True)
 def separate_discovery_query_from_mutation_fixtures(monkeypatch):

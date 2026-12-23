@@ -1,1 +1,1 @@
-"""One-off data-source experiments kept outside the production pipeline."""
+"""운영 파이프라인과 분리해 보관하는 일회성 데이터 공급자 실험 패키지다."""

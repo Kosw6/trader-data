@@ -1,4 +1,4 @@
-"""Exact reviewed later-correction scopes, not corrected financial values."""
+"""검토된 후속 정정의 정확한 적용 범위를 확인하며 정정 재무값을 생성하지 않는다."""
 SOURCE_SHA256='bf590297ab073dabb7358f6fa3f1c6bb27e407e635579d40d247fcd2206802b6'
 TABLE_SHA256='8adad7f6e7cb2e4aa7f6d627b02ceb5f0945203224828e67fa44a57174679abd'
 SCOPES=frozenset((1919,metric,f'{year}-01-01',f'{year}-12-31') for metric in ('REVENUE','NET_INCOME','OPERATING_INCOME','DILUTED_EPS') for year in (2016,2017))

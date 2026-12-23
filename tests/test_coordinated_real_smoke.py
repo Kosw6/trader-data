@@ -20,7 +20,7 @@ from collectors.policy_clients import PolicyKISClient, PolicySECClient
 from dotenv import dotenv_values
 from pipeline.recovery.durable_raw import commit_raw
 from pipeline.recovery.durable_requests import Controller, DurableSession, canonical_hash
-from workers.recovery.coordinated_recovery import advance
+from jobs.recovery.coordinated_recovery import advance
 from collectors.kis.raw import write_raw_pages
 
 from tests.test_coordinated_stages import stages  # noqa: F401

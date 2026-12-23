@@ -1,4 +1,4 @@
-"""Registered, byte-bound annual revenue reconciliation tables; no discovery approval."""
+"""등록된 원문 바이트에 연결해 연간 매출 조정표를 대사하며 후보 발견만으로 승인하지 않는다."""
 import gzip
 import hashlib
 import html
@@ -20,7 +20,7 @@ def norm(value):
 
 
 def period_years(row):
-    """Recognize period columns, never ASU 2017-07 or a footnote number."""
+    """기간 열에 해당하는 연도를 인식하되 ASU 2017-07이나 주석 번호는 연도로 처리하지 않는다."""
     years = []
     for cell in row:
         bare = re.fullmatch(r'(?:Fiscal(?: Year)?\s+)?((?:19|20)\d{2})', cell.strip(), re.I)

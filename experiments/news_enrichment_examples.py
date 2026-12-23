@@ -1,4 +1,4 @@
-"""Replay already collected public examples. --fetch reads only missing-title publisher URLs; no DB/AWS."""
+"""이미 수집한 공개 표본을 재현한다. --fetch를 지정하면 제목이 없는 발행사 URL만 조회하며 DB·AWS는 사용하지 않는다."""
 import argparse
 import json
 from pathlib import Path
@@ -7,7 +7,7 @@ from collectors.news.article_title import ArticleTitleClient
 from pipeline.news.news_collection import digest, normalize
 from pipeline.news.news_enrichment import enrich_observations
 from pipeline.news.news_targets import select_targets
-from workers.maintenance.news_enrichment_backfill import ReceiptRepository
+from jobs.maintenance.news_enrichment_backfill import ReceiptRepository
 
 
 def main():

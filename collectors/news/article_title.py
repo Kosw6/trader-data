@@ -1,4 +1,4 @@
-"""Bounded metadata-only publisher fetches; no cookies, proxy, JavaScript or article body storage."""
+"""제한된 범위에서 발행사 메타데이터만 조회한다. 쿠키·프록시·JavaScript를 사용하거나 기사 본문을 저장하지 않는다."""
 import hashlib
 import http.client
 import ipaddress

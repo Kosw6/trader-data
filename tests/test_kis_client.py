@@ -6,7 +6,7 @@ from collectors.kis.kis_client import KISAPIError, normalize_daily_price, parse_
 
 
 class KISClientTest(unittest.TestCase):
-    """Verify provider response parsing without making real network calls."""
+    """실제 네트워크 요청 없이 공급자 응답 파싱을 검증한다."""
 
     def test_normalizes_daily_price_fields(self):
         """KIS 문자열 필드를 날짜와 Decimal 기반 일봉으로 변환한다."""

@@ -1,7 +1,7 @@
-"""Full primary statements linked through overlapping published precisions.
+"""서로 겹치는 공시 표시 정밀도로 전체 주재무제표를 연결한다.
 
-All raw source reports must participate. Rounding compatibility does not prove
-unchanged economics below the displayed precision, and never edits raw facts.
+모든 원문 보고서가 검증에 참여해야 한다. 반올림 범위가 맞는다는 사실만으로 표시
+정밀도 아래의 경제적 수치가 같다고 보지 않으며 원본 사실도 변경하지 않는다.
 """
 from datetime import datetime, date
 from decimal import Decimal, ROUND_HALF_UP

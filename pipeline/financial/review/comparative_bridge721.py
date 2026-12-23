@@ -1,4 +1,4 @@
-"""Review arithmetic across all overlapping periods, not a target-only bridge."""
+"""특정 대상 기간만 연결하지 않고 서로 겹치는 모든 기간의 계산을 검토한다."""
 from datetime import date
 from decimal import Decimal
 

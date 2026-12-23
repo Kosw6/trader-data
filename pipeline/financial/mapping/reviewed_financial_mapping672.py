@@ -1,4 +1,4 @@
-"""Explicitly reviewed historical mappings; never approve an arbitrary comparative."""
+"""명시적으로 검토된 과거 매핑만 처리하며 임의의 비교 공시값을 승인하지 않는다."""
 
 import re
 from datetime import date

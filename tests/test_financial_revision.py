@@ -1,4 +1,4 @@
-"""Revision preservation uses isolated DB, actual migration and synthetic XBRL."""
+"""격리된 DB, 실제 마이그레이션과 합성 XBRL 자료로 개정 이력 보존을 검증한다."""
 
 # ruff: noqa: F811
 import copy
@@ -13,7 +13,7 @@ import pytest
 from collectors.common import LocalPipelineStorage
 from pipeline.recovery.durable_raw import commit_raw
 from pipeline.recovery.durable_requests import Controller, CoordinationError, canonical_hash
-from workers.recovery.coordinated_recovery import advance
+from jobs.recovery.coordinated_recovery import advance
 
 from tests.test_coordinated_financial import financial_fixture
 from tests.test_coordinated_stages import stages  # noqa: F401
@@ -168,7 +168,7 @@ def test_revision_promotion_and_real_finance_reader(stages, tmp_path):
     from pipeline.financial.revision.revision_serving import promote
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "trader-ai/src"))
-    from trader_ai.finance import FinanceReader, FinancialRequest
+    from trader_ai.financial.finance import FinanceReader, FinancialRequest
 
     base = financial_fixture(stages, tmp_path / "original")
     plan = revision_plan(stages, base, tmp_path / "revision", 124)

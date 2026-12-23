@@ -8,9 +8,9 @@ from unittest.mock import MagicMock, patch
 
 from backfills.price_bar_invalid_repair import run_repair
 from repositories.price_repository import upsert_price_bars
-from workers.etl.kis_price_etl_worker import etl_options
+from jobs.kis.kis_price_etl_worker import etl_options
 from pipeline.prices.kis_incremental import apply_incremental_window
-from workers.combined.kis_price_worker import build_price_rows
+from jobs.kis.kis_price_combined_worker import build_price_rows
 from repositories.price_lineage_repository import upsert_price_bar_lineage
 from pipeline.prices.price_persistence import persist_price_rows, require_adjusted
 

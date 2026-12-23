@@ -1,6 +1,6 @@
 """수집·검증을 마친 단일 공급자 세대를 별도 차트 복사본으로 게시한다."""
 from collectors.common import LocalPipelineStorage, content_hash
-from workers.combined.kis_price_worker import build_price_rows, upsert_source_object
+from jobs.kis.kis_price_combined_worker import build_price_rows, upsert_source_object
 from repositories.price_lineage_repository import upsert_price_bar_lineage
 from pipeline.prices.price_persistence import persist_price_rows
 

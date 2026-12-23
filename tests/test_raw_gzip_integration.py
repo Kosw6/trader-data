@@ -19,12 +19,12 @@ from repositories.news_repository import read_verified_raw
 from repositories.raw_repository import read_raw_payload
 from storage import s3
 from storage.raw_codec import decode_raw, encode_raw, GzipError
-from workers.etl.kis_price_etl_worker import (
+from jobs.kis.kis_price_etl_worker import (
     read_raw_payload as read_kis_payload, bars_from_raw_payload,
 )
 from repositories.raw_repository import upsert_collected_source_object
-from workers.collection.kis_price_collector import upsert_collected_source_object as register_kis
-from workers.combined.kis_price_worker import upsert_source_object as register_combined
+from jobs.kis.kis_price_collector import upsert_collected_source_object as register_kis
+from jobs.kis.kis_price_combined_worker import upsert_source_object as register_combined
 
 
 class FakeS3:

@@ -1,7 +1,7 @@
-"""Ford 2013 automotive component versus consolidated total revenue.
+"""Ford의 2013년 자동차 부문 매출과 연결 전체 매출을 구분한다.
 
-Only this period is registered. Earlier financial-services comparative totals
-change between reports and are deliberately outside this contract.
+이 기간만 등록돼 있다. 이전 금융서비스 비교 합계는
+보고서 간 달라지므로 이 계약 범위에 포함하지 않는다.
 """
 import re
 from decimal import Decimal

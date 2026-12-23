@@ -1,8 +1,8 @@
-"""Strict non-revenue identity building block, never a standalone approval.
+"""매출 외 지표의 동일성을 엄격히 검증하는 구성 요소이며 단독 승인에 사용하지 않는다.
 
-Only a separately registered accounting contract may call this function and
-then verify its complete primary statements. No generic metric approval route
-is exposed here.
+별도로 등록한 회계 계약에서만 이 함수를
+호출하고 전체 주재무제표를 검증해야 한다.
+범용 지표 승인 경로는 제공하지 않는다.
 """
 import re
 from datetime import date

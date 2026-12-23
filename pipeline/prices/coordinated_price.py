@@ -1,4 +1,4 @@
-"""Strict adjusted-price candidate publication; never repairs invalid bars."""
+"""원본 수집이 끝난 뒤, ETL에서 가격을 처리할 때 호출하면 원본을 읽고, 파싱 및 정규화 하여 적재한다."""
 
 import json
 from datetime import date, datetime
@@ -351,7 +351,7 @@ def publish_price(db, lease, plan_hash, allowed_root):
 
 
 def verify_published_price(cur, key, plan_hash):
-    """Rebuild exact serving rows + lineage using a separate caller connection."""
+    """호출자가 제공한 별도 연결로 실제 서비스 행과 계보를 정확히 재구성해 대조한다."""
     cur.execute(
         "SELECT plan,plan_hash,content,content_hash,published_result FROM pipeline_recovery_candidate WHERE work_key=%s",
         (key,),

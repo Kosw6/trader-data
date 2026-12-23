@@ -1,14 +1,29 @@
-"""Experimental public RSS, not a guaranteed historical news API or article body feed."""
+"""공개 RSS를 읽는 실험용 모듈이다. 과거 뉴스의 전체 범위나 기사 본문 제공을 보장하지 않는다."""
 import html
 import re
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
-from collectors.marketaux_client import safe_url
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 URL='https://news.google.com/rss/search'
 
 
 def parse_feed(raw,year=2016,sample_limit=20):
+    def safe_url(value):
+        """기사·발행사 URL을 검사하고 인증정보와 조각 식별자를 제거하며 부적합하면 None을 반환한다."""
+        if not isinstance(value, str):
+            return None
+        try:
+            parts = urlsplit(value)
+            if parts.scheme not in {'https', 'http'} or not parts.hostname or parts.username or parts.password:
+                return None
+            secret_params = {'api_token', 'token', 'access_token', 'apikey', 'api_key', 'key', 'authorization'}
+            params = [(key, item) for key, item in parse_qsl(parts.query, keep_blank_values=True)
+                      if key.casefold() not in secret_params]
+            return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(params), ''))
+        except ValueError:
+            return None
+
     if len(raw)>1024**2 or re.search(br'<!DOCTYPE|<!ENTITY',raw,re.I):
         raise ValueError('RSS_XML_SIZE_OR_ENTITY_NOT_ALLOWED')
     try:root=ET.fromstring(raw)

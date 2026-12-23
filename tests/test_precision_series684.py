@@ -6,7 +6,7 @@ from pipeline.financial.review.financial_reconciliation677 import validate_entry
 from utils.parsing.financial_table_parser import Tables
 from utils.serialization.evidence_hash import digest
 from pipeline.financial.review.precision_series684 import BASIS,POLICY,series
-from workers.maintenance.prepare_precision684 import bindings
+from jobs.maintenance.prepare_precision684 import bindings
 
 def fixture(tmp_path,dates=False):
  scope,e,_=precision_case(tmp_path);r=e['review'];r['basis']=BASIS;nodes=[]

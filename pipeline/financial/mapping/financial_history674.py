@@ -1,8 +1,8 @@
-"""Raw-verified historical mappings. No blanket alias or restatement guessing.
+"""원본을 대조한 과거 재무 매핑을 처리하며 포괄적인 태그 별칭이나 재작성 추측은 적용하지 않는다.
 
-Only numerically unchanged original/comparative observations qualify. Changed
-amounts require a separate reviewed accounting reconciliation (672 policy).
-Evidence is append-only in the existing receipt table, consumed by the mapper.
+원보고와 비교 공시의 수치가 그대로인 관측값만 대상이다. 금액이
+달라졌다면 별도 검토를 거친 회계 조정 대사가 필요하다(672
+정책). 근거는 기존 영수증 테이블에 추가하고 매핑기가 사용한다.
 """
 import os
 import re
@@ -158,11 +158,11 @@ def unchanged_approval(rows,index,source,*,annual_only=False,today=None,foreign_
 
 
 def legacy_revenue_approval(rows,index,source,**kwargs):
-    """Use the real legacy tag only when every original comparison is unchanged.
+    """원보고와 모든 비교 공시가 동일할 때만 실제 과거 매출 태그를 사용한다.
 
-    A supported modern common tag always keeps its existing policy. This does
-    not rename raw tags, fill absent originals, resolve restatements or widen
-    the ordinary 667 source whitelist.
+    지원되는 최신 공통 태그는 기존 정책을 유지한다. 원본
+    태그 이름 변경, 누락된 원보고 보충, 재작성 해결이나
+    일반 667 원본 허용 목록 확장은 하지 않는다.
     """
     try:unchanged_approval(rows,index,source,**kwargs)
     except ValueError as exc:
@@ -172,9 +172,9 @@ def legacy_revenue_approval(rows,index,source,**kwargs):
 
 
 def retained_frame_map(cur,company,rows):
-    """Partition-pruned reads. Never change a stored frame or source hash."""
+    """파티션 가지치기를 적용해 읽으며 저장된 frame이나 원본 해시는 변경하지 않는다."""
     hashes=sorted({r['source_fact_hash'] for r in rows});result={}
-    for table in ('public.financial_fact','control649.financial_fact'):
+    for table in ('public.financial_fact','control.financial_fact'):
         cur.execute('SELECT source_fact_hash,frame FROM '+table+' WHERE company_id=%s AND source_fact_hash=ANY(%s) LIMIT 10001',(company,hashes))
         fetched=cur.fetchall()
         if len(fetched)>10000:raise ValueError('FRAME_METADATA_BUDGET')
@@ -185,7 +185,7 @@ def retained_frame_map(cur,company,rows):
 
 def read_rows(cur,company,start,end):
     cur.execute(FACT_SQL,(company,list(RULES),start,end));rows=[dict(zip([d[0] for d in cur.description],r)) for r in cur.fetchall()]
-    cur.execute('SELECT s.cik,p.cik FROM control649.company s LEFT JOIN public.company p ON p.id=s.id WHERE s.id=%s',(company,))
+    cur.execute('SELECT s.cik,p.cik FROM control.company s LEFT JOIN public.company p ON p.id=s.id WHERE s.id=%s',(company,))
     identity=cur.fetchone()
     if not identity or not all(identity) or str(int(identity[0]))!=str(int(identity[1])):raise ValueError('MAPPING_COMPANY_IDENTITY_UNVERIFIED')
     cur.execute(COLLECTION_FACT_SQL,(company,list(RULES),start,end));rows.extend(dict(zip([d[0] for d in cur.description],r)) for r in cur.fetchall())

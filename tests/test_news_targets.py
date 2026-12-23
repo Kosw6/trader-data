@@ -50,6 +50,20 @@ def test_rss_binds_each_query_to_its_target_and_marks_weak_results():
     assert len(selected[0]["requestedAssets"])==1
 
 
+def test_durable_rss_event_focus_uses_the_same_catalog_identity():
+    p = parameters("RSS")
+    p["targets"] = p["targets"][:1]
+    q = '("nvidia" OR "NVDA stock") (earnings OR filing OR guidance OR announcement)'
+    key = hashlib.sha256(q.encode()).hexdigest()[:16]
+    p["targets"][0]["queryKey"] = key
+    p.update(queries={key: q}, queryFocus="COMPANY_EVENT", recoveryVersion="news-coordinated-v1")
+    assert validate_targets(p)[0]["assetId"] == 42
+    with pytest.raises(ValueError, match="NEWS_QUERY_FOCUS_INVALID"):
+        validate_targets(p | {"recoveryVersion": None})
+    with pytest.raises(ValueError, match="NEWS_TARGET_QUERY_MISMATCH"):
+        validate_targets(p | {"queryFocus": ""})
+
+
 def test_title_ticker_context_supports_arbitrary_stocks_not_hardcoded():
     p=parameters()
     selected,stats=select_targets([dict(title="IBM stock rises after results",organizations=[])],p,None)

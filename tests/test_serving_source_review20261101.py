@@ -1,4 +1,4 @@
-"""Named source evidence, full period coverage and unchanged generic gates."""
+"""지정된 원문 근거와 전체 기간 포함 여부를 확인하고 공통 검증 조건의 유지를 검증한다."""
 import copy,json
 from pathlib import Path
 import pytest

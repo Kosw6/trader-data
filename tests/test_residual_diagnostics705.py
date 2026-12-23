@@ -81,7 +81,7 @@ def test_frozen_metadata_disagreement_is_not_a_value_correction(flags, expected)
 
 def test_report_distinguishes_scope_counts_from_observation_counts(tmp_path):
     import gzip, json
-    from workers.maintenance.residual_diagnostics705 import report
+    from jobs.maintenance.residual_diagnostics705 import report
     s = scope(); s.update(companyId=1, metricId=22, end='2024-12-31',
                           diagnosticFlags={'rawMismatch:form': 7})
     ledger = tmp_path / 'ledger.gz'; resolved = tmp_path / 'resolved.json'
@@ -97,7 +97,7 @@ def test_report_distinguishes_scope_counts_from_observation_counts(tmp_path):
 @pytest.mark.parametrize('failure', ['duplicate_source', 'duplicate_resolved', 'foreign_resolved', 'limit'])
 def test_report_rejects_incomplete_key_reconciliation(tmp_path, failure):
     import gzip, json
-    from workers.maintenance.residual_diagnostics705 import report
+    from jobs.maintenance.residual_diagnostics705 import report
     s = scope(); s.update(companyId=1, metricId=22, end='2024-12-31')
     ledger = tmp_path / 'ledger.gz'; resolved = tmp_path / 'resolved.json'
     with gzip.open(ledger, 'wt', encoding='utf8') as f:

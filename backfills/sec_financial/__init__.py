@@ -1,1 +1,1 @@
-"""SEC financial backfill package."""
+"""SEC 재무 데이터의 과거 구간을 채우는 백필 패키지다."""

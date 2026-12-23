@@ -1,4 +1,4 @@
-"""Allowlisted error metadata: never serialize a request, body, URL, or headers."""
+"""허용 목록에 포함된 오류 메타데이터만 남긴다. 요청 객체·본문·URL·헤더를 직렬화하지 않는다."""
 import re
 
 

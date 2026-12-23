@@ -1,4 +1,4 @@
-"""Validated immutable financial revisions; no implicit serving/mapping switch."""
+"""검증된 재무 개정 이력을 불변으로 보존하며 서비스·매핑 대상을 암묵적으로 바꾸지 않는다."""
 
 import hashlib
 import json
@@ -15,7 +15,7 @@ from pipeline.recovery.stage_transaction import apply_phase
 
 
 def exact_decimal(value):
-    """Canonical spelling without Decimal.normalize's context-dependent rounding."""
+    """Decimal.normalize의 문맥별 반올림 없이 십진수를 일관된 문자열로 표현한다."""
     text = format(value, "f")
     if "." in text:
         text = text.rstrip("0").rstrip(".")

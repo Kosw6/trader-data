@@ -1,4 +1,4 @@
-"""Metadata discovery only: dates and name matches never become verified financial evidence."""
+"""뉴스 메타데이터 후보만 수집한다. 날짜나 이름 일치만으로 검증된 재무 근거로 취급하지 않는다."""
 import csv
 import hashlib
 import html
@@ -7,10 +7,9 @@ import json
 import re
 import zipfile
 from datetime import date, datetime, timedelta, timezone
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from collectors.news.google_news_rss import parse_feed
-from collectors.marketaux_client import safe_url
 from pipeline.news.news_targets import validate_targets
 
 
@@ -40,7 +39,7 @@ def validate_unit(item, now=None):
                 hashlib.sha256(query.encode()).hexdigest()[:16] != parts[1]):
             raise ValueError("RSS_QUERY_INVALID")
         day = date.fromisoformat(parts[2])
-        if day.isoformat() != parts[2] or day < date(2015, 2, 19) or day >= now.date():
+        if day.isoformat() != parts[2] or day >= now.date():
             raise ValueError("RSS_DATE_INVALID")
         return provider, parts[2], query
     if len(parts) != 2 or parts[0] != "GKG" or not re.fullmatch(r"\d{14}", parts[1]):
@@ -52,6 +51,21 @@ def validate_unit(item, now=None):
 
 
 def canonical_url(value):
+    def safe_url(value):
+        """후보 URL을 검사하고 인증정보와 조각 식별자를 제거하며 부적합하면 None을 반환한다."""
+        if not isinstance(value, str):
+            return None
+        try:
+            parts = urlsplit(value)
+            if parts.scheme not in {'https', 'http'} or not parts.hostname or parts.username or parts.password:
+                return None
+            secret_params = {'api_token', 'token', 'access_token', 'apikey', 'api_key', 'key', 'authorization'}
+            params = [(key, item) for key, item in parse_qsl(parts.query, keep_blank_values=True)
+                      if key.casefold() not in secret_params]
+            return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(params), ''))
+        except ValueError:
+            return None
+
     value = safe_url(value)
     if not value or len(value) > 8192:
         raise ValueError("NEWS_URL_INVALID")
@@ -117,7 +131,7 @@ def parse_gkg(raw, stamp):
 
 
 def normalize(rows, provider):
-    """URL identity deduplicates candidates, while every distinct observation is retained."""
+    """URL 식별자로 뉴스 후보의 중복을 제거하되 서로 다른 관측 기록은 모두 보존한다."""
     candidates, observations = {}, {}
     for row in rows:
         url = canonical_url(row["url"])

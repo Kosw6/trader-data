@@ -1,1 +1,1 @@
-"""Shared pipeline helpers for trader-data workers."""
+"""trader-data 워커가 공유하는 파이프라인 보조 기능 패키지다."""

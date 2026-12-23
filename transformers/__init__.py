@@ -1,1 +1,1 @@
-"""Raw source to canonical schema transformers."""
+"""원본 자료를 공통 저장 스키마로 변환하는 패키지다."""

@@ -1,7 +1,7 @@
-"""Local evidence for an explicit 52-week annual declaration, not approval.
+"""명시적인 52주 연간 기간 선언의 로컬 근거를 확인하며 승인으로 사용하지 않는다.
 
-Calendar-year assumptions are forbidden. A pinned statement witness and a
-declaration explicitly naming every fiscal year are both required.
+달력 연도와 같다고 가정하지 않는다. 해시가 고정된 주재무제표
+근거와 모든 회계연도를 명시한 선언이 함께 필요하다.
 """
 import hashlib
 import re

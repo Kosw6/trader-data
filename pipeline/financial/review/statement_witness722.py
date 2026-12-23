@@ -1,7 +1,7 @@
-"""Local-only primary statement witness; never transfers units to another table.
+"""로컬 원문의 주재무제표 근거를 검증하며 단위를 다른 표에 옮겨 적용하지 않는다.
 
-Matching an adjusted value in a primary statement does not establish the unit
-of its separate adjustment schedule, nor a complete reconciliation contract.
+주재무제표에서 조정값과 같은 수치를 찾아도 별도 조정표의
+단위나 전체 조정 대사 계약이 확인됐다고 보지 않는다.
 """
 import hashlib
 import re
@@ -27,7 +27,7 @@ PROFILES = {
 
 
 def validate_statement(rows, context, profile):
-    """Bind only this table's entity, annual columns, printed unit and totals."""
+    """해당 표의 기업·연간 열·표기 단위·합계만 연결해 검증한다."""
     ctx = clean(context)
     if not re.search(re.escape(profile['entity']) + r'\s+consolidated statements of operations(?:\s|$)', ctx):
         raise ValueError('STATEMENT_WITNESS_ENTITY_TITLE')

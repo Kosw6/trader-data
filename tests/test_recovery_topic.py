@@ -1,7 +1,7 @@
 import pytest
 
 from pipeline.recovery.durable_requests import CoordinationError
-from workers.etl.coordinated_consumer import recovery_topic
+from messaging.kafka.coordinated_consumer import recovery_topic
 
 
 def test_recovery_topic_default_and_isolation(monkeypatch):

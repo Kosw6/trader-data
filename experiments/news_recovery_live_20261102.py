@@ -1,4 +1,4 @@
-"""Explicit bounded real-provider/Kafka crash proof. No legacy work adoption."""
+"""실제 공급자와 Kafka를 사용하는 제한된 중단·복구 검증이다. 기존 작업을 임의로 이어받지 않는다."""
 
 import json
 import os
@@ -13,15 +13,15 @@ from psycopg2.extras import Json
 
 from pipeline.news.coordinated_news import plan_for
 from pipeline.recovery.durable_requests import CoordinationError
-from workers.etl.coordinated_consumer import consume_once
-from workers.collection.coordinated_news_collector import collect_raw, controller
-from workers.etl.coordinated_news_consumer import (
+from messaging.kafka.coordinated_consumer import consume_once
+from jobs.news.coordinated_news_collector import collect_raw, controller
+from messaging.kafka.coordinated_news_consumer import (
     create_consumer,
     dispatch_pending,
     news_topic,
     trusted_plan,
 )
-from workers.recovery.coordinated_scheduler import audit
+from jobs.recovery.coordinated_scheduler import audit
 from repositories.job_repository import claim_queued_item_by_id
 
 ROOT = Path("/news-proof")
@@ -43,7 +43,7 @@ def db_connect():
     db = psycopg2.connect(os.environ["DATABASE_URL"], connect_timeout=5)
     with db.cursor() as c:
         c.execute("SELECT current_schema()")
-        assert c.fetchone() == ("control649",), "WRONG_SCHEMA"
+        assert c.fetchone() == ("control",), "WRONG_SCHEMA"
     db.rollback()
     return db
 

@@ -1,7 +1,7 @@
-"""Bounded reported/ASC606/adjusted discovery, not an approval contract.
+"""발표값·ASC606·조정값 후보를 제한적으로 찾으며 승인 계약으로 사용하지 않는다.
 
-Missing units are explicit review requirements, never filled from numerical
-coincidence. Actual period starts and accounting cause remain unverified.
+단위가 없으면 명시적인 검토 대상으로 남기고 숫자가 우연히 일치한다는 이유로 보충하지
+않는다. 실제 보고 기간의 시작일과 회계상 변경 원인은 아직 확인되지 않은 상태로 둔다.
 """
 import hashlib,re
 from datetime import datetime

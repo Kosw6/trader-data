@@ -1,4 +1,4 @@
-"""Seek limited byte samples; a successful hit proves presence, not total coverage."""
+"""제한된 바이트 표본을 찾는다. 검색 성공은 자료의 존재만 보여주며 전체 수록 범위를 입증하지 않는다."""
 import csv
 import hashlib
 import io
@@ -16,7 +16,7 @@ ROW_START=re.compile(rb'(?m)^(?:(?:[0-9]+(?:\.0)?|),)?(?:19|20)[0-9]{2}-[0-9]{2}
 
 
 def parse_complete_rows(data,indexed=False):
-    """Discard both partial edge records; validate recovered complete CSV rows."""
+    """잘린 첫 행과 마지막 행을 제외하고 복원한 완전한 CSV 행을 검증한다."""
     markers=list(ROW_START.finditer(data))
     rows=[];invalid=0
     for left,right in zip(markers,markers[1:]):

@@ -1,4 +1,4 @@
-"""Explicit annual error scope and component causes; never infer from an amount alone."""
+"""연간 오류의 범위와 구성 항목별 원인을 명시적으로 확인하며 금액만으로 추론하지 않는다."""
 import re
 from datetime import date,datetime
 from decimal import Decimal
@@ -10,7 +10,7 @@ def norm(s):return re.sub(r'\s+',' ',s).strip().casefold()
 
 
 class LocatedTables(Tables):
-    """Same table parser, with independent visible-text coordinates for note groups."""
+    """동일한 표 파서에 주석 묶음을 찾기 위한 별도의 표시 텍스트 좌표를 추가한다."""
     def __init__(self):
         super().__init__();self.visible=[];self.visible_length=0;self.spans=[]
     def handle_data(self,data):
@@ -26,7 +26,7 @@ class LocatedTables(Tables):
 
 
 def period_binding(review,evidence,cause,text):
-    """Return a stronger registered binding, or keep the prior literal-year contract."""
+    """더 엄격하게 등록된 기간 연결 조건을 반환하거나 기존의 명시 연도 계약을 유지한다."""
     target=str(evidence['fiscalYear']);day=date.fromisoformat(review['end'])
     annual=evidence.get('causeAnnualRange');group=evidence.get('causeRevisionGroup')
     if annual and group:raise ValueError('ERROR_PERIOD_MULTIPLE_BINDINGS')

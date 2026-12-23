@@ -1,7 +1,7 @@
-"""One continuing-revenue total; never add discontinued-operation revenue.
+"""계속영업 매출 합계 하나를 확인하며 중단영업 매출을 더하지 않는다.
 
-The segment Total includes a separately labelled discontinued column. The
-statement's continuing total is preserved, not overwritten by that aggregate.
+부문 표의 Total에는 별도로 표시된 중단영업 열이 포함된다. 그
+합계로 주재무제표의 계속영업 합계를 덮어쓰지 않고 기존 값을 보존한다.
 """
 import re
 from decimal import Decimal

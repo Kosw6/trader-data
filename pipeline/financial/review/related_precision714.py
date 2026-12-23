@@ -1,7 +1,7 @@
-"""CENX full primary revenue totals with exact related-party components.
+"""CENX 주재무제표 전체 매출과 정확한 특수관계자 구성 금액을 검증한다.
 
-Starred comparative years require the actual pension-presentation footnote in
-the operations section. No assumption is made about any other financial metric.
+별표가 붙은 비교 연도에는 영업 실적 부분의 실제 연금 표시 주석이
+필요하다. 다른 재무 지표까지 같은 해석을 적용하지 않는다.
 """
 import gzip,hashlib,re
 from datetime import date

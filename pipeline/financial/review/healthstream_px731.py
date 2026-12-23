@@ -1,8 +1,8 @@
-"""HealthStream 2016/2017 continuing revenue after explicit PX disposal.
+"""PX 처분이 명시된 뒤의 HealthStream 2016·2017년 계속영업 매출을 검증한다.
 
-All three source reports and both comparative columns per link are mandatory.
-ASC 606's modified-retrospective adoption is bound separately: prior periods
-were not restated for that standard. No organic-growth inference is made.
+원문 보고서 세 개와 각 연결 단계의 비교 열 두 개가 모두 필요하다.
+ASC 606의 수정소급 적용은 별도로 연결하며, 이 기준으로 이전
+기간을 재작성하지 않았음을 확인한다. 유기적 성장률은 추론하지 않는다.
 """
 import gzip,hashlib,re
 from decimal import Decimal

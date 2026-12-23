@@ -1,7 +1,7 @@
-"""Replay explicitly reviewed reconciliation bundles; never infer accounting intent.
+"""검토가 끝난 조정 대사 묶음을 재현하며 회계상 의도를 추측하지 않는다.
 
-The operator supplies an immutable, read-only bundle. Network retrieval is a
-separate preparation step, never performed while holding a database lock.
+운영자가 불변·읽기 전용 묶음을 제공한다. 네트워크 조회는 별도의
+준비 단계에서 수행하고 DB 잠금을 보유한 동안에는 요청하지 않는다.
 """
 import gzip
 import hashlib
@@ -160,7 +160,7 @@ def validate_entry(scope,entry,root):
     return reviewed_approval(scope,entry['review'])
 
 def entry_scope_query(company,review):
-    """Keep the original revenue query; other metrics need a named contract."""
+    """기존 매출 조회 조건을 유지한다. 다른 지표에는 별도로 지정한 계약이 필요하다."""
     from pipeline.financial.review.serving_source_review20261101 import ALPHABET,TESLA
     if review.get('basis') in {ALPHABET,TESLA}:
         from pipeline.financial.review.serving_source_review20261101 import scope_query

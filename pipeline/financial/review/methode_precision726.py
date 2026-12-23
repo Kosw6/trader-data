@@ -1,7 +1,7 @@
-"""Two Methode operating-income periods at explicitly printed precision.
+"""Methode의 영업이익 두 기간을 원문에 명시된 정밀도로 검증한다.
 
-This contract approves no revenue, EPS, before-tax or net-income substitute.
-Original SEC periods and every complete primary comparative are mandatory.
+이 계약은 매출·EPS·세전이익·순이익 대체값을 승인하지 않는다.
+SEC 원본 기간과 모든 완전한 주재무제표 비교 열이 필요하다.
 """
 import re
 from datetime import datetime

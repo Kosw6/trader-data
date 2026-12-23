@@ -1,4 +1,4 @@
-"""Registered annual revenue representation bridge, never a guessed accounting cause."""
+"""등록된 연간 매출 표시 방식의 연결만 검증하며 회계상 변경 원인을 추측하지 않는다."""
 import gzip,hashlib,html,re
 from decimal import Decimal
 from utils.parsing.financial_table_parser import Tables, numeric

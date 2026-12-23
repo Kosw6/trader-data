@@ -1,8 +1,8 @@
-"""Fonar's two named consolidated totals versus intersegment revenue tags.
+"""Fonar의 지정된 두 연결 합계를 부문 간 매출 태그와 구분해 검증한다.
 
-Every full primary component and external-customer segment sum is required.
-Intersegment sales are kept as a distinct original observation, not promoted
-as consolidated net revenue and not added to the external-customer total.
+완전한 주재무제표의 모든 구성 항목과 외부 고객 대상 부문 합계가
+필요하다. 부문 간 매출은 별도의 원본 관측값으로 보존하며 연결
+순매출로 승격하거나 외부 고객 매출 합계에 더하지 않는다.
 """
 import re
 from decimal import Decimal

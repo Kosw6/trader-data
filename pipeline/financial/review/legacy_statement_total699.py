@@ -1,7 +1,7 @@
-"""Explicit full-statement legacy totals despite conflicting modern raw tags.
+"""최신 구조화 태그와 충돌하는 경우 명시된 구형 주재무제표 전체 합계를 검증한다.
 
-No global alias, no numeric-priority fallback, and no approval without the
-original, latest legacy, and conflicting modern report's full statement.
+전역 별칭이나 숫자 우선 대체 규칙을 쓰지 않는다. 원보고, 최신 구형 태그
+보고서, 충돌하는 최신 태그 보고서의 전체 주재무제표 없이는 승인하지 않는다.
 """
 import gzip
 import hashlib

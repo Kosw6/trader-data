@@ -24,7 +24,7 @@ MATCH_METHOD = "SEC_KIS_TICKER_EXCHANGE_EXACT"
 
 
 def parse_args():
-    """Read matching scope and write-safety flags from the command line."""
+    """명령행에서 매칭 범위와 DB 쓰기 보호 플래그를 읽는다."""
     parser = argparse.ArgumentParser(
         description="Build SEC Company candidates for current KIS Assets."
     )
@@ -49,7 +49,7 @@ def parse_args():
 
 
 def require_database_url():
-    """Return the PostgreSQL URL required for Asset and Company matching."""
+    """종목과 기업의 연결 작업에 필요한 PostgreSQL URL을 반환한다."""
     value = os.getenv("DATABASE_URL")
     if not value:
         raise RuntimeError("DATABASE_URL is required in .env or the environment")
@@ -57,7 +57,7 @@ def require_database_url():
 
 
 def fetch_assets(connection, asset_type):
-    """Load active Assets and their current KIS provider identities."""
+    """활성 종목과 해당 종목의 현재 KIS 식별 정보를 조회한다."""
     with connection.cursor() as cursor:
         cursor.execute(
             """
@@ -91,7 +91,7 @@ def fetch_assets(connection, asset_type):
 
 
 def fetch_companies(connection):
-    """Load SEC Companies and the latest Submissions source object for evidence."""
+    """SEC 기업과 근거로 사용할 최신 Submissions 원본 정보를 조회한다."""
     with connection.cursor() as cursor:
         cursor.execute(
             """
@@ -120,7 +120,7 @@ def fetch_companies(connection):
 
 
 def build_match_candidates(sec_payload, assets, companies, auto_confirm_exact=False):
-    """Join SEC and KIS identities and classify unique or ambiguous candidates."""
+    """SEC와 KIS 식별 정보를 연결하고 단일 매칭 후보와 모호한 후보를 구분한다."""
     stats = Counter()
     assets_by_identity = defaultdict(list)
     sec_by_identity = defaultdict(dict)
@@ -213,7 +213,7 @@ def build_match_candidates(sec_payload, assets, companies, auto_confirm_exact=Fa
 
 
 def upsert_candidate(cursor, candidate, matched_at):
-    """Upsert one candidate without overwriting manual confirmation or rejection."""
+    """관리자가 확정하거나 거절한 상태를 덮어쓰지 않고 후보 하나를 UPSERT한다."""
     cursor.execute(
         """
         INSERT INTO asset_company_match (
@@ -250,7 +250,7 @@ def upsert_candidate(cursor, candidate, matched_at):
 
 
 def apply_candidates(connection, candidates):
-    """Persist candidates and atomically link Assets whose status is confirmed."""
+    """후보를 저장하고 확정된 종목의 기업 연결을 한 트랜잭션에서 반영한다."""
     stats = Counter()
     matched_at = datetime.now(timezone.utc)
     with connection.cursor() as cursor:
@@ -295,7 +295,7 @@ def apply_candidates(connection, candidates):
 
 
 def main():
-    """Fetch SEC identities, generate candidates, and optionally persist them."""
+    """SEC 식별 정보를 조회해 매칭 후보를 만들고 옵션에 따라 DB에 저장한다."""
     load_dotenv()
     args = parse_args()
     logging.basicConfig(

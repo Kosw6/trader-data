@@ -1,4 +1,4 @@
-"""Exact-scope, insert-only mapping of existing facts; never invent accounting values."""
+"""기존 재무 사실을 정확히 지정한 범위에서 추가 방식으로만 매핑하며 회계 수치를 생성하지 않는다."""
 
 import hashlib
 import io

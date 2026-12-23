@@ -1,4 +1,4 @@
-"""Existing exact discontinued bridge plus replayed original/latest full statements."""
+"""기존의 정확한 중단영업 연결 조건에 원보고·최신 보고의 전체 주재무제표 대사를 결합한다."""
 from decimal import Decimal
 from pipeline.financial.review.discontinued_bridge687 import approve as discontinued, BASIS as INNER_BASIS
 from pipeline.financial.review.legacy_statement_total699 import statement

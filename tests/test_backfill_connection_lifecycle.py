@@ -1,4 +1,4 @@
-"""Reproduce remote disconnect on reuse without an external API or credentials."""
+"""외부 API나 자격증명 없이 연결 재사용 시 원격 연결이 끊어지는 상황을 재현한다."""
 import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer

@@ -1,4 +1,4 @@
-"""Full-generation price refresh validation; never splice adjustment bases."""
+"""하나의 전체 세대로 가격 갱신 결과를 검증하며 서로 다른 수정주가 기준을 이어 붙이지 않는다."""
 
 from datetime import date, timedelta
 from decimal import Decimal

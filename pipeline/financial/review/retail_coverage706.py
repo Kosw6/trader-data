@@ -1,7 +1,7 @@
-"""Named retail/credit components that already sum to the reported total.
+"""이미 공시 합계와 일치하는 지정된 소매·신용 매출 구성 항목을 검증한다.
 
-An unchanged total is not a revenue restatement. Fiscal dates must be stated
-in the same report; the Saturday-nearest-January formula is never inferred.
+합계가 그대로인 사례를 매출 재작성으로 해석하지 않는다. 회계 기간은 같은
+보고서에 명시돼야 하며 1월에 가장 가까운 토요일이라는 공식으로 추정하지 않는다.
 """
 from datetime import datetime
 from decimal import Decimal

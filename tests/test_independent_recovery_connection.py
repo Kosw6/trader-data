@@ -1,7 +1,7 @@
 from types import SimpleNamespace
 from unittest.mock import Mock
 
-from workers.recovery import coordinated_recovery as recovery
+from jobs.recovery import coordinated_recovery as recovery
 
 
 def test_new_connection_preserves_identity_and_uses_unmasked_password(monkeypatch):

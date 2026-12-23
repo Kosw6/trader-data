@@ -1,8 +1,8 @@
-"""Discover explicitly linked exhibit-13 annual reports; never fetch or approve.
+"""명시적으로 연결된 Exhibit 13 연차보고서를 찾되 직접 내려받거나 승인하지 않는다.
 
-A Form 10-K cover can incorporate its primary statements from a separate
-annual-report exhibit. Absence of tables in that cover is not a parser failure
-or permission to use a later report alone.
+Form 10-K 표지가 별도 연차보고서 첨부 문서의 주재무제표를
+참조할 수 있다. 표지 문서에 표가 없다는 사실은 파서
+오류나 후속 보고서만 사용해도 된다는 허가를 뜻하지 않는다.
 """
 import hashlib,re
 from html.parser import HTMLParser

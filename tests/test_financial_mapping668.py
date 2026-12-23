@@ -1,7 +1,7 @@
 from datetime import date
 from unittest.mock import MagicMock
 import pytest
-from workers.maintenance import financial_mapping_worker as worker
+from jobs.maintenance import financial_mapping_worker as worker
 
 @pytest.mark.parametrize("refresh",[False,True])
 def test_queue_receipt_keeps_requested_generation_and_defers_automatic_refresh(monkeypatch,refresh):

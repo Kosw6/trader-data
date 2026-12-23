@@ -1,4 +1,4 @@
-"""Registered percentage-column precision and multi-component error evidence."""
+"""등록된 비율 열 정밀도와 여러 구성 항목의 오류 근거를 검증한다."""
 import gzip,hashlib,html,re
 from datetime import datetime
 from decimal import Decimal,ROUND_HALF_UP

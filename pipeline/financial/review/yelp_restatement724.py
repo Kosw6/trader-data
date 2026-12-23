@@ -1,7 +1,7 @@
-"""Yelp ASC606, exact original SEC periods and every full primary statement.
+"""Yelp의 ASC606을 정확한 SEC 원본 기간과 모든 전체 주재무제표로 검증한다.
 
-Approval is scoped to two reviewed revenue periods. Neither other metrics nor
-unknown future periods inherit the accounting interpretation.
+승인 범위는 검토된 매출 기간 두 개로 한정한다. 다른 지표나
+확인하지 않은 미래 기간에 같은 회계 해석을 자동 적용하지 않는다.
 """
 import gzip
 import hashlib
@@ -24,7 +24,7 @@ RAW_URL = 'https://data.sec.gov/api/xbrl/companyfacts/CIK0001345016.json'
 
 
 def statement_vector(rows, context):
-    """Require the full annual primary statement, not selected/quarterly data."""
+    """선택한 일부 행이나 분기 자료가 아니라 전체 연간 주재무제표를 요구한다."""
     ctx = clean(context)
     heading = 'yelp inc. consolidated statements of operations (in thousands, except per share data)'
     if not ctx.endswith(heading):

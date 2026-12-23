@@ -1,7 +1,7 @@
-"""Registered nested revenue totals and original rounded-to-detailed bridges.
+"""등록된 중첩 매출 합계와 원보고의 반올림·상세 수치 연결을 검증한다.
 
-These contracts replay source documents. They never infer a restatement from a
-numeric difference, and do not broaden any previous precision/coverage policy.
+계약은 원문 문서를 재현한다. 수치 차이만으로 재작성을
+추론하거나 기존 정밀도·포함 범위 정책을 확대하지 않는다.
 """
 import re
 from datetime import datetime

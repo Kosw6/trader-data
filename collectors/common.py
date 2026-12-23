@@ -10,7 +10,7 @@ _S3_PREVIEW_ROOTS = {}
 
 
 def cleanup_verified_s3_previews(item_id, job_id):
-    """Drop derived previews after a confirmed DB result; never delete raw files."""
+    """DB 반영 결과가 확인되면 파생 미리보기만 정리하고 원본 파일은 삭제하지 않는다."""
     base = Path(os.getenv("RAW_STORAGE_LOCAL_ROOT", "pipeline_output")).resolve()
     for root in _S3_PREVIEW_ROOTS.pop(item_id, set()):
         root = Path(root)
@@ -149,7 +149,7 @@ def safe_filename(value):
 
 
 def normalize_storage_key(path):
-    """Build an environment-independent raw object key from a local path."""
+    """로컬 경로를 실행 환경에 의존하지 않는 원본 객체 키로 변환한다."""
     normalized = Path(path).as_posix()
     marker = "pipeline_output/"
     if marker in normalized:
@@ -163,14 +163,14 @@ def normalize_storage_key(path):
 
 
 def infer_storage_backend(base_uri):
-    """Infer LOCAL or S3 from the configured raw storage base URI."""
+    """설정된 원본 저장 기준 URI를 보고 LOCAL 또는 S3 저장 방식을 결정한다."""
     if base_uri and base_uri.lower().startswith("s3://"):
         return "S3"
     return "LOCAL"
 
 
 def join_storage_uri(base_uri, storage_key, local_path):
-    """Resolve a storage key to the URI stored in source_object."""
+    """저장소 키를 source_object에 기록할 URI로 변환한다."""
     if not base_uri:
         return Path(local_path).resolve().as_uri()
 

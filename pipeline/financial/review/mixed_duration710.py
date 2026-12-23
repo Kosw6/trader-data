@@ -1,8 +1,8 @@
-"""Period-start-aware review cards, deliberately incapable of publication.
+"""기간 시작일을 고려한 검토 카드를 만들며 직접 게시할 수 없도록 분리한다.
 
-An annual subgroup passing provenance checks cannot approve a period-end-only
-mapping that also makes an unverified quarter visible. Existing policies and
-the original source rows are left unchanged.
+연간 하위 집합의 출처 검증이 통과해도 미검증
+분기까지 노출하는 종료일 전용 매핑을 승인하지
+않는다. 기존 정책과 원본 행은 변경하지 않는다.
 """
 from collections import defaultdict
 from datetime import date

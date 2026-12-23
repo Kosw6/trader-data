@@ -1,7 +1,7 @@
-"""Exact original SEC structured periods, including missing stored observations.
+"""저장된 관측값이 없는 경우까지 포함해 SEC 원본 구조화 기간을 정확히 확인한다.
 
-The caller supplies an explicitly reviewed company/artifact contract. No URL
-fetch, period synthesis, fact insertion or cross-metric tag alias is allowed.
+호출자는 검토가 끝난 기업·원본 계약을 제공해야 한다. URL 조회, 기간
+생성, 사실 추가나 서로 다른 지표 간 태그 별칭 적용은 허용하지 않는다.
 """
 import gzip,hashlib,json
 from decimal import Decimal

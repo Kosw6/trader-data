@@ -1,1 +1,1 @@
-"""BLS macro data backfill package."""
+"""BLS 거시경제 데이터의 과거 구간을 채우는 백필 패키지다."""

@@ -1,4 +1,4 @@
-"""Opt-in phase transactions. No retry, provider HTTP or implicit lease takeover."""
+"""명시적으로 선택한 단계별 트랜잭션을 처리한다. 재시도·공급자 HTTP 요청·암묵적 임대 인수는 하지 않는다."""
 
 import json
 

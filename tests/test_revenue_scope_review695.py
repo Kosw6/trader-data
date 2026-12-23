@@ -38,7 +38,7 @@ def test_unbound_urls_and_multiple_totals_do_not_choose_a_value():
 
 
 def test_bulk_screen_keeps_original_accounting_review_status_and_adds_cards():
-    from workers.maintenance.bulk_reconciliation681 import screen
+    from jobs.maintenance.bulk_reconciliation681 import screen
     q=item();q.update(companyId=1,start='2009-07-01',adjustment='20000000')
     r=screen(q,[({'url':q['originalReportUrls'][0]},doc(90)),({'url':q['selectedReportUrls'][0]},doc(90))])
     assert r['status']=='NO_EXACT_RECONCILIATION_FOUND' and r['approvalGenerated'] is False

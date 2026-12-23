@@ -1,7 +1,7 @@
-"""Two named 2012 loss metrics, supported by OptimizeRx Note 18 correction.
+"""OptimizeRx 주석 18의 정정 근거로 지정된 2012년 손실 지표 두 개를 검증한다.
 
-The correction reverses cash-basis revenue-share expense recognition to accrual.
-It does not authorize any revenue presentation bridge or another company's facts.
+정정은 매출 배분 비용의 인식을 현금주의에서 발생주의로 되돌린다. 매출
+표시 방식의 연결이나 다른 기업의 재무 사실까지 승인하지 않는다.
 """
 from decimal import Decimal
 from pipeline.financial.review.legacy_statement_total699 import document,clean

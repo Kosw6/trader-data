@@ -1,4 +1,4 @@
-"""Offline source availability triage, never a numeric or mapping approval."""
+"""오프라인에서 원문 확보 여부를 분류하며 수치나 매핑을 승인하지 않는다."""
 from datetime import date
 
 ANNUAL_FORMS={'10-K','10-K/A','20-F','20-F/A','40-F','40-F/A'}

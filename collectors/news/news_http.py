@@ -1,4 +1,4 @@
-"""Keyless fixed-endpoint transport. Retry decisions and budgets belong to the durable worker."""
+"""API 키 없이 고정된 주소로 요청한다. 재시도 판단과 예산 관리는 영속 워커가 담당한다."""
 import time
 from datetime import datetime, timezone
 import requests
@@ -30,7 +30,8 @@ class NewsHTTP:
             from datetime import date, timedelta
             day = date.fromisoformat(unit)
             url, limit = RSS_URL, 1024**2
-            params = {"q": f"{query} after:{day-timedelta(days=1)} before:{day+timedelta(days=1)}",
+            after = f" after:{day - timedelta(days=1)}" if day > date.min else ""
+            params = {"q": f"{query}{after} before:{day + timedelta(days=1)}",
                       "hl": "en-US", "gl": "US", "ceid": "US:en"}
         elif provider == "GDELT":
             stamp = datetime.strptime(unit, "%Y%m%d%H%M%S")

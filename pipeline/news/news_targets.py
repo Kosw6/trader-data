@@ -1,4 +1,4 @@
-"""Catalog-selected news discovery. Mentions are never verified security/article identity."""
+"""카탈로그에서 선택한 대상의 뉴스 후보를 찾는다. 단순 언급을 검증된 종목·기사 식별로 간주하지 않는다."""
 import hashlib
 import re
 
@@ -14,6 +14,11 @@ def core_name(name):
 
 def validate_targets(parameters):
     targets=parameters.get("targets",[])
+    focus=parameters.get("queryFocus", "")
+    if focus and (focus != "COMPANY_EVENT" or parameters.get("contract") != "news-v2"
+                  or parameters.get("provider") != "RSS" or not isinstance(targets, list) or len(targets) != 1
+                  or parameters.get("recoveryVersion") != "news-coordinated-v1"):
+        raise ValueError("NEWS_QUERY_FOCUS_INVALID")
     if parameters.get("contract")=="news-v1":
         if targets:raise ValueError("NEWS_TARGETS_REQUIRE_V2")
         return []
@@ -36,6 +41,8 @@ def validate_targets(parameters):
         ids.add(asset_id)
         if parameters["provider"]=="RSS":
             query=f'("{core}" OR "{ticker} stock")'
+            if focus:
+                query += " (earnings OR filing OR guidance OR announcement)"
             key=hashlib.sha256(query.encode()).hexdigest()[:16]
             if t.get("queryKey")!=key or queries.get(key)!=query:
                 raise ValueError("NEWS_TARGET_QUERY_MISMATCH")

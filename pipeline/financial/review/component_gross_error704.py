@@ -1,7 +1,7 @@
-"""Exact product/subscription revenue coverage plus a documented gross/net error.
+"""정확한 제품·구독 매출 합계와 문서에 명시된 총액·순액 오류를 검증한다.
 
-The narrative's rounded corroboration never replaces the exact component,
-total-revenue and equal-expense equations from the published tables.
+설명문에 반올림해 제시된 보조 수치는 공시 표의 정확한 구성
+항목·전체 매출·동일 비용 조정 등식을 대신할 수 없다.
 """
 import gzip
 import hashlib

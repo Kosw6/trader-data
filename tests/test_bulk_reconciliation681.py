@@ -1,8 +1,8 @@
 import gzip,hashlib,json
 from decimal import Decimal
 import pytest
-from workers.maintenance.bulk_reconciliation681 import load_plan,read_document,screen,run,cache_catalog
-from workers.maintenance.bulk_reconciliation681 import go_batches
+from jobs.maintenance.bulk_reconciliation681 import load_plan,read_document,screen,run,cache_catalog
+from jobs.maintenance.bulk_reconciliation681 import go_batches
 
 def test_go_batches_are_bounded_explicit_and_stable():
  items=[{**item(),'companyId':i} for i in range(1,165)]

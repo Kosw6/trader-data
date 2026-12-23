@@ -1,1 +1,1 @@
-"""External data collectors for trader-data."""
+"""trader-data에서 사용하는 외부 데이터 수집기 패키지다."""

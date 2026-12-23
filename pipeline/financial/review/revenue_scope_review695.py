@@ -1,4 +1,4 @@
-"""Statement coverage diagnostics. Cards are never mapping approvals."""
+"""재무제표의 포함 범위를 진단하는 카드를 만들며 매핑 승인으로 사용하지 않는다."""
 import hashlib,re
 from collections import OrderedDict
 from decimal import Decimal
@@ -8,7 +8,7 @@ from utils.serialization.evidence_hash import digest
 
 
 class StatementCache:
-    """Two private, byte-hash keyed parse results; never an evidence shortcut."""
+    """원문 바이트 해시를 키로 파싱 결과 두 개를 내부 보관하며 근거 검증을 생략하는 데 쓰지 않는다."""
     def __init__(self):self._items=OrderedDict()
     def parse(self,body):
         if len(body)>32*1024**2:raise ValueError('COVERAGE_REVIEW_DOCUMENT_BUDGET')
@@ -42,7 +42,7 @@ def statement_cards(body,item,*,cache=None):
 
 
 def classify(item,documents,*,cache=None):
-    """Only caller-identified original/selected URLs can supply coverage roles."""
+    """호출자가 원보고·선택 보고서로 지정한 URL만 포함 범위 검증의 역할에 사용할 수 있다."""
     original=set(item.get('originalReportUrls',[]));selected=set(item.get('selectedReportUrls',[]));cards=[]
     for doc,body in documents:
         for card in statement_cards(body,item,cache=cache):

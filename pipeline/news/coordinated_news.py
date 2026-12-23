@@ -1,4 +1,4 @@
-"""Append-only news discovery stages bound to exact raw bytes and collection contract."""
+"""정확한 원본 바이트와 수집 계약에 연결해 뉴스 후보를 추가 방식으로 처리한다."""
 
 import base64
 import hashlib

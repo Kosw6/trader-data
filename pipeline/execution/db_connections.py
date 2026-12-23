@@ -1,4 +1,4 @@
-"""Fresh same-target libpq connection; secrets remain in memory and out of DSN logs."""
+"""동일 DB 대상에 새 libpq 연결을 만든다. 비밀값은 메모리에만 두고 DSN 로그에 남기지 않는다."""
 
 import psycopg2
 

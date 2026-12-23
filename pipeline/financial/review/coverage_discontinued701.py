@@ -1,4 +1,4 @@
-"""Explicit two-stage bridge: original partial tag -> original total -> continuing total."""
+"""기존 부분 태그에서 원본 합계를 거쳐 계속영업 합계로 이어지는 두 단계 연결을 명시적으로 검증한다."""
 import gzip
 import hashlib
 import html

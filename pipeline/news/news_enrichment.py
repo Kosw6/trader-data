@@ -1,4 +1,4 @@
-"""Versioned title/relevance evidence. Classification is per asset, never a RAG admission decision."""
+"""제목·관련성 근거를 버전별로 보존한다. 종목별 분류 결과를 RAG 사용 허가로 간주하지 않는다."""
 import copy
 import re
 import time
@@ -64,7 +64,7 @@ def relevance(metadata):
 
 
 def enrich_observations(observations, checkpoint, repository, client=None, clock=time.monotonic):
-    """10 missing URLs / 60s per unit. Reserve before fetch, save before the next URL; no silent retries."""
+    """작업 단위당 제목 누락 URL을 최대 10개·60초 내에 보완한다. 조회 전 예약하고 다음 URL 전에 저장하며 숨은 재시도는 하지 않는다."""
     state = checkpoint.setdefault("titleEnrichment", {"policy": POLICY, "urls": {}})
     if state.get("policy") != POLICY: raise RuntimeError("NEWS_ENRICHMENT_POLICY_CONFLICT")
     saved = state["urls"]

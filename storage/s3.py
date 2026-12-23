@@ -1,4 +1,4 @@
-"""Immutable, bounded S3 raw objects, verified before source metadata is returned."""
+"""크기가 제한된 불변 S3 원본 객체를 저장하고 검증한 뒤 원본 메타데이터를 반환한다."""
 import base64
 import hashlib
 import os

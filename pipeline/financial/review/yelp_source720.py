@@ -1,7 +1,7 @@
-"""Pinned Yelp ASC606 source equations, deliberately not an approval policy.
+"""고정된 Yelp ASC606 원문 등식을 확인하며 승인 정책으로 사용하지 않는다.
 
-Current DB scope and all source statements must be revalidated before any
-future mapping. No integration into validate_entry or serving is provided.
+향후 매핑 전에는 현재 DB 범위와 모든 원문 재무제표를 다시 검증해야
+한다. validate_entry나 서비스 매핑에는 연결하지 않는다.
 """
 import hashlib,re
 from decimal import Decimal
@@ -37,7 +37,7 @@ def source_evidence(body):
 
 
 def bind_frozen_scope(scope,evidence):
-    """Bind frozen raw identifiers only; explicitly retain the live-read blocker."""
+    """고정된 원본 식별자만 연결하며 실제 조회 검증이 필요한 차단 조건은 유지한다."""
     if scope['companyId']!=2149 or scope['metricId']!=22 or scope['metric']!='REVENUE' or scope['end']!=evidence['end'] or str(int(scope['cik']))!='1345016':raise ValueError('YELP_REVIEW_FROZEN_IDENTITY')
     year=evidence['end'][:4];allowed={'SalesRevenueNet':Decimal(evidence['previous']),'RevenueFromContractWithCustomerExcludingAssessedTax':Decimal(evidence['current'])}
     if not scope['rows'] or digest(scope['rows'])!=scope['sourceScopeHash']:raise ValueError('YELP_REVIEW_FROZEN_HASH')

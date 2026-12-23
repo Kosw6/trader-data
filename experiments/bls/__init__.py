@@ -1,1 +1,1 @@
-"""BLS calendar, RSS, and time-series experiments."""
+"""BLS 발표 캘린더·RSS·시계열 조회를 확인하는 실험 패키지다."""

@@ -1,9 +1,9 @@
-"""Two finite source-reviewed gaps; no generic missing-original fallback.
+"""원문 검토로 확인한 누락 두 건만 처리하며 원보고 누락의 범용 대체 규칙은 제공하지 않는다.
 
-Bind exact current observations, original SEC companyfacts and all primary
-reports. Tesla's end-only mapping includes the separately verified Q4 scope.
-Alphabet's original filing must exist live even though its EPS observation is
-absent from the frozen companyfacts. Never insert or rewrite a source fact.
+정확한 현재 관측값, SEC companyfacts 원본, 모든 주재무제표를
+연결한다. Tesla의 종료일 전용 매핑에는 별도로 검증한 4분기 범위를
+포함한다. Alphabet의 EPS가 고정 companyfacts에 없어도
+원보고는 실제로 존재해야 한다. 원본 사실을 추가하거나 덮어쓰지 않는다.
 """
 from decimal import Decimal, ROUND_HALF_UP
 from utils.serialization.evidence_hash import digest

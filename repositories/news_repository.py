@@ -1,4 +1,4 @@
-"""Durable per-unit budgets, immutable source registration and append-only observations."""
+"""작업 단위별 영속 예산, 불변 원본 등록과 관측 기록의 추가 저장을 관리한다."""
 import hashlib
 import time
 from datetime import datetime, timezone

@@ -1,4 +1,4 @@
-"""Bounded unauthenticated public dataset ranges; never fetch an entire large CSV."""
+"""인증 없이 공개 데이터셋의 제한된 바이트 구간만 조회하고 대용량 CSV 전체는 내려받지 않는다."""
 import hashlib
 import json
 import re

@@ -1,4 +1,4 @@
-"""Explicit exact-scope revision promotion; no automatic latest/legacy rewrite."""
+"""정확히 지정한 범위의 개정값 승격만 수행하며 최신값·과거값으로 자동 덮어쓰지 않는다."""
 
 from datetime import date, datetime, timezone
 

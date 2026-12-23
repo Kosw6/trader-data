@@ -1,4 +1,4 @@
-"""Reviewed multi-period published-precision consistency; no economic restatement inference."""
+"""검토된 여러 기간의 공시 정밀도 일관성을 검증하며 회계 수치의 재작성을 추론하지 않는다."""
 import re
 from datetime import datetime,date
 from decimal import Decimal,ROUND_HALF_UP

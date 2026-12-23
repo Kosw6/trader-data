@@ -1,7 +1,7 @@
-"""Exact split month/day + year headers in reviewed UCTT primary statements.
+"""검토된 UCTT 주재무제표에서 정확한 분할 월·일과 연도 머리글을 확인한다.
 
-This contract never infers a calendar year end, edits raw facts, or accepts a
-rounded note/segment/pro-forma table as the full consolidated statement.
+달력 연도 종료일을 추정하거나 원본 사실을 수정하지 않는다. 반올림된
+주석·부문·가정 재무표를 전체 연결 재무제표로 인정하지 않는다.
 """
 import re
 from datetime import datetime,date

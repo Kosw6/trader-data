@@ -1,4 +1,4 @@
-"""Finite follow-up, preserving failed GDELT receipts; no cloud or paid services."""
+"""실패한 GDELT 조회의 영수증을 보존하면서 제한된 후속 실험을 수행한다. 클라우드·유료 서비스는 사용하지 않는다."""
 import hashlib
 import json
 import sys

@@ -1,4 +1,4 @@
-"""Only run by Go's two-controller harness against its throwaway schema."""
+"""Go의 두 Controller 검증 도구가 제공하는 폐기용 스키마에서만 실행한다."""
 
 import hashlib
 import json
@@ -514,7 +514,7 @@ def test_real_collector_path_raw_commit(
 
     from collectors.kis import kis_client
     from collectors.sec import sec_client
-    from workers.collection import coordinated_collector as worker
+    from jobs.recovery import coordinated_collector as worker
 
     url, state = provider
     item = make_item(db)

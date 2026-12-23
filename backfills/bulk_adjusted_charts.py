@@ -23,7 +23,7 @@ from collectors.kis.kis_diagnostics import error_metadata
 
 
 class BackfillKISClient(KISClient):
-    """Stop acceleration immediately after an error, without retrying that request."""
+    """요청 오류가 발생하면 해당 요청을 재시도하지 않고 가속 수집을 즉시 중단한다."""
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         # Publishing/validation can leave a pooled socket idle. KIS can close
@@ -55,7 +55,7 @@ class BackfillKISClient(KISClient):
 
 
 def request_interval(value):
-    """Keep the serial collector at no more than two requests per second."""
+    """직렬 수집기의 요청 속도를 초당 최대 두 번으로 유지한다."""
     result = float(value)
     if not math.isfinite(result) or not 0.5 <= result <= 5:
         raise argparse.ArgumentTypeError('요청 간격은 0.5~5초여야 합니다.')

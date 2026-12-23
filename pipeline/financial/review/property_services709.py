@@ -1,4 +1,4 @@
-"""Full primary property-plus-services revenue, never a global tag alias."""
+"""주재무제표의 부동산·서비스 매출 전체를 확인하며 전역 태그 별칭으로 적용하지 않는다."""
 from decimal import Decimal
 import re
 from pipeline.financial.review.legacy_statement_total699 import document,clean

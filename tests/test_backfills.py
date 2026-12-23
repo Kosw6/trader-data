@@ -4,7 +4,6 @@ from decimal import Decimal
 from pathlib import Path
 
 from backfills.asset_company_match_backfill import build_match_candidates
-from archive.legacy_stock.price_bar_backfill import iter_time_windows, parse_timestamp
 from backfills.price_bar_invalid_repair import (
     InvalidBar,
     build_repair_rows,
@@ -212,21 +211,6 @@ class AssetCompanyMatchBackfillTest(unittest.TestCase):
         self.assertEqual(2, stats["review_required"])
 
 
-class PriceBarBackfillTest(unittest.TestCase):
-    """일봉 시각 정규화와 반개방 배치 구간을 검증한다."""
-
-    def test_date_only_timestamp_is_utc_midnight(self):
-        parsed = parse_timestamp("2024-06-14")
-        self.assertEqual(datetime(2024, 6, 14, tzinfo=timezone.utc), parsed)
-
-    def test_builds_adjacent_windows_without_overlap(self):
-        start = datetime(2024, 1, 1, tzinfo=timezone.utc)
-        end = datetime(2024, 7, 1, tzinfo=timezone.utc)
-        windows = list(iter_time_windows(start, end, 90))
-        self.assertEqual(3, len(windows))
-        self.assertEqual(start, windows[0][0])
-        self.assertEqual(windows[0][1], windows[1][0])
-        self.assertEqual(end, windows[-1][1])
 
 
 class PriceBarInvalidRepairTest(unittest.TestCase):

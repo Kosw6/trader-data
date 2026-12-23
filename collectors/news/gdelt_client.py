@@ -1,4 +1,4 @@
-"""Unauthenticated bounded GDELT reads; observation times are not event times."""
+"""인증 없이 제한된 범위의 GDELT 자료를 조회한다. 관측 시각과 실제 사건 시각은 구분한다."""
 import csv
 import hashlib
 import html
@@ -8,11 +8,10 @@ import re
 import time
 import zipfile
 from datetime import datetime, timezone
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import requests
 from requests.adapters import HTTPAdapter
-from collectors.marketaux_client import safe_url
 
 DOC='https://api.gdeltproject.org/api/v2/doc/doc'
 DATA='https://data.gdeltproject.org/gdeltv2/'
@@ -69,6 +68,21 @@ class GdeltClient:
 
 
 def parse_doc(raw):
+    def safe_url(value):
+        """기사 URL을 검사하고 인증정보와 조각 식별자를 제거하며 부적합하면 None을 반환한다."""
+        if not isinstance(value, str):
+            return None
+        try:
+            parts = urlsplit(value)
+            if parts.scheme not in {'https', 'http'} or not parts.hostname or parts.username or parts.password:
+                return None
+            secret_params = {'api_token', 'token', 'access_token', 'apikey', 'api_key', 'key', 'authorization'}
+            params = [(key, item) for key, item in parse_qsl(parts.query, keep_blank_values=True)
+                      if key.casefold() not in secret_params]
+            return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(params), ''))
+        except ValueError:
+            return None
+
     try:payload=json.loads(raw)
     except (ValueError,UnicodeError):
         diagnostic=raw[:500].decode('utf-8',errors='replace')
@@ -104,6 +118,21 @@ def labels(organizations,themes):
 
 
 def parse_gkg(raw,stamp):
+    def safe_url(value):
+        """관측 URL을 검사하고 인증정보와 조각 식별자를 제거하며 부적합하면 None을 반환한다."""
+        if not isinstance(value, str):
+            return None
+        try:
+            parts = urlsplit(value)
+            if parts.scheme not in {'https', 'http'} or not parts.hostname or parts.username or parts.password:
+                return None
+            secret_params = {'api_token', 'token', 'access_token', 'apikey', 'api_key', 'key', 'authorization'}
+            params = [(key, item) for key, item in parse_qsl(parts.query, keep_blank_values=True)
+                      if key.casefold() not in secret_params]
+            return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(params), ''))
+        except ValueError:
+            return None
+
     try:z=zipfile.ZipFile(io.BytesIO(raw))
     except zipfile.BadZipFile:raise GdeltError('GKG_NOT_A_ZIP') from None
     with z:

@@ -1,8 +1,8 @@
-"""Two named Universal total-revenue scopes, never a global legacy fallback.
+"""지정된 Universal 전체 매출 범위 두 개만 검증하며 전역 구형 태그 대체 규칙을 만들지 않는다.
 
-Customer-contract revenue is only a subtotal. Both original tags and original
-filing dates remain intact; later primary totals and their note bridge must
-independently agree before selecting the original full-statement total.
+고객 계약 매출은 부분 합계다. 원본 태그 두 개와 최초 공시일을
+그대로 보존한다. 원래 주재무제표 전체 합계를 선택하기 전에 후속
+주재무제표 합계와 주석 조정 관계가 독립적으로 일치해야 한다.
 """
 import gzip
 import hashlib
